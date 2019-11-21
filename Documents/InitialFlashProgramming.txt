@@ -1,0 +1,22 @@
+When the boards are initially programmed there is often an issue where the firmware will not stick, and the board will simply attempt to execture from memeory address 0xDEADBEEE
+
+This proccess has been successful and programming the boards for the first time allow for subsequent programming from Eclipse.
+
+Open J-Flash Lite from the start menu (Segger folder).
+
+It warns that this isn't design for production. Click OK
+
+Select: 
+Device: S32K144         NOTE: DO NOT choose the device with security.
+Interface: SWD 
+Speed: 4000kHZ
+Click OK
+
+Select the *.Hex file from <PATH>\Bootloader\Debug\ECP_C_sample.hex
+
+Click Erase Chip
+
+It will warn that it has to erase everything. 
+Click Yes
+
+Click Program Device

@@ -1,0 +1,29 @@
+/*
+ * control.h
+ *
+ *  Created on: Nov 20, 2019
+ *      Author: ldanzer
+ */
+
+#ifndef SRC_CONTROL_H_
+#define SRC_CONTROL_H_
+
+
+void stateControl(void *parameters);
+
+/*System States*/
+typedef enum {
+	SUSP_HIGH = 0x00U,
+	SUSP_LOW = 0x01U,
+	SUSP_RAISING = 0x02U,
+	SUSP_LOWERING = 0x03U,
+	SUSP_MAINTAIN = 0x04U,
+	SUSP_ERROR = 0x05U
+} Sys_StateTypeDef;
+
+
+
+
+
+
+#endif /* SRC_CONTROL_H_ */

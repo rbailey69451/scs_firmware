@@ -1,0 +1,829 @@
+From 602cd4ccc8b0e5b133ad8b031bb3153018ed70c9 Mon Sep 17 00:00:00 2001
+From: ldanzer <levi.danzer@imi-precision.com>
+Date: Wed, 31 Jul 2019 09:55:58 -0700
+Subject: [PATCH] adding sysview to cmakelist file
+
+---
+ Application/CMakeLists.txt | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/Application/CMakeLists.txt b/Application/CMakeLists.txt
+index 7f61b5c..e96bb9a 100644
+--- a/Application/CMakeLists.txt
++++ b/Application/CMakeLists.txt
+@@ -157,6 +157,28 @@ set(SRC
+ 	${CMAKE_SOURCE_DIR}/startup_S32K144.S
+ )
+ 
++###########################################################################################
++#This is for the segger rtt sysview files. starting with NOoS version otherwise it changes files in the RTOS....
++#
++
++
++
++SET(SEGGER_DIR "../Externals/segger/SystemView_Src_V303/SEGGER")
++INCLUDE_DIRECTORIES(${SEGGER_DIR})
++INCLUDE_DIRECTORIES(${SEGGER_DIR}/../Config)
++INCLUDE_DIRECTORIES(${SEGGER_DIR}/../Sample/FreeRTOSV10)
++
++# ASM file for optimizing sysview on the ARM coretex platform
++set_property(SOURCE  ${SEGGER_DIR}/SEGGER_RTT_ASM_ARMv7M.S PROPERTY LANGUAGE C)
++
++SET(SEGGER_SRC
++    ${SEGGER_DIR}/SEGGER_RTT.c
++    ${SEGGER_DIR}/SEGGER_SYSVIEW.c
++    ${SEGGER_DIR}/../Sample/FreeRTOSV10/SEGGER_SYSVIEW_FreeRTOS.c
++    ${SEGGER_DIR}/../SEGGER_SYSVIEW_Config_FreeRTOS.c
++    ${SEGGER_DIR}/SEGGER_RTT_ASM_ARMv7M.S
++)
++
+ ###########################################################################################
+ # Rtos files
+ # This was setup for FreeRTOS 10.1.1
+@@ -202,7 +224,7 @@ set(SRC
+ 
+ set(APPLICATION_BIN ${BIN_NAME}.axf)
+ 
+-ADD_EXECUTABLE(${APPLICATION_BIN} ${SRC} )
++ADD_EXECUTABLE(${APPLICATION_BIN} ${SRC} ${SEGGER_SRC} )
+ SET_TARGET_PROPERTIES(${APPLICATION_BIN} PROPERTIES LINK_FLAGS "-Xlinker -Map=${BIN_NAME}.map")
+ #This shows the build size info on the CMD line when build done.
+ ADD_CUSTOM_COMMAND(TARGET ${APPLICATION_BIN} POST_BUILD COMMAND ${SIZE} ${APPLICATION_BIN})
+-- 
+2.22.0.windows.1
+
+From 602cd4ccc8b0e5b133ad8b031bb3153018ed70c9 Mon Sep 17 00:00:00 2001
+From: ldanzer <levi.danzer@imi-precision.com>
+Date: Wed, 31 Jul 2019 09:55:58 -0700
+Subject: [PATCH] adding sysview to cmakelist file
+
+---
+ Application/CMakeLists.txt | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/Application/CMakeLists.txt b/Application/CMakeLists.txt
+index 7f61b5c..e96bb9a 100644
+--- a/Application/CMakeLists.txt
++++ b/Application/CMakeLists.txt
+@@ -157,6 +157,28 @@ set(SRC
+ 	${CMAKE_SOURCE_DIR}/startup_S32K144.S
+ )
+ 
++###########################################################################################
++#This is for the segger rtt sysview files. starting with NOoS version otherwise it changes files in the RTOS....
++#
++
++
++
++SET(SEGGER_DIR "../Externals/segger/SystemView_Src_V303/SEGGER")
++INCLUDE_DIRECTORIES(${SEGGER_DIR})
++INCLUDE_DIRECTORIES(${SEGGER_DIR}/../Config)
++INCLUDE_DIRECTORIES(${SEGGER_DIR}/../Sample/FreeRTOSV10)
++
++# ASM file for optimizing sysview on the ARM coretex platform
++set_property(SOURCE  ${SEGGER_DIR}/SEGGER_RTT_ASM_ARMv7M.S PROPERTY LANGUAGE C)
++
++SET(SEGGER_SRC
++    ${SEGGER_DIR}/SEGGER_RTT.c
++    ${SEGGER_DIR}/SEGGER_SYSVIEW.c
++    ${SEGGER_DIR}/../Sample/FreeRTOSV10/SEGGER_SYSVIEW_FreeRTOS.c
++    ${SEGGER_DIR}/../SEGGER_SYSVIEW_Config_FreeRTOS.c
++    ${SEGGER_DIR}/SEGGER_RTT_ASM_ARMv7M.S
++)
++
+ ###########################################################################################
+ # Rtos files
+ # This was setup for FreeRTOS 10.1.1
+@@ -202,7 +224,7 @@ set(SRC
+ 
+ set(APPLICATION_BIN ${BIN_NAME}.axf)
+ 
+-ADD_EXECUTABLE(${APPLICATION_BIN} ${SRC} )
++ADD_EXECUTABLE(${APPLICATION_BIN} ${SRC} ${SEGGER_SRC} )
+ SET_TARGET_PROPERTIES(${APPLICATION_BIN} PROPERTIES LINK_FLAGS "-Xlinker -Map=${BIN_NAME}.map")
+ #This shows the build size info on the CMD line when build done.
+ ADD_CUSTOM_COMMAND(TARGET ${APPLICATION_BIN} POST_BUILD COMMAND ${SIZE} ${APPLICATION_BIN})
+-- 
+2.22.0.windows.1
+
+From c56f63d7839dcd9dc58ac4e31a74e966aa8d822c Mon Sep 17 00:00:00 2001
+From: ldanzer <levi.danzer@imi-precision.com>
+Date: Wed, 31 Jul 2019 09:54:46 -0700
+Subject: [PATCH] Tryin g to get sysview working. Patch free rtos, and setup
+ config. Sysview crashes the chip if running when the system resets/boots.
+
+---
+ Application/src/ADC.c                         |   2 +
+ Application/src/Valves.c                      |   4 +
+ Application/src/rtos.c                        |  18 +-
+ .../FreeRTOS_10.1.1/Source/include/FreeRTOS.h |  32 ++++
+ .../FreeRTOS_10.1.1/Source/include/task.h     |  19 +++
+ .../Source/portable/GCC/ARM_CM4F/port.c       |   6 +
+ .../Source/portable/GCC/ARM_CM4F/portmacro.h  |   2 +-
+ Externals/FreeRTOS_10.1.1/Source/tasks.c      |  38 ++++-
+ .../Config/SEGGER_RTT_Conf.h                  |   1 +
+ .../SEGGER_SYSVIEW_Config_FreeRTOS.c          | 114 +++++++++++++
+ .../SEGGER_SYSVIEW_Config_NoOS.c              | 158 ++++++++++++++++++
+ Shared/CAN1.c                                 |   8 +-
+ 12 files changed, 389 insertions(+), 13 deletions(-)
+ create mode 100644 Externals/segger/SystemView_Src_V303/SEGGER_SYSVIEW_Config_FreeRTOS.c
+ create mode 100644 Externals/segger/SystemView_Src_V303/SEGGER_SYSVIEW_Config_NoOS.c
+
+diff --git a/Application/src/ADC.c b/Application/src/ADC.c
+index 37f32e3..93078dd 100644
+--- a/Application/src/ADC.c
++++ b/Application/src/ADC.c
+@@ -3,6 +3,7 @@
+ #include "ADC.h"
+ #include "FreeRTOS.h"
+ 
++#include "SEGGER_SYSVIEW.h"
+ 
+ /*--CODE--*/
+ 
+@@ -215,6 +216,7 @@ void runADC_convert(void *parameters)
+ 				init_adc = false; //first run is over, set the init bit and start the first conversion
+ 				convertAdcChan(currentADC0_channel->selIndex, currentADC1_channel->selIndex);
+ 			}
++
+ 		}
+ 	}
+ }
+diff --git a/Application/src/Valves.c b/Application/src/Valves.c
+index ba881b1..14f811b 100644
+--- a/Application/src/Valves.c
++++ b/Application/src/Valves.c
+@@ -27,6 +27,8 @@
+ #include "ADC.h"
+ #include "FreeRTOS.h"
+ #include "pin_mux.h"
++#include "SEGGER_SYSVIEW.h"
++
+ 
+ /*--Variables--*/
+ 	AppStatusTypeDef AppStatus = APP_OK;
+@@ -466,6 +468,7 @@ void checkForValveStateChange(void * parameters)
+ {
+ 	for( ;; )
+ 	{
++//		SEGGER_SYSVIEW_OnTaskStartExec(&checkForValveStateChange);
+ 		//check if a valve is currently transitioning, if so, do check
+ 		if(valveTransitionCheck.isTransitioning)
+ 		{
+@@ -485,6 +488,7 @@ void checkForValveStateChange(void * parameters)
+ 				endValveTransition(false);
+ 			}
+ 		}
++//		SEGGER_SYSVIEW_OnTaskStopExec();
+ 	}
+ }
+ 
+diff --git a/Application/src/rtos.c b/Application/src/rtos.c
+index 2b153bc..2ad05dd 100644
+--- a/Application/src/rtos.c
++++ b/Application/src/rtos.c
+@@ -34,6 +34,8 @@
+ #include "pwm_pal.h"
+ #include "ECP_UDS.h"
+ 
++#include "SEGGER_SYSVIEW.h"
++
+ 
+ 
+ /* The number of items the queue can hold.  This is 1 as the receive task
+@@ -80,6 +82,8 @@ void rtos_start( void )
+ 	uint32_t	ddd;
+ 	/* Configure the NVIC, LED outputs and button inputs. */
+ 	prvSetupHardware();
++    // setup segger rtt here so we can have debug output & tracing early on
++	SEGGER_SYSVIEW_Conf();
+     CAN1_Init();
+     ADC_init();
+     initVEPS();
+@@ -103,25 +107,28 @@ void rtos_start( void )
+ 
+ /*          start the can sends status task                                     */
+ 	xTaskCreate(CAN1_SendStatus, "CAN1_SendStatus", 256, NULL, 2, &can1_send);
++	SEGGER_SYSVIEW_OnTaskCreate(&CAN1_SendStatus);
+ 
+ /*          start the ADC task                                     */
+ 	xTaskCreate(runADC_convert, "runADC_convert", 256, NULL, 2, &convert_acd);
+-
++	SEGGER_SYSVIEW_OnTaskCreate(&runADC_convert);
+ /*															       */
+ 
+ 	xTaskCreate(CAN1_RecieveMessage, "CAN receive Task", 256, ( void * ) xQueue1, 2, &can1_rec);
++	SEGGER_SYSVIEW_OnTaskCreate(&CAN1_RecieveMessage);
+ 
+ 	/* start the Valve task
+ 	** pass the Valve queue as a parameter into this task
+ 	*/
+ 	xTaskCreate(valveTransition, "valve Transit Task", 256, ( void * ) xQueue1, 2, &valve_tran);
+-
++	SEGGER_SYSVIEW_OnTaskCreate(&valveTransition);
+ 	/*			start the Valve transition monitoring task             */
+ 	xTaskCreate(checkForValveStateChange, "valve Transition Monitor", 256, NULL, 2, &valve_state);
+-
++	SEGGER_SYSVIEW_OnTaskCreate(&checkForValveStateChange);
+ 	/*			start the Valve transition monitoring task             */
+ 	xTaskCreate(IMI_UDS, "ECP UDS task", 256, NULL, 2, &ECP_UDS1);
+-
++	SEGGER_SYSVIEW_OnTaskCreate(&IMI_UDS);
++	SEGGER_SYSVIEW_SendTaskList();
+ 	/* Start the tasks and timer running. */
+ 	vTaskStartScheduler();
+ 
+@@ -192,12 +199,11 @@ void vApplicationStackOverflowHook( TaskHandle_t pxTask, char *pcTaskName )
+ void vApplicationIdleHook( void )
+ {
+     volatile size_t xFreeHeapSpace;
+-
+ 	/* This function is called on each cycle of the idle task.  In this case it
+ 	does nothing useful, other than report the amount of FreeRTOS heap that
+ 	remains unallocated. */
+ 	xFreeHeapSpace = xPortGetFreeHeapSize();
+-
++	SEGGER_SYSVIEW_OnIdle();
+ 	if(sleep_flag == GO_TO_SLEEP)
+ 	{
+ 		sleep_flag=SLEEPING;
+diff --git a/Externals/FreeRTOS_10.1.1/Source/include/FreeRTOS.h b/Externals/FreeRTOS_10.1.1/Source/include/FreeRTOS.h
+index 9ea1941..c81e494 100644
+--- a/Externals/FreeRTOS_10.1.1/Source/include/FreeRTOS.h
++++ b/Externals/FreeRTOS_10.1.1/Source/include/FreeRTOS.h
+@@ -156,6 +156,10 @@ extern "C" {
+ 	#define INCLUDE_uxTaskGetStackHighWaterMark 0
+ #endif
+ 
++#ifndef INCLUDE_pxTaskGetStackStart
++	#define INCLUDE_pxTaskGetStackStart 0
++#endif
++
+ #ifndef INCLUDE_eTaskGetState
+ 	#define INCLUDE_eTaskGetState 0
+ #endif
+@@ -392,6 +396,22 @@ extern "C" {
+ 	#define tracePOST_MOVED_TASK_TO_READY_STATE( pxTCB )
+ #endif
+ 
++#ifndef traceREADDED_TASK_TO_READY_STATE
++	#define traceREADDED_TASK_TO_READY_STATE( pxTCB )	traceMOVED_TASK_TO_READY_STATE( pxTCB )
++#endif
++
++#ifndef traceMOVED_TASK_TO_DELAYED_LIST
++	#define traceMOVED_TASK_TO_DELAYED_LIST()
++#endif
++
++#ifndef traceMOVED_TASK_TO_OVERFLOW_DELAYED_LIST
++	#define traceMOVED_TASK_TO_OVERFLOW_DELAYED_LIST()
++#endif
++
++#ifndef traceMOVED_TASK_TO_SUSPENDED_LIST
++	#define traceMOVED_TASK_TO_SUSPENDED_LIST( pxTCB )
++#endif
++
+ #ifndef traceQUEUE_CREATE
+ 	#define traceQUEUE_CREATE( pxNewQueue )
+ #endif
+@@ -636,6 +656,18 @@ extern "C" {
+ 	#define traceTASK_NOTIFY_GIVE_FROM_ISR()
+ #endif
+ 
++#ifndef traceISR_EXIT_TO_SCHEDULER
++	#define traceISR_EXIT_TO_SCHEDULER()
++#endif
++
++#ifndef traceISR_EXIT
++	#define traceISR_EXIT()
++#endif
++
++#ifndef traceISR_ENTER
++	#define traceISR_ENTER()
++#endif
++
+ #ifndef traceSTREAM_BUFFER_CREATE_FAILED
+ 	#define traceSTREAM_BUFFER_CREATE_FAILED( xIsMessageBuffer )
+ #endif
+diff --git a/Externals/FreeRTOS_10.1.1/Source/include/task.h b/Externals/FreeRTOS_10.1.1/Source/include/task.h
+index 1a5136e..046c4ea 100644
+--- a/Externals/FreeRTOS_10.1.1/Source/include/task.h
++++ b/Externals/FreeRTOS_10.1.1/Source/include/task.h
+@@ -1422,6 +1422,25 @@ TaskHandle_t xTaskGetHandle( const char *pcNameToQuery ) PRIVILEGED_FUNCTION; /*
+  */
+ UBaseType_t uxTaskGetStackHighWaterMark( TaskHandle_t xTask ) PRIVILEGED_FUNCTION;
+ 
++/**
++ * task.h
++ * <PRE>uint8_t* pxTaskGetStackStart( TaskHandle_t xTask);</PRE>
++ *
++ * INCLUDE_pxTaskGetStackStart must be set to 1 in FreeRTOSConfig.h for
++ * this function to be available.
++ *
++ * Returns the start of the stack associated with xTask.  That is,
++ * the highest stack memory address on architectures where the stack grows down
++ * from high memory, and the lowest memory address on architectures where the
++ * stack grows up from low memory.
++ *
++ * @param xTask Handle of the task associated with the stack returned.
++ * Set xTask to NULL to return the stack of the calling task.
++ *
++ * @return A pointer to the start of the stack.
++ */
++uint8_t* pxTaskGetStackStart( TaskHandle_t xTask) PRIVILEGED_FUNCTION;
++
+ /* When using trace macros it is sometimes necessary to include task.h before
+ FreeRTOS.h.  When this is done TaskHookFunction_t will not yet have been defined,
+ so the following two prototypes will cause a compilation error.  This can be
+diff --git a/Externals/FreeRTOS_10.1.1/Source/portable/GCC/ARM_CM4F/port.c b/Externals/FreeRTOS_10.1.1/Source/portable/GCC/ARM_CM4F/port.c
+index d5cbef4..c03eaf8 100644
+--- a/Externals/FreeRTOS_10.1.1/Source/portable/GCC/ARM_CM4F/port.c
++++ b/Externals/FreeRTOS_10.1.1/Source/portable/GCC/ARM_CM4F/port.c
+@@ -492,14 +492,20 @@ void xPortSysTickHandler( void )
+ 	save and then restore the interrupt mask value as its value is already
+ 	known. */
+ 	portDISABLE_INTERRUPTS();
++	traceISR_ENTER();
+ 	{
+ 		/* Increment the RTOS tick. */
+ 		if( xTaskIncrementTick() != pdFALSE )
+ 		{
++			traceISR_EXIT_TO_SCHEDULER();
+ 			/* A context switch is required.  Context switching is performed in
+ 			the PendSV interrupt.  Pend the PendSV interrupt. */
+ 			portNVIC_INT_CTRL_REG = portNVIC_PENDSVSET_BIT;
+ 		}
++		else
++		{
++			traceISR_EXIT();
++		}
+ 	}
+ 	portENABLE_INTERRUPTS();
+ }
+diff --git a/Externals/FreeRTOS_10.1.1/Source/portable/GCC/ARM_CM4F/portmacro.h b/Externals/FreeRTOS_10.1.1/Source/portable/GCC/ARM_CM4F/portmacro.h
+index 2a7600b..12c707e 100644
+--- a/Externals/FreeRTOS_10.1.1/Source/portable/GCC/ARM_CM4F/portmacro.h
++++ b/Externals/FreeRTOS_10.1.1/Source/portable/GCC/ARM_CM4F/portmacro.h
+@@ -89,7 +89,7 @@ typedef unsigned long UBaseType_t;
+ 
+ #define portNVIC_INT_CTRL_REG		( * ( ( volatile uint32_t * ) 0xe000ed04 ) )
+ #define portNVIC_PENDSVSET_BIT		( 1UL << 28UL )
+-#define portEND_SWITCHING_ISR( xSwitchRequired ) if( xSwitchRequired != pdFALSE ) portYIELD()
++#define portEND_SWITCHING_ISR( xSwitchRequired ) { if( xSwitchRequired != pdFALSE ) { traceISR_EXIT_TO_SCHEDULER(); portYIELD(); } else { traceISR_EXIT(); } }
+ #define portYIELD_FROM_ISR( x ) portEND_SWITCHING_ISR( x )
+ /*-----------------------------------------------------------*/
+ 
+diff --git a/Externals/FreeRTOS_10.1.1/Source/tasks.c b/Externals/FreeRTOS_10.1.1/Source/tasks.c
+index 43af330..bf1cc46 100644
+--- a/Externals/FreeRTOS_10.1.1/Source/tasks.c
++++ b/Externals/FreeRTOS_10.1.1/Source/tasks.c
+@@ -237,6 +237,17 @@ count overflows. */
+ 	taskRECORD_READY_PRIORITY( ( pxTCB )->uxPriority );												\
+ 	vListInsertEnd( &( pxReadyTasksLists[ ( pxTCB )->uxPriority ] ), &( ( pxTCB )->xStateListItem ) ); \
+ 	tracePOST_MOVED_TASK_TO_READY_STATE( pxTCB )
++
++/*
++ * Place the task represented by pxTCB which has been in a ready list before
++ * into the appropriate ready list for the task.
++ * It is inserted at the end of the list.
++ */
++#define prvReaddTaskToReadyList( pxTCB )															\
++	traceREADDED_TASK_TO_READY_STATE( pxTCB );														\
++	taskRECORD_READY_PRIORITY( ( pxTCB )->uxPriority );												\
++	vListInsertEnd( &( pxReadyTasksLists[ ( pxTCB )->uxPriority ] ), &( ( pxTCB )->xStateListItem ) ); \
++	tracePOST_MOVED_TASK_TO_READY_STATE( pxTCB )
+ /*-----------------------------------------------------------*/
+ 
+ /*
+@@ -1636,7 +1647,7 @@ static void prvAddNewTaskToReadyList( TCB_t *pxNewTCB )
+ 					{
+ 						mtCOVERAGE_TEST_MARKER();
+ 					}
+-					prvAddTaskToReadyList( pxTCB );
++					prvReaddTaskToReadyList( pxTCB );
+ 				}
+ 				else
+ 				{
+@@ -1697,7 +1708,7 @@ static void prvAddNewTaskToReadyList( TCB_t *pxNewTCB )
+ 			{
+ 				mtCOVERAGE_TEST_MARKER();
+ 			}
+-
++			traceMOVED_TASK_TO_SUSPENDED_LIST(pxTCB);
+ 			vListInsertEnd( &xSuspendedTaskList, &( pxTCB->xStateListItem ) );
+ 
+ 			#if( configUSE_TASK_NOTIFICATIONS == 1 )
+@@ -3734,6 +3745,20 @@ static void prvCheckTasksWaitingTermination( void )
+ #endif /* INCLUDE_uxTaskGetStackHighWaterMark */
+ /*-----------------------------------------------------------*/
+ 
++#if (INCLUDE_pxTaskGetStackStart == 1)
++		uint8_t* pxTaskGetStackStart( TaskHandle_t xTask)
++		{
++		    TCB_t *pxTCB;
++		    UBaseType_t uxReturn;
++	       (void)uxReturn;
++
++			pxTCB = prvGetTCBFromHandle( xTask );
++			return ( uint8_t * ) pxTCB->pxStack;
++		}
++
++#endif /* INCLUDE_pxTaskGetStackStart */
++	/*-----------------------------------------------------------*/
++
+ #if ( INCLUDE_vTaskDelete == 1 )
+ 
+ 	static void prvDeleteTCB( TCB_t *pxTCB )
+@@ -3903,7 +3928,7 @@ TCB_t *pxTCB;
+ 
+ 					/* Inherit the priority before being moved into the new list. */
+ 					pxMutexHolderTCB->uxPriority = pxCurrentTCB->uxPriority;
+-					prvAddTaskToReadyList( pxMutexHolderTCB );
++					prvReaddTaskToReadyList( pxMutexHolderTCB );
+ 				}
+ 				else
+ 				{
+@@ -3993,7 +4018,7 @@ TCB_t *pxTCB;
+ 					any other purpose if this task is running, and it must be
+ 					running to give back the mutex. */
+ 					listSET_LIST_ITEM_VALUE( &( pxTCB->xEventListItem ), ( TickType_t ) configMAX_PRIORITIES - ( TickType_t ) pxTCB->uxPriority ); /*lint !e961 MISRA exception as the casts are only redundant for some ports. */
+-					prvAddTaskToReadyList( pxTCB );
++					prvReaddTaskToReadyList( pxTCB );
+ 
+ 					/* Return true to indicate that a context switch is required.
+ 					This is only actually required in the corner case whereby
+@@ -5018,6 +5043,7 @@ const TickType_t xConstTickCount = xTickCount;
+ 			/* Add the task to the suspended task list instead of a delayed task
+ 			list to ensure it is not woken by a timing event.  It will block
+ 			indefinitely. */
++			traceMOVED_TASK_TO_SUSPENDED_LIST(pxCurrentTCB);
+ 			vListInsertEnd( &xSuspendedTaskList, &( pxCurrentTCB->xStateListItem ) );
+ 		}
+ 		else
+@@ -5034,12 +5060,14 @@ const TickType_t xConstTickCount = xTickCount;
+ 			{
+ 				/* Wake time has overflowed.  Place this item in the overflow
+ 				list. */
++				traceMOVED_TASK_TO_OVERFLOW_DELAYED_LIST();
+ 				vListInsert( pxOverflowDelayedTaskList, &( pxCurrentTCB->xStateListItem ) );
+ 			}
+ 			else
+ 			{
+ 				/* The wake time has not overflowed, so the current block list
+ 				is used. */
++				traceMOVED_TASK_TO_DELAYED_LIST();
+ 				vListInsert( pxDelayedTaskList, &( pxCurrentTCB->xStateListItem ) );
+ 
+ 				/* If the task entering the blocked state was placed at the
+@@ -5069,11 +5097,13 @@ const TickType_t xConstTickCount = xTickCount;
+ 		if( xTimeToWake < xConstTickCount )
+ 		{
+ 			/* Wake time has overflowed.  Place this item in the overflow list. */
++			traceMOVED_TASK_TO_OVERFLOW_DELAYED_LIST();
+ 			vListInsert( pxOverflowDelayedTaskList, &( pxCurrentTCB->xStateListItem ) );
+ 		}
+ 		else
+ 		{
+ 			/* The wake time has not overflowed, so the current block list is used. */
++			traceMOVED_TASK_TO_DELAYED_LIST();
+ 			vListInsert( pxDelayedTaskList, &( pxCurrentTCB->xStateListItem ) );
+ 
+ 			/* If the task entering the blocked state was placed at the head of the
+diff --git a/Externals/segger/SystemView_Src_V303/Config/SEGGER_RTT_Conf.h b/Externals/segger/SystemView_Src_V303/Config/SEGGER_RTT_Conf.h
+index 0bbe87e..db607b4 100644
+--- a/Externals/segger/SystemView_Src_V303/Config/SEGGER_RTT_Conf.h
++++ b/Externals/segger/SystemView_Src_V303/Config/SEGGER_RTT_Conf.h
+@@ -87,6 +87,7 @@ Revision: $Rev: 13430 $
+ #define SEGGER_RTT_PRINTF_BUFFER_SIZE             (64u)    // Size of buffer for RTT printf to bulk-send chars via RTT     (Default: 64)
+ 
+ #define SEGGER_RTT_MODE_DEFAULT                   SEGGER_RTT_MODE_NO_BLOCK_SKIP // Mode for pre-initialized terminal channel (buffer 0)
++#define RTT_USE_ASM								(0)
+ 
+ /*********************************************************************
+ *
+diff --git a/Externals/segger/SystemView_Src_V303/SEGGER_SYSVIEW_Config_FreeRTOS.c b/Externals/segger/SystemView_Src_V303/SEGGER_SYSVIEW_Config_FreeRTOS.c
+new file mode 100644
+index 0000000..15424a8
+--- /dev/null
++++ b/Externals/segger/SystemView_Src_V303/SEGGER_SYSVIEW_Config_FreeRTOS.c
+@@ -0,0 +1,114 @@
++/*********************************************************************
++*                    SEGGER Microcontroller GmbH                     *
++*                        The Embedded Experts                        *
++**********************************************************************
++*                                                                    *
++*            (c) 1995 - 2019 SEGGER Microcontroller GmbH             *
++*                                                                    *
++*       www.segger.com     Support: support@segger.com               *
++*                                                                    *
++**********************************************************************
++*                                                                    *
++*       SEGGER SystemView * Real-time application analysis           *
++*                                                                    *
++**********************************************************************
++*                                                                    *
++* All rights reserved.                                               *
++*                                                                    *
++* SEGGER strongly recommends to not make any changes                 *
++* to or modify the source code of this software in order to stay     *
++* compatible with the RTT protocol and J-Link.                       *
++*                                                                    *
++* Redistribution and use in source and binary forms, with or         *
++* without modification, are permitted provided that the following    *
++* conditions are met:                                                *
++*                                                                    *
++* o Redistributions of source code must retain the above copyright   *
++*   notice, this list of conditions and the following disclaimer.    *
++*                                                                    *
++* o Redistributions in binary form must reproduce the above          *
++*   copyright notice, this list of conditions and the following      *
++*   disclaimer in the documentation and/or other materials provided  *
++*   with the distribution.                                           *
++*                                                                    *
++* o Neither the name of SEGGER Microcontroller GmbH         *
++*   nor the names of its contributors may be used to endorse or      *
++*   promote products derived from this software without specific     *
++*   prior written permission.                                        *
++*                                                                    *
++* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND             *
++* CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,        *
++* INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF           *
++* MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE           *
++* DISCLAIMED. IN NO EVENT SHALL SEGGER Microcontroller BE LIABLE FOR *
++* ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR           *
++* CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT  *
++* OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;    *
++* OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF      *
++* LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT          *
++* (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE  *
++* USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH   *
++* DAMAGE.                                                            *
++*                                                                    *
++**********************************************************************
++*                                                                    *
++*       SystemView version: V3.03                                    *
++*                                                                    *
++**********************************************************************
++-------------------------- END-OF-HEADER -----------------------------
++
++File    : SEGGER_SYSVIEW_Config_FreeRTOS.c
++Purpose : Sample setup configuration of SystemView with FreeRTOS.
++Revision: $Rev: 7745 $
++*/
++#include "FreeRTOS.h"
++#include "SEGGER_SYSVIEW.h"
++
++extern const SEGGER_SYSVIEW_OS_API SYSVIEW_X_OS_TraceAPI;
++
++/*********************************************************************
++*
++*       Defines, configurable
++*
++**********************************************************************
++*/
++// The application name to be displayed in SystemViewer
++#define SYSVIEW_APP_NAME        "FreeRTOS Demo Application"
++
++// The target device name
++#define SYSVIEW_DEVICE_NAME     "Cortex-M4"
++
++// Frequency of the timestamp. Must match SEGGER_SYSVIEW_GET_TIMESTAMP in SEGGER_SYSVIEW_Conf.h
++#define SYSVIEW_TIMESTAMP_FREQ  (configCPU_CLOCK_HZ)
++
++// System Frequency. SystemcoreClock is used in most CMSIS compatible projects.
++#define SYSVIEW_CPU_FREQ        configCPU_CLOCK_HZ
++
++// The lowest RAM address used for IDs (pointers)
++#define SYSVIEW_RAM_BASE        (0x1FFF8000)
++
++/********************************************************************* 
++*
++*       _cbSendSystemDesc()
++*
++*  Function description
++*    Sends SystemView description strings.
++*/
++static void _cbSendSystemDesc(void) {
++  SEGGER_SYSVIEW_SendSysDesc("N="SYSVIEW_APP_NAME",D="SYSVIEW_DEVICE_NAME",O=FreeRTOS");
++  SEGGER_SYSVIEW_SendSysDesc("I#15=SysTick");
++}
++
++/*********************************************************************
++*
++*       Global functions
++*
++**********************************************************************
++*/
++void SEGGER_SYSVIEW_Conf(void) {
++  SEGGER_SYSVIEW_Init(SYSVIEW_TIMESTAMP_FREQ, SYSVIEW_CPU_FREQ, 
++                      &SYSVIEW_X_OS_TraceAPI, _cbSendSystemDesc);
++  SEGGER_SYSVIEW_SetRAMBase(SYSVIEW_RAM_BASE);
++}
++
++/*************************** End of file ****************************/
+diff --git a/Externals/segger/SystemView_Src_V303/SEGGER_SYSVIEW_Config_NoOS.c b/Externals/segger/SystemView_Src_V303/SEGGER_SYSVIEW_Config_NoOS.c
+new file mode 100644
+index 0000000..e08c785
+--- /dev/null
++++ b/Externals/segger/SystemView_Src_V303/SEGGER_SYSVIEW_Config_NoOS.c
+@@ -0,0 +1,158 @@
++/*********************************************************************
++*                    SEGGER Microcontroller GmbH                     *
++*                        The Embedded Experts                        *
++**********************************************************************
++*                                                                    *
++*            (c) 1995 - 2019 SEGGER Microcontroller GmbH             *
++*                                                                    *
++*       www.segger.com     Support: support@segger.com               *
++*                                                                    *
++**********************************************************************
++*                                                                    *
++*       SEGGER SystemView * Real-time application analysis           *
++*                                                                    *
++**********************************************************************
++*                                                                    *
++* All rights reserved.                                               *
++*                                                                    *
++* SEGGER strongly recommends to not make any changes                 *
++* to or modify the source code of this software in order to stay     *
++* compatible with the RTT protocol and J-Link.                       *
++*                                                                    *
++* Redistribution and use in source and binary forms, with or         *
++* without modification, are permitted provided that the following    *
++* conditions are met:                                                *
++*                                                                    *
++* o Redistributions of source code must retain the above copyright   *
++*   notice, this list of conditions and the following disclaimer.    *
++*                                                                    *
++* o Redistributions in binary form must reproduce the above          *
++*   copyright notice, this list of conditions and the following      *
++*   disclaimer in the documentation and/or other materials provided  *
++*   with the distribution.                                           *
++*                                                                    *
++* o Neither the name of SEGGER Microcontroller GmbH         *
++*   nor the names of its contributors may be used to endorse or      *
++*   promote products derived from this software without specific     *
++*   prior written permission.                                        *
++*                                                                    *
++* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND             *
++* CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,        *
++* INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF           *
++* MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE           *
++* DISCLAIMED. IN NO EVENT SHALL SEGGER Microcontroller BE LIABLE FOR *
++* ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR           *
++* CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT  *
++* OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;    *
++* OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF      *
++* LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT          *
++* (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE  *
++* USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH   *
++* DAMAGE.                                                            *
++*                                                                    *
++**********************************************************************
++*                                                                    *
++*       SystemView version: V3.03                                    *
++*                                                                    *
++**********************************************************************
++-------------------------- END-OF-HEADER -----------------------------
++
++File    : SEGGER_SYSVIEW_Config_NoOS.c
++Purpose : Sample setup configuration of SystemView without an OS.
++Revision: $Rev: 9599 $
++*/
++#include "SEGGER_SYSVIEW.h"
++#include "SEGGER_SYSVIEW_Conf.h"
++
++// SystemcoreClock can be used in most CMSIS compatible projects.
++// In non-CMSIS projects define SYSVIEW_CPU_FREQ.
++extern unsigned int SystemCoreClock;
++
++/*********************************************************************
++*
++*       Defines, configurable
++*
++**********************************************************************
++*/
++// The application name to be displayed in SystemViewer
++#define SYSVIEW_APP_NAME        "Demo Application"
++
++// The target device name
++#define SYSVIEW_DEVICE_NAME     "Cortex-M4"
++
++// Frequency of the timestamp. Must match SEGGER_SYSVIEW_Conf.h
++#define SYSVIEW_TIMESTAMP_FREQ  (SystemCoreClock)
++
++// System Frequency. SystemcoreClock is used in most CMSIS compatible projects.
++#define SYSVIEW_CPU_FREQ        (SystemCoreClock)
++
++// The lowest RAM address used for IDs (pointers)
++#define SYSVIEW_RAM_BASE        (0x1FFF8000)
++
++// Define as 1 if the Cortex-M cycle counter is used as SystemView timestamp. Must match SEGGER_SYSVIEW_Conf.h
++#ifndef   USE_CYCCNT_TIMESTAMP
++  #define USE_CYCCNT_TIMESTAMP    1
++#endif
++
++// Define as 1 if the Cortex-M cycle counter is used and there might be no debugger attached while recording.
++#ifndef   ENABLE_DWT_CYCCNT
++  #define ENABLE_DWT_CYCCNT       (USE_CYCCNT_TIMESTAMP & SEGGER_SYSVIEW_POST_MORTEM_MODE)
++#endif
++
++/*********************************************************************
++*
++*       Defines, fixed
++*
++**********************************************************************
++*/
++#define DEMCR                     (*(volatile unsigned long*) (0xE000EDFCuL))   // Debug Exception and Monitor Control Register
++#define TRACEENA_BIT              (1uL << 24)                                   // Trace enable bit
++#define DWT_CTRL                  (*(volatile unsigned long*) (0xE0001000uL))   // DWT Control Register
++#define NOCYCCNT_BIT              (1uL << 25)                                   // Cycle counter support bit
++#define CYCCNTENA_BIT             (1uL << 0)                                    // Cycle counter enable bit
++
++/********************************************************************* 
++*
++*       _cbSendSystemDesc()
++*
++*  Function description
++*    Sends SystemView description strings.
++*/
++static void _cbSendSystemDesc(void) {
++  SEGGER_SYSVIEW_SendSysDesc("N="SYSVIEW_APP_NAME",D="SYSVIEW_DEVICE_NAME);
++  SEGGER_SYSVIEW_SendSysDesc("I#15=SysTick");
++
++}
++
++/*********************************************************************
++*
++*       Global functions
++*
++**********************************************************************
++*/
++void SEGGER_SYSVIEW_Conf(void) {
++#if USE_CYCCNT_TIMESTAMP
++#if ENABLE_DWT_CYCCNT
++  //
++  // If no debugger is connected, the DWT must be enabled by the application
++  //
++  if ((DEMCR & TRACEENA_BIT) == 0) {
++    DEMCR |= TRACEENA_BIT;
++  }
++#endif
++  //
++  //  The cycle counter must be activated in order
++  //  to use time related functions.
++  //
++  if ((DWT_CTRL & NOCYCCNT_BIT) == 0) {       // Cycle counter supported?
++    if ((DWT_CTRL & CYCCNTENA_BIT) == 0) {    // Cycle counter not enabled?
++      DWT_CTRL |= CYCCNTENA_BIT;              // Enable Cycle counter
++    }
++  }
++#endif
++  SEGGER_SYSVIEW_Init(SYSVIEW_TIMESTAMP_FREQ, SYSVIEW_CPU_FREQ, 
++                      0, _cbSendSystemDesc);
++  SEGGER_SYSVIEW_SetRAMBase(SYSVIEW_RAM_BASE);
++}
++
++/*************************** End of file ****************************/
+diff --git a/Shared/CAN1.c b/Shared/CAN1.c
+index 10d9769..f80bb13 100644
+--- a/Shared/CAN1.c
++++ b/Shared/CAN1.c
+@@ -29,6 +29,9 @@
+ #include "IMI_NM.h"
+ #include "ECP_UDS.h"
+ 
++#include "SEGGER_SYSVIEW.h"
++
++
+ /*--Defines--*/
+ 
+ #define CAN_INST_2 1	/*CAN instance 2 (channel 2)*/
+@@ -847,7 +850,7 @@ void initVEPS()
+ 
+ 	//define the local physical ID of the ECP
+ 	physicalID = ecp_ids[0].physicalID;
+-	functionalID = 0xA68403023;
++//	functionalID = 0xA68403023;
+ 
+ 
+     address = flashSSDConfig.EERAMBase;
+@@ -888,7 +891,7 @@ void CAN1_SendStatus(void * argument)
+ 
+ 	while(1)
+ 	{
+-
++		SEGGER_SYSVIEW_OnTaskStartExec(&CAN1_SendStatus);
+ 		epc_c01.data.data0_32bits.ecpcan1.values.WnchBRKSol_Stat_ECP = get_status(WnchBrkSol_Stat_ECP);
+ 		epc_c01.data.data0_32bits.ecpcan1.values.TrlrHldSol_Stat_ECP = get_status(TrlrHldSol_Stat_ECP);
+ 		epc_c01.data.data0_32bits.ecpcan1.values.SuspDmpApplySol_Stat_ECP = get_status(SuspDmpApplySol_Stat_ECP);
+@@ -952,6 +955,7 @@ void CAN1_SendStatus(void * argument)
+ 
+ //	Wait for 100ms ish to send next status messages
+ 		vTaskDelay(STATUS1_CYCLE_TIME);
++		SEGGER_SYSVIEW_OnTaskStopExec();
+ 	}
+ }
+ 
+-- 
+2.22.0.windows.1
+
