@@ -8,7 +8,7 @@
 
 #include "control.h"
 
-
+uint8_t currentTruckSpeed =0;
 
 void stateControl(void *parameters)
 {

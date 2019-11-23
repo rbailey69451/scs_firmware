@@ -32,7 +32,7 @@
 #include "isotp_link.h"
 #include "UDS_DTC.h"
 #include "allInOneDefines.h"
-
+#include "control.h"
 
 
 /*--Defines--*/
@@ -494,7 +494,23 @@ void CAN1_RecieveMessage(void * parameters)
 		beenhere1++;
 		bitFieldValue = 0;
 
-		if(messageStruct.messageID == SCA_C23_AR_ID)
+
+		if(messageStruct.messageID == CCSV_ID )
+		{
+#ifndef FLASHLOADER
+			//we divide by 256 because this spn is 1/256 kph per bit
+			currentTruckSpeed = messageStruct.data.data0_32bits.CCVS.values.wheelspeed /256;
+			if(currentTruckSpeed > SUSP_HIGH_SPEED)
+			{
+				//lower the truck command
+			}
+			else if (currentTruckSpeed <SUSP_LOW_SPEED)
+			{
+				//raise the truck back up.
+			}
+#endif
+		}
+		else if(messageStruct.messageID == SCA_C23_AR_ID)
 		{
 #ifndef FLASHLOADER
 			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.CRC_SG_SCA_C23_AR_Pkt;
