@@ -9,6 +9,9 @@
 #define SRC_CONTROL_H_
 
 #include <stdint.h>
+#include <stdbool.h>
+
+#include "FreeRTOS.h"
 
 /*Set Speeds*/
 #define SUSP_HIGH_SPEED 50					/*kph - Speed when transision to high suspension setting*/

@@ -7,6 +7,11 @@
 
 
 #include "control.h"
+#include "SEGGER_SYSVIEW.h"
+
+
+
+#include "task.h"
 
 uint8_t currentTruckSpeed =0;
 
@@ -29,7 +34,7 @@ void stateControl(void *parameters)
 
 		//else run in calibrate mode?
 
-
+		vTaskDelay(1);
 
 
 	}

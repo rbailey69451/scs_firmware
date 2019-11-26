@@ -117,7 +117,7 @@ void rtos_start( void )
 	xAdcMutex = xSemaphoreCreateMutex();
 
 
-	xTaskCreate(CAN1_SendStatus, "CAN1_SendStatus", 256, NULL, 2, &can1_send);
+
 
 	xTaskCreate(runADC_convert, "runADC_convert", 256, NULL, 3, &convert_acd);
 
@@ -126,6 +126,8 @@ void rtos_start( void )
 	xTaskCreate(CAN2_RecieveMessage, "CAN2 receive", 256, ( void * ) xQueue1, 1, &can2_rec);
 
 	xTaskCreate(valveTransition, "valve control", 256, ( void * ) xQueue1, 3, &valve_tran);
+
+	xTaskCreate(CAN1_SendStatus, "CAN1_SendStatus", 256, NULL, 2, &can1_send);
 
 	xTaskCreate(IMI_UDS, "ECP UDS task", 256, NULL, 2, &ECP_UDS1);
 
