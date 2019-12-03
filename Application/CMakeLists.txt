@@ -29,7 +29,7 @@ SET(BIN_NAME SCS_App)
 #c flags that where pulled out.... -funsigned-bitfields  -fshort-enums -fno-jump-tables -g3 -pedantic -Wall -Wextra -c -fmessage-length=0 -fsigned-char -ffunction-sections -fdata-sections -Wstrict-prototypes --save-temps
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS}  -std=c99 -DCPU_S32K144HFT0VLLT -DS32K -DDEV_ERROR_DETECT   -mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16")
 SET(CMAKE_C_FLAGS_RELEASE " -Os ")
-SET(CMAKE_C_FLAGS_DEBUG "  -g3")
+SET(CMAKE_C_FLAGS_DEBUG " -Og -g3")
 SET(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} --entry=Reset_Handler -T \"${CMAKE_SOURCE_DIR}/S32K144_64_flash.ld\" -Xlinker --gc-sections -mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -specs=nano.specs -specs=nosys.specs ")
 #SET(CMAKE_EXE_LINKER_FLAGS_RELEASE " -Wl,--gc-sections")
 #############################################################################################
