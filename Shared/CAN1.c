@@ -502,11 +502,11 @@ void CAN1_RecieveMessage(void * parameters)
 			currentTruckSpeed = messageStruct.data.data0_32bits.CCVS.values.wheelspeed /256;
 			if(currentTruckSpeed > SUSP_HIGH_SPEED)
 			{
-				//lower the truck command
+				currentCommand = SUSP_LOW;
 			}
 			else if (currentTruckSpeed <SUSP_LOW_SPEED)
 			{
-				//raise the truck back up.
+				currentCommand = SUSP_HIGH;
 			}
 #endif
 		}

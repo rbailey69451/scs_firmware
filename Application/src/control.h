@@ -32,7 +32,7 @@ typedef enum {
 } Sys_StateTypeDef;
 
 
-
+Sys_StateTypeDef currentCommand;
 
 
 

@@ -27,12 +27,12 @@
 		<link>
 			<name>Externals</name>
 			<type>2</type>
-			<location>C:/Repo/scs_firmware/Externals</location>
+			<locationURI>WORKSPACE_LOC/scs_firmware/externals</locationURI>
 		</link>
 		<link>
 			<name>Shared</name>
 			<type>2</type>
-			<location>C:/Repo/scs_firmware/Shared</location>
+			<locationURI>WORKSPACE_LOC/scs_firmware/Shared</locationURI>
 		</link>
 	</linkedResources>
 </projectDescription>
