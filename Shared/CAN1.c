@@ -53,7 +53,7 @@
  * flash variables declared here
  */
   /* Write your local variable definition here */
-    status_t ret;        /* Store the driver APIs return code */
+//    status_t ret;        /* Store the driver APIs return code */
 //    uint32_t address;
 //    uint32_t size;
     uint32_t failAddr;
@@ -432,7 +432,7 @@ void CAN1_Rec_Init(void)
 	FLEXCAN_DRV_ConfigRxFifo(CAN_INST_1, FLEXCAN_RX_FIFO_ID_FORMAT_A, IDTable);
 
 	FLEXCAN_DRV_SetRxMaskType(CAN_INST_1,FLEXCAN_RX_MASK_INDIVIDUAL );
-	ret = FLEXCAN_DRV_SetRxIndividualMask(CAN_INST_1, FLEXCAN_MSG_ID_EXT , 6 , 0x1FFFFF00);
+	FLEXCAN_DRV_SetRxIndividualMask(CAN_INST_1, FLEXCAN_MSG_ID_EXT , 6 , 0x1FFFFF00);
 	backdoor=0;
 }
 

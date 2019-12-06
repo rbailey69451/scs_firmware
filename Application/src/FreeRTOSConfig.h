@@ -71,6 +71,7 @@
 #ifndef FREERTOS_CONFIG_H
 #define FREERTOS_CONFIG_H
 
+#include "irq.h"
 /*-----------------------------------------------------------
  * Application specific definitions.
  *
@@ -116,7 +117,7 @@
 /* API functions definitions */
 #define INCLUDE_vTaskPrioritySet                 1
 #define INCLUDE_uxTaskPriorityGet                1
-#define INCLUDE_vTaskDelete                      1
+#define INCLUDE_vTaskDelete                      0
 #define INCLUDE_vTaskSuspend                     1
 #define INCLUDE_vTaskDelayUntil                  1
 #define INCLUDE_vTaskDelay                       1
@@ -188,7 +189,7 @@ See http://www.FreeRTOS.org/RTOS-Cortex-M3-M4.html. */
 #endif
 
 /* Definition assert() function. */
-#define configASSERT(x)                          if((x)==0) { taskDISABLE_INTERRUPTS(); for( ;; ); }
+#define configASSERT(x)                          if((x)==0) { taskDISABLE_INTERRUPTS(); crash_func(); for( ;; ); }
 
 /* Tickless Idle Mode */
 #define configUSE_TICKLESS_IDLE                  0 

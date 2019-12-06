@@ -117,15 +117,15 @@ void rtos_start( void )
 	xAdcMutex = xSemaphoreCreateMutex();
 
 
+//	taskENTER_CRITICAL();
 
-
-	xTaskCreate(runADC_convert, "runADC_convert", 256, NULL, 3, &convert_acd);
+	xTaskCreate(runADC_convert, "runADC_convert", 256, NULL, 4, &convert_acd);
 
 	xTaskCreate(CAN1_RecieveMessage, "CAN1 receive", 256, ( void * ) xQueue1, 1, &can1_rec);
 
 	xTaskCreate(CAN2_RecieveMessage, "CAN2 receive", 256, ( void * ) xQueue1, 1, &can2_rec);
 
-	xTaskCreate(valveTransition, "valve control", 256, ( void * ) xQueue1, 3, &valve_tran);
+	xTaskCreate(valveTransition, "valve control", 256, ( void * ) xQueue1, 4, &valve_tran);
 
 	xTaskCreate(CAN1_SendStatus, "CAN1_SendStatus", 256, NULL, 2, &can1_send);
 
@@ -133,6 +133,7 @@ void rtos_start( void )
 
 	xTaskCreate(stateControl, "State control", 256, ( void * ) xQueue1, 2,&control_State);
 
+//	taskEXIT_CRITICAL();
 
 	//Do a valve test?
 	valveStartParam testMessage;

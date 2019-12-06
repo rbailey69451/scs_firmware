@@ -203,7 +203,7 @@ void AddToChronoStackRAM(int8_t DTCRecordNum)
 {
 		bool match = false;
 		bool room = false;
-		uint8_t i;
+		int8_t i;
 		uint8_t	MatchNumber=10;
 		uint8_t	RoomNumber=0;
 /*

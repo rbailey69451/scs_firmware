@@ -43,7 +43,7 @@
  */
 
 /* Write your local variable definition here */
-    status_t ret;        /* Store the driver APIs return code */
+//    status_t ret;        /* Store the driver APIs return code */
 //    uint32_t address;
 //    uint32_t size;
     uint32_t failAddr;

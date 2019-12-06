@@ -219,7 +219,7 @@ void convertAdcChan()
  * Notes: 	repeating ADC RTOS task that both reads the current ADC channels 
  *			and starts new ADC conversion processes
  */
-void runADC_convert(void *parameters)
+void runADC_convert(void * parameters )
 {
 	for( ;; )
 	{

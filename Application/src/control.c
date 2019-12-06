@@ -22,12 +22,12 @@ QueueHandle_t xQueue1;
 
 #define DEADBAND	10
 uint8_t currentTruckSpeed =0;
-uint32_t desiredHeight = 0;
+uint32_t desiredHeight = 2000;
 
 
 void openBleedValve(void);
 void closeBleedValve(void);
-void openfillValve(void);
+void openFillValve(void);
 void closeFillValve(void);
 
 
@@ -70,7 +70,7 @@ void stateControl(void *parameters)
 			else if (heightADC < (desiredHeight-DEADBAND))
 			{
 				//fill
-				closeBleedValve();
+				openFillValve();
 				frontAxleState = SUSP_RAISING;
 			}
 			break;
