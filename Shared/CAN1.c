@@ -32,7 +32,7 @@
 #include "isotp_link.h"
 #include "UDS_DTC.h"
 #include "allInOneDefines.h"
-
+#include "control.h"
 
 
 /*--Defines--*/
@@ -53,7 +53,7 @@
  * flash variables declared here
  */
   /* Write your local variable definition here */
-    status_t ret;        /* Store the driver APIs return code */
+//    status_t ret;        /* Store the driver APIs return code */
 //    uint32_t address;
 //    uint32_t size;
     uint32_t failAddr;
@@ -432,7 +432,7 @@ void CAN1_Rec_Init(void)
 	FLEXCAN_DRV_ConfigRxFifo(CAN_INST_1, FLEXCAN_RX_FIFO_ID_FORMAT_A, IDTable);
 
 	FLEXCAN_DRV_SetRxMaskType(CAN_INST_1,FLEXCAN_RX_MASK_INDIVIDUAL );
-	ret = FLEXCAN_DRV_SetRxIndividualMask(CAN_INST_1, FLEXCAN_MSG_ID_EXT , 6 , 0x1FFFFF00);
+	FLEXCAN_DRV_SetRxIndividualMask(CAN_INST_1, FLEXCAN_MSG_ID_EXT , 6 , 0x1FFFFF00);
 	backdoor=0;
 }
 
@@ -494,7 +494,23 @@ void CAN1_RecieveMessage(void * parameters)
 		beenhere1++;
 		bitFieldValue = 0;
 
-		if(messageStruct.messageID == SCA_C23_AR_ID)
+
+		if(messageStruct.messageID == CCSV_ID )
+		{
+#ifndef FLASHLOADER
+			//we divide by 256 because this spn is 1/256 kph per bit
+			currentTruckSpeed = messageStruct.data.data0_32bits.CCVS.values.wheelspeed /256;
+			if(currentTruckSpeed > SUSP_HIGH_SPEED)
+			{
+				currentCommand = SUSP_LOW;
+			}
+			else if (currentTruckSpeed <SUSP_LOW_SPEED)
+			{
+				currentCommand = SUSP_HIGH;
+			}
+#endif
+		}
+		else if(messageStruct.messageID == SCA_C23_AR_ID)
 		{
 #ifndef FLASHLOADER
 			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.CRC_SG_SCA_C23_AR_Pkt;

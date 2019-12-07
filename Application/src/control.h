@@ -8,6 +8,16 @@
 #ifndef SRC_CONTROL_H_
 #define SRC_CONTROL_H_
 
+#include <stdint.h>
+#include <stdbool.h>
+
+#include "FreeRTOS.h"
+
+/*Set Speeds*/
+#define SUSP_HIGH_SPEED 50					/*kph - Speed when transision to high suspension setting*/
+#define SUSP_LOW_SPEED 55						/*kph - Speed when transition to low suspension setting*/
+
+uint8_t currentTruckSpeed;
 
 void stateControl(void *parameters);
 
@@ -22,7 +32,7 @@ typedef enum {
 } Sys_StateTypeDef;
 
 
-
+Sys_StateTypeDef currentCommand;
 
 
 

@@ -47,20 +47,21 @@ MEMORY
   /* Flash application logical block 0x00040000 - 0x0007FFFF */
 
   /* Actual location of application at 0x0004000 */
-   m_interrupts          (RX)  : ORIGIN = 0x00040000, LENGTH = 0x00000400
-   m_flash_config        (RX)  : ORIGIN = 0x00040400, LENGTH = 0x00000010 
+   m_interrupts          (RX)  : ORIGIN = 0x00000000, LENGTH = 0x00000400
+   m_flash_config        (RX)  : ORIGIN = 0x00000400, LENGTH = 0x00000010 
   /* DO NOT modify m_flash_data memory location BOOTLOCK code expects the m_flash_data at this address 0x00040410  */
-   m_flash_data          (RX)  : ORIGIN = 0x00040410, LENGTH = 0x00000100
-   m_text                (RX)  : ORIGIN = 0x00040510, LENGTH = 0x0003FAF0 
+   m_flash_data          (RX)  : ORIGIN = 0x00000410, LENGTH = 0x00000100
+   m_text                (RX)  : ORIGIN = 0x00000510, LENGTH = 0x0003FAF0 
 
   /* SRAM_L */
  /* m_data                (RW)  : ORIGIN = 0x1FFF8000, LENGTH = 0x00008000*/
- 	m_data                (RW)  : ORIGIN = 0x1FFF8000, LENGTH = 0x00002000
- 	m_buffer              (W)   : ORIGIN = 0x1FFFA000, LENGTH = 0x00004000
+  	m_buffer              (W)   : ORIGIN = 0x1FFF8000, LENGTH = 0x00004000
+ 	m_data                (RW)  : ORIGIN = 0x1FFFC000, LENGTH = 0x0000AFFF
+
 
   /* SRAM_U */
-/*  m_data_2              (RW)  : ORIGIN = 0x20000000, LENGTH = 0x00007000*/
-	m_data_2              (RW)  : ORIGIN = 0x1FFFE000, LENGTH = 0x00009000
+/*	m_data_2              (RW)  : ORIGIN = 0x20000000, LENGTH = 0x00007000*/
+/*	m_data_2              (RW)  : ORIGIN = 0x1FFFE000, LENGTH = 0x00009000*/
 }
 
 /* Define output sections */
@@ -165,12 +166,12 @@ SECTIONS
 
   /* Custom Section Block that can be used to place data at absolute address. */
   /* Use __attribute__((section (".customSection"))) to place data here. */
-  .customSectionBlock  ORIGIN(m_data_2) : AT(__CUSTOM_ROM)
+  .customSectionBlock  ORIGIN(m_data) : AT(__CUSTOM_ROM)
   {
     __customSection_start__ = .;
     KEEP(*(.customSection))  /* Keep section even if not referenced. */
     __customSection_end__ = .;
-  } > m_data_2
+  } > m_data
   __CUSTOM_END = __CUSTOM_ROM + (__customSection_end__ - __customSection_start__);
   __CRC_END = __CUSTOM_END;
   
@@ -188,7 +189,7 @@ SECTIONS
   .bss :
   {
     /* This is used by the startup in order to initialize the .bss section. */
-    . = ALIGN(4);
+    . = ALIGN(8);
     __BSS_START = .;
     __bss_start__ = .;
     *(.bss)
@@ -197,7 +198,7 @@ SECTIONS
     . = ALIGN(4);
     __bss_end__ = .;
     __BSS_END = .;
-  } > m_data_2
+  } > m_data
 
    /* Put heap section after the program data */
   .heap :
@@ -213,24 +214,27 @@ SECTIONS
     __HeapLimit = .;
     __heap_limit = .;
     __heap_end__ = .;
-  } > m_data_2
+  } > m_data
 
   /* Initializes stack on the end of block */
-  __StackTop   = ORIGIN(m_data_2) + LENGTH(m_data_2);
+  __StackTop   = ORIGIN(m_data) + LENGTH(m_data);
   __StackLimit = __StackTop - STACK_SIZE;
   PROVIDE(__stack = __StackTop);
   __RAM_END = __StackTop;
 
-  .stack __StackLimit :
+  .stack :
   {
     . = ALIGN(8);
-    __stack_start__ = .;
     . += STACK_SIZE;
-    __stack_end__ = .;
-  } > m_data_2
+  } > m_data
+
+  /* Initializes stack on the end of block */
+  __StackTop   = ORIGIN(m_data) + LENGTH(m_data);
+  __StackLimit = __StackTop - STACK_SIZE;
+  PROVIDE(__stack = __StackTop);
 
   .ARM.attributes 0 : { *(.ARM.attributes) }
 
-  ASSERT(__StackLimit >= __HeapLimit, "region m_data_2 overflowed with stack and heap")
+  ASSERT(__StackLimit >= __HeapLimit, "region m_data overflowed with stack and heap")
 }
 
