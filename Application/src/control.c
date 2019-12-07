@@ -33,6 +33,9 @@ void closeFillValve(void);
 
 void stateControl(void *parameters)
 {
+
+	xQueue1 = ( QueueHandle_t) parameters;
+
 	for( ;; )
 	{
 
@@ -84,7 +87,7 @@ void stateControl(void *parameters)
 
 		//else run in calibrate mode?
 
-		vTaskDelay(1);
+		vTaskDelay(10);
 
 
 	}
