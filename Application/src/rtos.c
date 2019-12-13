@@ -41,6 +41,7 @@
 #include "UDS_DTC.h"
 #include "flexcan_hw_access.h"
 #include "control.h"
+#include "height.h"
 
 #include "SEGGER_SYSVIEW.h"
 #include "SEGGER_RTT.h"
@@ -62,6 +63,7 @@ TaskHandle_t	valve_tran = NULL;
 
 TaskHandle_t	ECP_UDS1 = NULL;
 TaskHandle_t	control_State = NULL;
+TaskHandle_t	height_filter = NULL;
 
 uint8_t sleep_flag = AWAKE;
 
@@ -132,6 +134,8 @@ void rtos_start( void )
 	xTaskCreate(IMI_UDS, "ECP UDS task", 256, NULL, 2, &ECP_UDS1);
 
 	xTaskCreate(stateControl, "State control", 256, ( void * ) xQueue1, 2,&control_State);
+
+	xTaskCreate(heightFilter, "Height Filter", 256, NULL, 2,&height_filter);
 
 //	taskEXIT_CRITICAL();
 

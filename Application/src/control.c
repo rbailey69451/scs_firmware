@@ -10,19 +10,22 @@
 #include "SEGGER_SYSVIEW.h"
 
 //will need swapped for height at some point
-#include "ADC.h"
+#include "height.h"
 
 Sys_StateTypeDef currentCommand = SUSP_MAINTAIN;
 Sys_StateTypeDef frontAxleState = SUSP_MAINTAIN;
+Sys_StateTypeDef rearAxleState = SUSP_MAINTAIN;
 
 #include "task.h"
 #include "valves.h"
 
 QueueHandle_t xQueue1;
 
-#define DEADBAND	10
+#define DEADBAND	0.2
 uint8_t currentTruckSpeed =0;
-uint32_t desiredHeight = 2000;
+float desiredHeight = 50.0;
+volatile float frontHeight;
+volatile float rearHeight;
 
 
 void openBleedValve(void);
@@ -36,17 +39,18 @@ void stateControl(void *parameters)
 
 	xQueue1 = ( QueueHandle_t) parameters;
 
+
 	for( ;; )
 	{
 
 		//get the current height from ADC
-		uint32_t heightADC = analogValues.INPUT3_ADC0;
-
+		frontHeight = getHeight1();
+		rearHeight =  getHeight2();
 
 		switch(frontAxleState)
 		{
 		case SUSP_RAISING:
-			if(heightADC > desiredHeight)
+			if(frontHeight > desiredHeight)
 			{
 				//Turn off valve
 				closeFillValve();
@@ -54,7 +58,7 @@ void stateControl(void *parameters)
 			}
 			break;
 		case SUSP_LOWERING:
-			if(heightADC < desiredHeight)
+			if(frontHeight < desiredHeight)
 			{
 				//turn off valve
 				closeBleedValve();
@@ -63,14 +67,14 @@ void stateControl(void *parameters)
 			break;
 		case SUSP_MAINTAIN:
 			//to high
-			if(heightADC > (desiredHeight+DEADBAND))
+			if(frontHeight > (desiredHeight+DEADBAND))
 			{
 				//bleed
 				openBleedValve();
 				frontAxleState = SUSP_LOWERING;
 			}
 			//to low
-			else if (heightADC < (desiredHeight-DEADBAND))
+			else if (frontHeight < (desiredHeight-DEADBAND))
 			{
 				//fill
 				openFillValve();
@@ -87,7 +91,7 @@ void stateControl(void *parameters)
 
 		//else run in calibrate mode?
 
-		vTaskDelay(10);
+		vTaskDelay(100);
 
 
 	}
