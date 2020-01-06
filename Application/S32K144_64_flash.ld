@@ -47,11 +47,11 @@ MEMORY
   /* Flash application logical block 0x00040000 - 0x0007FFFF */
 
   /* Actual location of application at 0x0004000 */
-   m_interrupts          (RX)  : ORIGIN = 0x00000000, LENGTH = 0x00000400
-   m_flash_config        (RX)  : ORIGIN = 0x00000400, LENGTH = 0x00000010 
+   m_interrupts          (RX)  : ORIGIN = 0x00040000, LENGTH = 0x00000400
+   m_flash_config        (RX)  : ORIGIN = 0x00040400, LENGTH = 0x00000010 
   /* DO NOT modify m_flash_data memory location BOOTLOCK code expects the m_flash_data at this address 0x00040410  */
-   m_flash_data          (RX)  : ORIGIN = 0x00000410, LENGTH = 0x00000100
-   m_text                (RX)  : ORIGIN = 0x00000510, LENGTH = 0x0003FAF0 
+   m_flash_data          (RX)  : ORIGIN = 0x00040410, LENGTH = 0x00000100
+   m_text                (RX)  : ORIGIN = 0x00040510, LENGTH = 0x0003FAF0 
 
   /* SRAM_L */
  /* m_data                (RW)  : ORIGIN = 0x1FFF8000, LENGTH = 0x00008000*/

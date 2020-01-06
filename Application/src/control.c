@@ -28,10 +28,10 @@ volatile float frontHeight;
 volatile float rearHeight;
 
 
-void openBleedValve(void);
-void closeBleedValve(void);
-void openFillValve(void);
-void closeFillValve(void);
+void openBleedValve(axle_ConTypeDef axle);
+void closeBleedValve(axle_ConTypeDef axle);
+void openFillValve(axle_ConTypeDef axle);
+void closeFillValve(axle_ConTypeDef axle);
 
 
 void stateControl(void *parameters)
@@ -53,7 +53,7 @@ void stateControl(void *parameters)
 			if(frontHeight > desiredHeight)
 			{
 				//Turn off valve
-				closeFillValve();
+				closeFillValve(FRONT_AXLE);
 				frontAxleState = SUSP_MAINTAIN;
 			}
 			break;
@@ -61,7 +61,7 @@ void stateControl(void *parameters)
 			if(frontHeight < desiredHeight)
 			{
 				//turn off valve
-				closeBleedValve();
+				closeBleedValve(FRONT_AXLE);
 				frontAxleState = SUSP_MAINTAIN;
 			}
 			break;
@@ -70,15 +70,53 @@ void stateControl(void *parameters)
 			if(frontHeight > (desiredHeight+DEADBAND))
 			{
 				//bleed
-				openBleedValve();
+				openBleedValve(FRONT_AXLE);
 				frontAxleState = SUSP_LOWERING;
 			}
 			//to low
 			else if (frontHeight < (desiredHeight-DEADBAND))
 			{
 				//fill
-				openFillValve();
+				openFillValve(FRONT_AXLE);
 				frontAxleState = SUSP_RAISING;
+			}
+			break;
+		default:
+			break;
+
+		}
+		switch(rearAxleState)
+		{
+		case SUSP_RAISING:
+			if(rearHeight > desiredHeight)
+			{
+				//Turn off valve
+				closeFillValve(REAR_AXLE);
+				rearAxleState = SUSP_MAINTAIN;
+			}
+			break;
+		case SUSP_LOWERING:
+			if(rearHeight < desiredHeight)
+			{
+				//turn off valve
+				closeBleedValve(REAR_AXLE);
+				rearAxleState = SUSP_MAINTAIN;
+			}
+			break;
+		case SUSP_MAINTAIN:
+			//to high
+			if(rearHeight > (desiredHeight+DEADBAND))
+			{
+				//bleed
+				openBleedValve(REAR_AXLE);
+				rearAxleState = SUSP_LOWERING;
+			}
+			//to low
+			else if (rearHeight < (desiredHeight-DEADBAND))
+			{
+				//fill
+				openFillValve(REAR_AXLE);
+				rearAxleState = SUSP_RAISING;
 			}
 			break;
 		default:
@@ -98,39 +136,67 @@ void stateControl(void *parameters)
 
 }
 
-void openBleedValve()
+void openBleedValve(axle_ConTypeDef axle)
 {
 	valveStartParam valveMessage;
-	valveMessage.Valve = 1; //need to define this to match the base
+	if (axle == FRONT_AXLE)
+	{
+		valveMessage.Valve = VALVE6; //this matchs the base
+	}
+	else
+	{
+		valveMessage.Valve = VALVE5; //this matchs the base
+	}
 	valveMessage.ValveDir = VALVE_OPEN;
 	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );
 	UBaseType_t sent = xQueueSend( xQueue1, &valveMessage, 0 );	// valve states are different so send the command to valves.c
 
 }
 
-void closeBleedValve()
+void closeBleedValve(axle_ConTypeDef axle)
 {
 	valveStartParam valveMessage;
-	valveMessage.Valve = 1; //need to define this to match the base
+	if (axle == FRONT_AXLE)
+		{
+			valveMessage.Valve = VALVE6; //this matchs the base
+		}
+		else
+		{
+			valveMessage.Valve = VALVE5; //this matchs the base
+		}
 	valveMessage.ValveDir = VALVE_CLOSED;
 	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );
 	UBaseType_t sent = xQueueSend( xQueue1, &valveMessage, 0 );	// valve states are different so send the command to valves.c
 
 }
 
-void openFillValve()
+void openFillValve(axle_ConTypeDef axle)
 {
 	valveStartParam valveMessage;
-	valveMessage.Valve = 2; //need to define this to match the base
+	if (axle == FRONT_AXLE)
+		{
+			valveMessage.Valve = VALVE1; //this matchs the base
+		}
+		else
+		{
+			valveMessage.Valve = VALVE2; //this matchs the base
+		}
 	valveMessage.ValveDir = VALVE_OPEN;
 	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );
 	UBaseType_t sent = xQueueSend( xQueue1, &valveMessage, 0 );	// valve states are different so send the command to valves.c
 
 }
-void closeFillValve()
+void closeFillValve(axle_ConTypeDef axle)
 {
 	valveStartParam valveMessage;
-	valveMessage.Valve = 2; //need to define this to match the base
+	if (axle == FRONT_AXLE)
+		{
+			valveMessage.Valve = VALVE1; //this matchs the base
+		}
+		else
+		{
+			valveMessage.Valve = VALVE2; //this matchs the base
+		}
 	valveMessage.ValveDir = VALVE_CLOSED;
 	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );
 	UBaseType_t sent = xQueueSend( xQueue1, &valveMessage, 0 );	// valve states are different so send the command to valves.c

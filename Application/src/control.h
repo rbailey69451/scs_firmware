@@ -31,6 +31,11 @@ typedef enum {
 	SUSP_ERROR = 0x05U
 } Sys_StateTypeDef;
 
+typedef enum {
+	FRONT_AXLE = 0x00,
+	REAR_AXLE = 0x01
+}axle_ConTypeDef;
+
 
 Sys_StateTypeDef currentCommand;
 
