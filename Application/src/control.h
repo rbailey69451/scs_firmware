@@ -41,6 +41,10 @@ typedef enum {
 
 Sys_StateTypeDef currentCommand;
 
+Sys_StateTypeDef getFrontAxleState(void);
+Sys_StateTypeDef getRearAxleState(void);
+
+
 
 
 #endif /* SRC_CONTROL_H_ */

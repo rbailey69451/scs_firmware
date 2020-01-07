@@ -209,5 +209,9 @@ void setDesiredHeight(float frontHeight, float rearHeight)
 	desiredRearHeight = rearHeight;
 	desiredFrontHeight = frontHeight;
 }
+Sys_StateTypeDef getFrontAxleState(void)
+{ return frontAxleState;}
+Sys_StateTypeDef getRearAxleState(void)
+{ return rearAxleState;}
 
 

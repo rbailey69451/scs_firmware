@@ -152,7 +152,42 @@ typedef union
 	}values;
 	uint32_t data_reg;
 }j1939_CCVS_32_64;
+/*
+ * define for the J1939 message ASC1
+ * air suspension control 1
+ */
+typedef union
+{
+	struct
+	{
+		uint32_t nominalLevelFrontAxle : 4;
+		uint32_t nominalLevelRearAxle : 4;
+		uint32_t BelowNominalLevelFrontAxle : 2;
+		uint32_t BelowNominalLevelRearAxle : 2;
+		uint32_t AboveNominalLevelFrontAxle : 2;
+		uint32_t AboveNominalLevelRearAxle : 2;
+		uint32_t LoweringControlModeFrontAxle : 2;
+		uint32_t LoweringControlModeRearAxle : 2;
+		uint32_t LiftingControlModeFrontAxle : 2;
+		uint32_t LiftingControlModeRearAxle : 2;
+		uint32_t KneelingInformation : 4;
+		uint32_t LevelControlMode : 4;
+	}values;
+	uint32_t data_reg;
+}j1939_ASC1_0_32;
+typedef union
+{
+	struct
+	{
 
+		uint32_t unknown5 : 8;
+		uint32_t unknown6 : 8;
+		uint32_t unknown7 : 8;
+		uint32_t unknown8 : 8;
+
+	}values;
+	uint32_t data_reg;
+}j1939_ASC1_32_64;
 
 /*                                       
 **define structure for ecpcan1_ID
@@ -455,6 +490,7 @@ typedef struct
 			nm_appl_nmt_message_0_32 nm_appl_nmt;
 			cgw_c1_message_0_32 cgw_c1;
 			j1939_CCVS_0_32 CCVS;
+			j1939_ASC1_0_32 ASC1;
 		} data0_32bits; //stores bits 0 - 32
 		union
 		{
@@ -468,6 +504,7 @@ typedef struct
 			nm_appl_nmt_message_32_64 nm_appl_nmt;
 			cgw_c1_message_32_64 cgw_c1;
 			j1939_CCVS_32_64 CCVS;
+			j1939_ASC1_32_64 ASC1;
 		} data32_64bits; //stores bits 32 to 64
 	} data; //stores the message data
 } canMessageType;
