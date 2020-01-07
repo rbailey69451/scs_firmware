@@ -27,7 +27,8 @@ project(SCS_Application)
 SET(BIN_NAME SCS_App)
 
 #c flags that where pulled out.... -funsigned-bitfields  -fshort-enums -fno-jump-tables -g3 -pedantic -Wall -Wextra -c -fmessage-length=0 -fsigned-char -ffunction-sections -fdata-sections -Wstrict-prototypes --save-temps
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS}  -std=c99 -DCPU_S32K144HFT0VLLT -DS32K -DDEV_ERROR_DETECT   -mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16   -pedantic -Wall -Wextra  -funsigned-bitfields  -fshort-enums -fno-jump-tables  -fmessage-length=0 -fsigned-char -ffunction-sections -fdata-sections")
+# -pedantic -Wall -Wextra
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS}  -std=c99 -DCPU_S32K144HFT0VLLT -DS32K -DDEV_ERROR_DETECT   -mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16    -funsigned-bitfields  -fshort-enums -fno-jump-tables  -fmessage-length=0 -fsigned-char -ffunction-sections -fdata-sections")
 SET(CMAKE_C_FLAGS_RELEASE " -Os ")
 #-Og -g3
 SET(CMAKE_C_FLAGS_DEBUG " -fno-strict-aliasing -Og -g")

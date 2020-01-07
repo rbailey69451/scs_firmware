@@ -14,6 +14,7 @@
 
 #define SOLENOID_MAP_SIZE 20
 #define DISCRETE_MAP_SIZE 18
+#define HEIGHT_MAP_SIZE		4
 #define TIMING_SIZE 10
 #define FINGERPRINT_SIZE 20
 #define SERIAL_NUMBER_SIZE 10
@@ -21,7 +22,7 @@
 #define VERSION_AND_SIZE_SIZE 3
 /* In production update this version number so if in the future you
  * need to rearrange the system, you know what EEPROM storage they have */
-#define EEPROM_VERSION 1
+#define EEPROM_VERSION 2
 
 #define NUMBER_OF_LOGICAL_BLOCKS 2
 
@@ -118,6 +119,13 @@ void ConfigSettings_SetVINOriginal(uint8_t *);
 void ConfigSettings_SetVINCurrent(uint8_t *);
 void setDefaults();
 void setDefaultsParameters();
+
+void ConfigSettings_SetHeightMap(float* heightMap);
+void ConfigSettings_GetHeightMap(float* heightMap);
+
+
+void ConfigSettings_SetSpeed(uint8_t highSpeed, uint8_t lowSpeed);
+void ConfigSettings_GetSpeed(uint8_t highSpeed, uint8_t lowSpeed);
 
 uint8_t	backdoor;
 

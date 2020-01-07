@@ -23,7 +23,8 @@ QueueHandle_t xQueue1;
 
 #define DEADBAND	0.2
 uint8_t currentTruckSpeed =0;
-float desiredHeight = 50.0;
+float desiredRearHeight = 50.0;
+float desiredFrontHeight = 50.0;
 volatile float frontHeight;
 volatile float rearHeight;
 
@@ -50,7 +51,7 @@ void stateControl(void *parameters)
 		switch(frontAxleState)
 		{
 		case SUSP_RAISING:
-			if(frontHeight > desiredHeight)
+			if(frontHeight > desiredFrontHeight)
 			{
 				//Turn off valve
 				closeFillValve(FRONT_AXLE);
@@ -58,7 +59,7 @@ void stateControl(void *parameters)
 			}
 			break;
 		case SUSP_LOWERING:
-			if(frontHeight < desiredHeight)
+			if(frontHeight < desiredFrontHeight)
 			{
 				//turn off valve
 				closeBleedValve(FRONT_AXLE);
@@ -67,14 +68,14 @@ void stateControl(void *parameters)
 			break;
 		case SUSP_MAINTAIN:
 			//to high
-			if(frontHeight > (desiredHeight+DEADBAND))
+			if(frontHeight > (desiredFrontHeight+DEADBAND))
 			{
 				//bleed
 				openBleedValve(FRONT_AXLE);
 				frontAxleState = SUSP_LOWERING;
 			}
 			//to low
-			else if (frontHeight < (desiredHeight-DEADBAND))
+			else if (frontHeight < (desiredFrontHeight-DEADBAND))
 			{
 				//fill
 				openFillValve(FRONT_AXLE);
@@ -88,7 +89,7 @@ void stateControl(void *parameters)
 		switch(rearAxleState)
 		{
 		case SUSP_RAISING:
-			if(rearHeight > desiredHeight)
+			if(rearHeight > desiredRearHeight)
 			{
 				//Turn off valve
 				closeFillValve(REAR_AXLE);
@@ -96,7 +97,7 @@ void stateControl(void *parameters)
 			}
 			break;
 		case SUSP_LOWERING:
-			if(rearHeight < desiredHeight)
+			if(rearHeight < desiredRearHeight)
 			{
 				//turn off valve
 				closeBleedValve(REAR_AXLE);
@@ -105,14 +106,14 @@ void stateControl(void *parameters)
 			break;
 		case SUSP_MAINTAIN:
 			//to high
-			if(rearHeight > (desiredHeight+DEADBAND))
+			if(rearHeight > (desiredRearHeight+DEADBAND))
 			{
 				//bleed
 				openBleedValve(REAR_AXLE);
 				rearAxleState = SUSP_LOWERING;
 			}
 			//to low
-			else if (rearHeight < (desiredHeight-DEADBAND))
+			else if (rearHeight < (desiredRearHeight-DEADBAND))
 			{
 				//fill
 				openFillValve(REAR_AXLE);
@@ -202,3 +203,11 @@ void closeFillValve(axle_ConTypeDef axle)
 	UBaseType_t sent = xQueueSend( xQueue1, &valveMessage, 0 );	// valve states are different so send the command to valves.c
 
 }
+
+void setDesiredHeight(float frontHeight, float rearHeight)
+{
+	desiredRearHeight = rearHeight;
+	desiredFrontHeight = frontHeight;
+}
+
+

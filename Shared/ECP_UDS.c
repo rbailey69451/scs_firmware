@@ -121,7 +121,7 @@ struct
 
 
 /* RTOS task that constantly checks to see if a
-*
+ *
  * Function: IMIUds
  * Input: 	RTOS parameters (none)
  * Return: 	none
@@ -144,10 +144,10 @@ void IMI_UDS(void * argument)
 
 	switch (WhoAmI)
 	{
-		default:
-		case main_ecp:	mySendLink = &g_phylink;		break;
-		case child1:	mySendLink = &g_Can2PtoC1Link;	break;
-		case child2:	mySendLink = &g_Can2PtoC2Link;	break;
+	default:
+	case main_ecp:	mySendLink = &g_phylink;		break;
+	case child1:	mySendLink = &g_Can2PtoC1Link;	break;
+	case child2:	mySendLink = &g_Can2PtoC2Link;	break;
 	}
 
 
@@ -191,7 +191,7 @@ void IMI_UDS(void * argument)
 				/* Handle physical addressing message */
 			} else
 			{
-				 payload_size = 8;
+				payload_size = 8;
 			}
 
 			payload_size = UDS_GetIsotpLinkRecvBufSize(&g_funclink);
@@ -201,7 +201,7 @@ void IMI_UDS(void * argument)
 				UDS_parse(UDS_GetIsotpLinkRecvBuf(&g_funclink),&out_size);
 			} else
 			{
-				 payload_size = 0;
+				payload_size = 0;
 			}
 
 			payload_size = UDS_GetIsotpLinkRecvBufSize(&g_Can2PtoC1Link);
@@ -211,7 +211,7 @@ void IMI_UDS(void * argument)
 				UDS_parse_response(UDS_GetIsotpLinkRecvBuf(&g_Can2PtoC1Link),&out_size, child1);
 			} else
 			{
-				 payload_size = 0;
+				payload_size = 0;
 			}
 
 			payload_size = UDS_GetIsotpLinkRecvBufSize(&g_Can2PtoC2Link);
@@ -221,7 +221,7 @@ void IMI_UDS(void * argument)
 				UDS_parse_response(UDS_GetIsotpLinkRecvBuf(&g_Can2PtoC2Link),&out_size, child2);
 			} else
 			{
-				 payload_size = 0;
+				payload_size = 0;
 			}
 			break;
 		case child1:
@@ -236,7 +236,7 @@ void IMI_UDS(void * argument)
 				ParentPresent = true;
 			} else
 			{
-				 payload_size = 8;
+				payload_size = 8;
 			}
 
 			// Send Tester present response until we hear from parent (main_ecp)
@@ -259,7 +259,7 @@ void IMI_UDS(void * argument)
 				ParentPresent = true;
 			} else
 			{
-				 payload_size = 8;
+				payload_size = 8;
 			}
 
 			// Send Tester present response until we hear from parent (main_ecp)
@@ -283,115 +283,115 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 	ServiceIdentifier = data[0];
 	switch (ServiceIdentifier)
 	{
-		case DiagnosticSessionControl:
+	case DiagnosticSessionControl:
+	{
+		UDS_sendToChildren(data, *Msg_Size);
+		bool resetRequired = false;
+		// set resetRequired to be true when reset is needed
+		// See 10761 figure 15.3-1 and 15.3-2
+		switch (data[1])
 		{
-			UDS_sendToChildren(data, *Msg_Size);
-			bool resetRequired = false;
-			// set resetRequired to be true when reset is needed
-			// See 10761 figure 15.3-1 and 15.3-2
-			switch (data[1])
-			{
-				case DefaultSessionPPR:
-					UDSMode = DefaultSession;
-					ConfigSettings_SetSessionControl(UDSMode);
-					PositiveResponseMessageDiagnosticSessionControl(DefaultSessionPPR);
-					break;
-				case DefaultSessionNPPR:
-					UDSMode = DefaultSession;
-					ConfigSettings_SetSessionControl(UDSMode);
-					break;
-				case ProgrammingSessionPPR:
-					UDSMode = ProgrammingSession;
-					ConfigSettings_SetSessionControl(UDSMode);
-					ConfigSettings_SetReasonForRestart(RestartReason_SessionControl_DefaultSession);
-					NegativeResponseMessage(DiagnosticSessionControl, RequestCorrectRecievedResponsePending);
-					resetRequired =true;
-					break;
-				case ProgrammingSessionNPPR:
-					UDSMode = ProgrammingSession;
-					ConfigSettings_SetSessionControl(UDSMode);
-					resetRequired =true;
-					break;
-				case ExtendedDiagnosticSessionPPR:
-					UDSMode = ExtendedDiagnosticSession;
-					ConfigSettings_SetSessionControl(UDSMode);
-					PositiveResponseMessageDiagnosticSessionControl(ExtendedDiagnosticSessionPPR);
-					break;
-				case ExtendedDiagnosticSessionNPPR:
-					UDSMode = ExtendedDiagnosticSession;
-					ConfigSettings_SetSessionControl(UDSMode);
-					break;
-				default:
-					NegativeResponseMessage(DiagnosticSessionControl,SubFunctionNotSupported);
-					break;
-			} //End Switch data[1]
+		case DefaultSessionPPR:
+			UDSMode = DefaultSession;
+			ConfigSettings_SetSessionControl(UDSMode);
+			PositiveResponseMessageDiagnosticSessionControl(DefaultSessionPPR);
+			break;
+		case DefaultSessionNPPR:
+			UDSMode = DefaultSession;
+			ConfigSettings_SetSessionControl(UDSMode);
+			break;
+		case ProgrammingSessionPPR:
+			UDSMode = ProgrammingSession;
+			ConfigSettings_SetSessionControl(UDSMode);
+			ConfigSettings_SetReasonForRestart(RestartReason_SessionControl_DefaultSession);
+			NegativeResponseMessage(DiagnosticSessionControl, RequestCorrectRecievedResponsePending);
+			resetRequired =true;
+			break;
+		case ProgrammingSessionNPPR:
+			UDSMode = ProgrammingSession;
+			ConfigSettings_SetSessionControl(UDSMode);
+			resetRequired =true;
+			break;
+		case ExtendedDiagnosticSessionPPR:
+			UDSMode = ExtendedDiagnosticSession;
+			ConfigSettings_SetSessionControl(UDSMode);
+			PositiveResponseMessageDiagnosticSessionControl(ExtendedDiagnosticSessionPPR);
+			break;
+		case ExtendedDiagnosticSessionNPPR:
+			UDSMode = ExtendedDiagnosticSession;
+			ConfigSettings_SetSessionControl(UDSMode);
+			break;
+		default:
+			NegativeResponseMessage(DiagnosticSessionControl,SubFunctionNotSupported);
+			break;
+		} //End Switch data[1]
 
-			/* Reset the security every time the mode is changed */
-			securityAccess_ResetSecurity();
+							/* Reset the security every time the mode is changed */
+		securityAccess_ResetSecurity();
 #ifdef FLASHLOADER
-			BootloaderSeedKey_ResetSecurity();
+		BootloaderSeedKey_ResetSecurity();
 #endif
-			/* If a reset is required, we will now restart the device */
-			if (resetRequired) {
-				vTaskDelay ( RESET_WAIT );
-				S32K144_SystemSoftwareReset();
-			}
+		/* If a reset is required, we will now restart the device */
+		if (resetRequired) {
+			vTaskDelay ( RESET_WAIT );
+			S32K144_SystemSoftwareReset();
 		}
-			break;
-		case EcuReset:
-			UDS_sendToChildren(data, *Msg_Size);
-			switch (data[1])
-			{
-				case HardResetPPR:
-					// change to default session per FLASH-992
-					// 10747 section 8.1.3.1 - ECU starts in Default after power up (Hard reset)
-					ConfigSettings_SetSessionControl(DefaultSession);
+	}
+	break;
+	case EcuReset:
+		UDS_sendToChildren(data, *Msg_Size);
+		switch (data[1])
+		{
+		case HardResetPPR:
+			// change to default session per FLASH-992
+			// 10747 section 8.1.3.1 - ECU starts in Default after power up (Hard reset)
+			ConfigSettings_SetSessionControl(DefaultSession);
 
-					ConfigSettings_SetReasonForRestart(RestartReason_ECUReset_HardReset);
-					NegativeResponseMessage(EcuReset, RequestCorrectRecievedResponsePending);
-					vTaskDelay ( RESET_WAIT );
-					S32K144_SystemSoftwareReset();
+			ConfigSettings_SetReasonForRestart(RestartReason_ECUReset_HardReset);
+			NegativeResponseMessage(EcuReset, RequestCorrectRecievedResponsePending);
+			vTaskDelay ( RESET_WAIT );
+			S32K144_SystemSoftwareReset();
 
-					break;
-				case HardResetNPPR:
-					// change to default session per FLASH-992
-					// 10747 section 8.1.3.1 - ECU starts in Default after power up (Hard reset)
-					ConfigSettings_SetSessionControl(DefaultSession);
-					// no response needed just reset
-					vTaskDelay ( RESET_WAIT );
-					S32K144_SystemSoftwareReset();
-					break;
-				default:
-					NegativeResponseMessage(EcuReset,SubFunctionNotSupported);
-			}
 			break;
+		case HardResetNPPR:
+			// change to default session per FLASH-992
+			// 10747 section 8.1.3.1 - ECU starts in Default after power up (Hard reset)
+			ConfigSettings_SetSessionControl(DefaultSession);
+			// no response needed just reset
+			vTaskDelay ( RESET_WAIT );
+			S32K144_SystemSoftwareReset();
+			break;
+		default:
+			NegativeResponseMessage(EcuReset,SubFunctionNotSupported);
+		}
+		break;
 		case CommunicationControl:
 			UDS_sendToChildren(data, *Msg_Size);
 			switch (data[1])
 			{
-				case EnableRxAndTxPPR:
-					ComMode = EnableRxAndTx;
-					PositiveResponseMessageSimple(0x68, EnableRxAndTxPPR);
-					break;
-				case EnableRxAndDisableTxPPR:
-					ComMode = EnableRxAndDisableTx;
-					PositiveResponseMessageSimple(0x68, EnableRxAndDisableTxPPR);
-					break;
-				case EnableRxAndTxNPPR:
-					ComMode = EnableRxAndTx;
-					break;
-				case EnableRxAndDisableTxNPPR:
-					ComMode = EnableRxAndDisableTx;
-					break;
-				default:
-					NegativeResponseMessage(CommunicationControl,SubFunctionNotSupported);
-					break;
+			case EnableRxAndTxPPR:
+				ComMode = EnableRxAndTx;
+				PositiveResponseMessageSimple(0x68, EnableRxAndTxPPR);
+				break;
+			case EnableRxAndDisableTxPPR:
+				ComMode = EnableRxAndDisableTx;
+				PositiveResponseMessageSimple(0x68, EnableRxAndDisableTxPPR);
+				break;
+			case EnableRxAndTxNPPR:
+				ComMode = EnableRxAndTx;
+				break;
+			case EnableRxAndDisableTxNPPR:
+				ComMode = EnableRxAndDisableTx;
+				break;
+			default:
+				NegativeResponseMessage(CommunicationControl,SubFunctionNotSupported);
+				break;
 			} //End Switch data[1]
 			break;
-		case TesterPresent:
-			UDS_sendToChildren(data, *Msg_Size);
-			switch (data[1])
-			{
+			case TesterPresent:
+				UDS_sendToChildren(data, *Msg_Size);
+				switch (data[1])
+				{
 				case TesterPresentPPR:
 					TesterPresentStat = true;
 					PositiveResponseMessageSimple(0x7E, TesterPresentPPR);
@@ -402,203 +402,221 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 				default:
 					NegativeResponseMessage(TesterPresent, SubFunctionNotSupported);
 					break;
-			} //End Switch data[1]
-			break;
-		case ClearDiagnosticInformation:
-			DTC_ClearDiagnosticInformation(data, *Msg_Size);
-			break;
-		case ReadDTCInformation:
-			DTC_ReadDTCInformation(data, *Msg_Size);
-			break;
-		case ControlDtcSetting:
-			UDS_sendToChildren(data, *Msg_Size);
-			switch (data[1])
-			{
-				case ControlDTCSettingOnPPR:
-					DTCSetting = On;
-					PositiveResponseMessageSimple(0xC5, ControlDTCSettingOnPPR);
+				} //End Switch data[1]
+				break;
+				case ClearDiagnosticInformation:
+					DTC_ClearDiagnosticInformation(data, *Msg_Size);
 					break;
-				case ControlDTCSettingOffPPR:
-					DTCSetting = Off;
-					PositiveResponseMessageSimple(0xC5, ControlDTCSettingOffPPR);
+				case ReadDTCInformation:
+					DTC_ReadDTCInformation(data, *Msg_Size);
 					break;
-				case ControlDTCSettingOnNPPR:
-					DTCSetting = On;
+				case ControlDtcSetting:
+					UDS_sendToChildren(data, *Msg_Size);
+					switch (data[1])
+					{
+					case ControlDTCSettingOnPPR:
+						DTCSetting = On;
+						PositiveResponseMessageSimple(0xC5, ControlDTCSettingOnPPR);
+						break;
+					case ControlDTCSettingOffPPR:
+						DTCSetting = Off;
+						PositiveResponseMessageSimple(0xC5, ControlDTCSettingOffPPR);
+						break;
+					case ControlDTCSettingOnNPPR:
+						DTCSetting = On;
+						break;
+					case ControlDTCSettingOffNPPR:
+						DTCSetting = Off;
+						break;
+					default:
+						NegativeResponseMessage(ControlDtcSetting,SubFunctionNotSupported);
+						break;
+					} //End Switch data[1]
 					break;
-				case ControlDTCSettingOffNPPR:
-					DTCSetting = Off;
-					break;
-				default:
-					NegativeResponseMessage(ControlDtcSetting,SubFunctionNotSupported);
-					break;
-			} //End Switch data[1]
-			break;
-		case SecurityAccess:
-		{
-			uint8_t accessType = data[1];
-			// Security Access sub-functions described in table found in 10746 section 11.2
+					case SecurityAccess:
+					{
+						uint8_t accessType = data[1];
+						// Security Access sub-functions described in table found in 10746 section 11.2
 
-			if(true == security_isAccessTypeRequestSeed(accessType))
-			{
-				SecurityAccessResponse_t outputResponse;
-				uint16_t seed16 = 0xFFFF;
-				uint64_t seed64 = 0xFFFFFFFFFFFFFFFF;
-				SecurityAccessTypes_t securityTypeEnum = security_AccessToSecurityAccessType(accessType);
-				if(securityTypeEnum == SA_ECU_FLASH_MEMORY_REPROGRAMMING_FOR_SLP9)
-				{
-#ifdef FLASHLOADER
-					seed64 = BootloaderSeedKey_RequestSeed(&outputResponse);
-#else
-					outputResponse = SA_DENIED;
-#endif
-				}
-				else
-				{
-					seed16 = securityAccess_RequestSeed(security_AccessToSecurityAccessType(accessType),&outputResponse);
-				}
-				switch(outputResponse)
-				{
-					case SA_SEED_GENERATED:
-						/* Send the correct positive response depending on the type of access requested */
-						if(securityTypeEnum == SA_ECU_FLASH_MEMORY_REPROGRAMMING_FOR_SLP9)
+						if(true == security_isAccessTypeRequestSeed(accessType))
 						{
-							PositiveResponseMessageBootloaderSecurityAccessWithSeed(accessType, seed64);
+							SecurityAccessResponse_t outputResponse;
+							uint16_t seed16 = 0xFFFF;
+							uint64_t seed64 = 0xFFFFFFFFFFFFFFFF;
+							SecurityAccessTypes_t securityTypeEnum = security_AccessToSecurityAccessType(accessType);
+							if(securityTypeEnum == SA_ECU_FLASH_MEMORY_REPROGRAMMING_FOR_SLP9)
+							{
+#ifdef FLASHLOADER
+								seed64 = BootloaderSeedKey_RequestSeed(&outputResponse);
+#else
+								outputResponse = SA_DENIED;
+#endif
+							}
+							else
+							{
+								seed16 = securityAccess_RequestSeed(security_AccessToSecurityAccessType(accessType),&outputResponse);
+							}
+							switch(outputResponse)
+							{
+							case SA_SEED_GENERATED:
+								/* Send the correct positive response depending on the type of access requested */
+								if(securityTypeEnum == SA_ECU_FLASH_MEMORY_REPROGRAMMING_FOR_SLP9)
+								{
+									PositiveResponseMessageBootloaderSecurityAccessWithSeed(accessType, seed64);
+								}
+								else
+								{
+									PositiveResponseMessageSecurityAccessWithSeed(accessType, seed16);
+								}
+								break;
+							case SA_TIME_DELAY_NOT_EXPIRED: 	NegativeResponseMessage(SecurityAccess,RequiredTimeDelayNotExpired); 	break;
+							case SA_REQUEST_SEQUENCE_ERROR: 	NegativeResponseMessage(SecurityAccess,RequestSequenceError); 			break;
+							case SA_DENIED:
+								//This error will appear if the system is asked to generate a
+								//seed for a not implemented/allowed security access.
+								//UDS 677
+								NegativeResponseMessage(SecurityAccess,SubFunctionNotSupported);
+								break;
+							default: NegativeResponseMessage(SecurityAccess,ConditionsNotCorrect); break;
+							}
 						}
 						else
 						{
-							PositiveResponseMessageSecurityAccessWithSeed(accessType, seed16);
-						}
-						break;
-					case SA_TIME_DELAY_NOT_EXPIRED: 	NegativeResponseMessage(SecurityAccess,RequiredTimeDelayNotExpired); 	break;
-					case SA_REQUEST_SEQUENCE_ERROR: 	NegativeResponseMessage(SecurityAccess,RequestSequenceError); 			break;
-					case SA_DENIED:
-						//This error will appear if the system is asked to generate a
-						//seed for a not implemented/allowed security access.
-						//UDS 677
-						NegativeResponseMessage(SecurityAccess,SubFunctionNotSupported);
-						break;
-					default: NegativeResponseMessage(SecurityAccess,ConditionsNotCorrect); break;
-				}
-			}
-			else
-			{
 
-				/* We received a request to check the KEY.
-				 * Respond to that request, and send it to any
-				 * children ECP's
-				 */
-				if (WhoAmI == main_ecp)
-				{
-					uint8_t tempBuf[3];
-					tempBuf[0] = SecurityAccess;
-					tempBuf[1] = accessType-1; //Currently sending the key, so -1 is the request for seed.
-					/* Send a request for seed to the children */
-					UDS_sendToChildren(tempBuf, 2);
-				}
+							/* We received a request to check the KEY.
+							 * Respond to that request, and send it to any
+							 * children ECP's
+							 */
+							if (WhoAmI == main_ecp)
+							{
+								uint8_t tempBuf[3];
+								tempBuf[0] = SecurityAccess;
+								tempBuf[1] = accessType-1; //Currently sending the key, so -1 is the request for seed.
+								/* Send a request for seed to the children */
+								UDS_sendToChildren(tempBuf, 2);
+							}
 
-				/* reset the securityAccessAgregator structure */
-				securityAccessAgregator.requiredNumberOfPositiveResponses = UDS_numberOfChildrenPresent()+1; //Plus one for master and number of children
-				securityAccessAgregator.numberOfNegativeResponses = 0;
-				securityAccessAgregator.numberOfPositiveResponses = 0;
+							/* reset the securityAccessAgregator structure */
+							securityAccessAgregator.requiredNumberOfPositiveResponses = UDS_numberOfChildrenPresent()+1; //Plus one for master and number of children
+							securityAccessAgregator.numberOfNegativeResponses = 0;
+							securityAccessAgregator.numberOfPositiveResponses = 0;
 
-				uint8_t responseBuffer[3];
+							uint8_t responseBuffer[3];
 
-				SecurityAccessTypes_t securityTypeEnum = security_AccessToSecurityAccessType(accessType);
+							SecurityAccessTypes_t securityTypeEnum = security_AccessToSecurityAccessType(accessType);
 
-				SecurityAccessResponse_t response;
-				if(securityTypeEnum == SA_ECU_FLASH_MEMORY_REPROGRAMMING_FOR_SLP9)
-				{
+							SecurityAccessResponse_t response;
+							if(securityTypeEnum == SA_ECU_FLASH_MEMORY_REPROGRAMMING_FOR_SLP9)
+							{
 #ifdef FLASHLOADER
-					if(*Msg_Size != 6){ response = SA_INCORRECT_MSG_LENGTH; }
-					else
-					{
-						uint32_t key = (uint64_t)data[2]<<24 | (uint64_t)data[3]<<16 | (uint64_t)data[4]<<8 | (uint64_t)data[5];
-						response = BootloaderSeedKey_SendKey(key);
-					}
+								if(*Msg_Size != 6){ response = SA_INCORRECT_MSG_LENGTH; }
+								else
+								{
+									uint32_t key = (uint64_t)data[2]<<24 | (uint64_t)data[3]<<16 | (uint64_t)data[4]<<8 | (uint64_t)data[5];
+									response = BootloaderSeedKey_SendKey(key);
+								}
 #else
-					response = SA_REQUEST_SEQUENCE_ERROR;
+								response = SA_REQUEST_SEQUENCE_ERROR;
 
 #endif
-				}
-				else
-				{
-					if(*Msg_Size != 4){ response = SA_INCORRECT_MSG_LENGTH; }
-					else
-					{
-						uint16_t key = (uint16_t)data[2]<<8 | data[3];
-						response = securityAccess_SendKey(securityTypeEnum, key);
-					}
-				}
-				switch(response)
-				{
-//				case SA_POSITIVE_RESPONSE: 		PositiveResponseMessageSimple(0x67, accessType); 																	break;
-				case SA_POSITIVE_RESPONSE: 		responseBuffer[0]=0x67; responseBuffer[1]=accessType; 																break;
-//				case SA_INVALID_KEY: 			NegativeResponseMessage(SecurityAccess,InvalidKey); 																break;
-				case SA_INVALID_KEY: 			responseBuffer[0]=0x7F; responseBuffer[1]=SecurityAccess; responseBuffer[2]=InvalidKey;								break;
-//				case SA_REQUEST_SEQUENCE_ERROR: NegativeResponseMessage(SecurityAccess,RequestSequenceError); 														break;
-				case SA_REQUEST_SEQUENCE_ERROR: responseBuffer[0]=0x7F; responseBuffer[1]=SecurityAccess; responseBuffer[2]=RequestSequenceError;					break;
-//				case SA_INCORRECT_MSG_LENGTH:   NegativeResponseMessage(SecurityAccess,IncorrectMessageLengthOrInvalidFormat); 										break;
-				case SA_INCORRECT_MSG_LENGTH:   responseBuffer[0]=0x7F; responseBuffer[1]=SecurityAccess; responseBuffer[2]=IncorrectMessageLengthOrInvalidFormat; 	break;
-//				default: 						NegativeResponseMessage(SecurityAccess,ConditionsNotCorrect); 														break;
-				default: 						responseBuffer[0]=0x7F; responseBuffer[1]=SecurityAccess; responseBuffer[2]=ConditionsNotCorrect; 					break;
-				}
+							}
+							else
+							{
+								if(*Msg_Size != 4){ response = SA_INCORRECT_MSG_LENGTH; }
+								else
+								{
+									uint16_t key = (uint16_t)data[2]<<8 | data[3];
+									response = securityAccess_SendKey(securityTypeEnum, key);
+								}
+							}
+							switch(response)
+							{
+							//				case SA_POSITIVE_RESPONSE: 		PositiveResponseMessageSimple(0x67, accessType); 																	break;
+							case SA_POSITIVE_RESPONSE: 		responseBuffer[0]=0x67; responseBuffer[1]=accessType; 																break;
+							//				case SA_INVALID_KEY: 			NegativeResponseMessage(SecurityAccess,InvalidKey); 																break;
+							case SA_INVALID_KEY: 			responseBuffer[0]=0x7F; responseBuffer[1]=SecurityAccess; responseBuffer[2]=InvalidKey;								break;
+							//				case SA_REQUEST_SEQUENCE_ERROR: NegativeResponseMessage(SecurityAccess,RequestSequenceError); 														break;
+							case SA_REQUEST_SEQUENCE_ERROR: responseBuffer[0]=0x7F; responseBuffer[1]=SecurityAccess; responseBuffer[2]=RequestSequenceError;					break;
+							//				case SA_INCORRECT_MSG_LENGTH:   NegativeResponseMessage(SecurityAccess,IncorrectMessageLengthOrInvalidFormat); 										break;
+							case SA_INCORRECT_MSG_LENGTH:   responseBuffer[0]=0x7F; responseBuffer[1]=SecurityAccess; responseBuffer[2]=IncorrectMessageLengthOrInvalidFormat; 	break;
+							//				default: 						NegativeResponseMessage(SecurityAccess,ConditionsNotCorrect); 														break;
+							default: 						responseBuffer[0]=0x7F; responseBuffer[1]=SecurityAccess; responseBuffer[2]=ConditionsNotCorrect; 					break;
+							}
 
-				/* Add the response to the Key to the aggregated responses */
-				aggregateAndSendSecurityResponse(responseBuffer);
-			}
-
-			break;
-		} //End CaseSecurityAccess
-		case WriteDataByIdentifier:
-		{
-			DataIdentifier = ((uint16_t)data[1]) << 8 | ((uint16_t)data[2]);
-			if(isSystemLocked())
-			{
-				NegativeResponseMessage(WriteDataByIdentifier,SecurityAccessDenied);
-			}
-			else
-			{
-				switch ( DataIdentifier )
-				{
-					case WriteSWFingerPrint: WriteDataByIdentifierWriteSWFingerPrint(data, Msg_Size); break;
-
-					case WriteConfigurationFingerprint: WriteDataByIdentifierWriteConfigurationFingerPrint(data, Msg_Size); break;
-
-					case AdjustBlockSizeandSTminParameter:
-						// TODO: See FLASH 258 through 262 chapter 15 10761 Richard Question
-						break;
-
-					case MapingTable:
-					{
-						uint8_t solenoidMap[DISCRETE_MAP_SIZE];
-						ConfigSettings_GetDiscreteMap(solenoidMap);
-
-						memcpy (solenoidMap,&data[3],(size_t)(*Msg_Size-3));
-
-						ConfigSettings_SetDiscreteMap(solenoidMap);
-
-						PositiveResponseMessageWriteDataByIdentifier(DataIdentifier);
-						break;
-					}
-					case VESPTable:
-					{
-						uint8_t solenoidMap[SOLENOID_MAP_SIZE];
-						ConfigSettings_GetSolenoidMap(solenoidMap);
-
-						memcpy (solenoidMap,&data[3],(size_t)(*Msg_Size-3));
-
-						ConfigSettings_SetSolenoidMap(solenoidMap);
-
-						for(uint32_t i = 0; i < TOT_NUM_SOLINOIDS; i++)
-						{
-							//for each in the VEPSING table check if this valve exists in the ECP
-								valveCurrentStates[i].valveState = VALVE_UNKNOWN;
-								valveCurrentStates[i].valveTransitionState = VALVE_IDLE;
-								valveCurrentStates[i].controlName = solenoidMap[i];
+							/* Add the response to the Key to the aggregated responses */
+							aggregateAndSendSecurityResponse(responseBuffer);
 						}
-						PositiveResponseMessageWriteDataByIdentifier(DataIdentifier);
+
 						break;
-					}
+					} //End CaseSecurityAccess
+					case WriteDataByIdentifier:
+					{
+						DataIdentifier = ((uint16_t)data[1]) << 8 | ((uint16_t)data[2]);
+						if(isSystemLocked())
+						{
+							NegativeResponseMessage(WriteDataByIdentifier,SecurityAccessDenied);
+						}
+						else
+						{
+							switch ( DataIdentifier )
+							{
+							case WriteSWFingerPrint: WriteDataByIdentifierWriteSWFingerPrint(data, Msg_Size); break;
+
+							case WriteConfigurationFingerprint: WriteDataByIdentifierWriteConfigurationFingerPrint(data, Msg_Size); break;
+
+							case AdjustBlockSizeandSTminParameter:
+								// TODO: See FLASH 258 through 262 chapter 15 10761 Richard Question
+								break;
+
+							case MapingTable:
+							{
+								uint8_t solenoidMap[DISCRETE_MAP_SIZE];
+								ConfigSettings_GetDiscreteMap(solenoidMap);
+
+								memcpy (solenoidMap,&data[3],(size_t)(*Msg_Size-3));
+
+								ConfigSettings_SetDiscreteMap(solenoidMap);
+
+								PositiveResponseMessageWriteDataByIdentifier(DataIdentifier);
+								break;
+							}
+							case VESPTable:
+							{
+								uint8_t solenoidMap[SOLENOID_MAP_SIZE];
+								ConfigSettings_GetSolenoidMap(solenoidMap);
+
+								memcpy (solenoidMap,&data[3],(size_t)(*Msg_Size-3));
+
+								ConfigSettings_SetSolenoidMap(solenoidMap);
+
+								for(uint32_t i = 0; i < TOT_NUM_SOLINOIDS; i++)
+								{
+									//for each in the VEPSING table check if this valve exists in the ECP
+									valveCurrentStates[i].valveState = VALVE_UNKNOWN;
+									valveCurrentStates[i].valveTransitionState = VALVE_IDLE;
+									valveCurrentStates[i].controlName = solenoidMap[i];
+								}
+								PositiveResponseMessageWriteDataByIdentifier(DataIdentifier);
+								break;
+							}
+							case HeightTable:
+							{
+								float heightMap[HEIGHT_MAP_SIZE];
+								memcpy (heightMap, &data[3], (size_t)(*Msg_Size-3));
+
+								ConfigSettings_SetHeightMap(heightMap);
+								//this updates the currently used values
+								setHighAndLowHeights(heightMap);
+
+
+								PositiveResponseMessageWriteDataByIdentifier(DataIdentifier);
+								break;
+							}
+							case SpeedTable:
+							{
+
+								break;
+							}
 							/*
 							 * VIN code start here
 							 */
@@ -633,573 +651,587 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 								break;
 							}
 
-					default:
-						NegativeResponseMessage(WriteDataByIdentifier,RequestOutOfRange);
-						break;
-				} //End Switch DataIdentifier
-			}
-			break;
-		} //End Case WriteDataByIdentifier
-		case ReadDataByIdentifier:
-			{
-				uint16_t DataIdentifier;
-				DataIdentifier = ((uint16_t)data[1]) << 8 | ((uint16_t)data[2]);
-					switch(DataIdentifier)
-				{
-					case ReprogrammingAttemptCounter:
-					{
-						uint8_t buf[4];
-						uint16_t attempts = ConfigSettings_GetReprogrammingAttemptCounter();
-						buf[0] = (attempts >> 8) & 0xFF;
-						buf[1] = (attempts >> 0) & 0xFF;
-						buf[2] = (MAX_REPROGRAM_ATTEMPT >> 8) & 0xFF;
-						buf[2] = (MAX_REPROGRAM_ATTEMPT >> 0) & 0xFF;
-						PositiveResponseMessageReadDataByIdentifier(DataIdentifier, buf, 4);
-					}
-					case NumberOfAvailableDiscreteValueBytes:
-					{
-						uint8_t ECUDiscrete[1];
-						ECUDiscrete[0] = 0;
-						PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDiscrete, 1);
-						break;
-					}
-					case NumberOfAvailableAnalogValues:
-					{
-						uint8_t ECUAnalog[1];
-						ECUAnalog[0] = 0;
-						PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUAnalog, 1);
-						break;
-					}
-					case ActiveDiagnosticInformation:
-					{
-						uint8_t ECUDSI[4];
-						ECUDSI[0] = utillities_Get_StatusOfECU_states();
-						ECUDSI[1] = 0x00;
-						ECUDSI[2] = 0x01; // This is the diagnostic version??? according to jeremiah.west@daimler.com should be starting at 0x01
-						ECUDSI[3] = ConfigSettings_GetSessionControl();
-						PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDSI, 4);
-						break;
-					}
-					case FreightlinerECUIdentificationHWPartNumber:
-					{
-
-						uint8_t ECUDSI[13] = {'0', '6', '-', '9', '6', '3', '6', '3', '-', '0', '0', '0', ' '};
-						PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDSI, 13);
-						break;
-					}
-					case FreightlinerECUIdentificationSWPartNumber:
-					{
-						SwPartNumberAggregator.requiredNumberOfPositiveResponses = UDS_numberOfChildrenPresent()+1; //Plus one for master and number of children
-						SwPartNumberAggregator.numberOfPositiveResponses = 0;
-
-						pFlashStorage_getFreightlinerECUIdentificationSWPartNumber(SwPartNumberAggregator.mainVersion);
-						SwPartNumberAggregator.numberOfPositiveResponses++;
-
-						if(SwPartNumberAggregator.numberOfPositiveResponses == SwPartNumberAggregator.requiredNumberOfPositiveResponses)
-						{
-							SwPartNumberAggregatorSendMessage();
-						}
-
-						if (WhoAmI == main_ecp)
-						{
-							uint8_t tempBuf[3];
-							tempBuf[0] = ReadDataByIdentifier;
-							tempBuf[1] = (FreightlinerECUIdentificationSWPartNumber>>8)&0xFF;
-							tempBuf[2] = (FreightlinerECUIdentificationSWPartNumber)&0xFF;
-							/* Send a request for seed to the children */
-							UDS_sendToChildren(tempBuf, 3);
+							default:
+								NegativeResponseMessage(WriteDataByIdentifier,RequestOutOfRange);
+								break;
+							} //End Switch DataIdentifier
 						}
 						break;
-					}
-					case HardwareVersionInformation:
+					} //End Case WriteDataByIdentifier
+					case ReadDataByIdentifier:
 					{
-						HardwareVersion_t hardwareVersion;
-						ConfigSettings_GetHardwareVersion(&hardwareVersion);
-						uint8_t HWdata[3];
-						memcpy(&HWdata, &hardwareVersion, 3);
-						PositiveResponseMessageReadDataByIdentifier(DataIdentifier, HWdata, 3);
-						break;
-					}
-					case SoftwareVersionInformation:
-					{
-						uint8_t SWdata[3];
-						SoftwareVersion_t softwareVersion;
-						pFlashStorage_getApplicationSoftwareVersion(&softwareVersion);
-						memcpy(SWdata,&softwareVersion,3);
-						PositiveResponseMessageReadDataByIdentifier(DataIdentifier, SWdata, 3);
-						break;
-					}
-					case BootSoftwareVersionInformation:
-					{
-						uint8_t SWdata[3];
-						SoftwareVersion_t softwareVersion;
-						pFlashStorage_getBootLoaderSoftwareVersion(&softwareVersion);
-						memcpy(SWdata,&softwareVersion,3);
-						PositiveResponseMessageReadDataByIdentifier(DataIdentifier, SWdata, 3);
-						break;
-					}
-					case ECUModelType:
-					{
-						uint8_t ECUModel[1];
-						ECUModel[0] = ECUModel_NUMBER;
-						PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUModel, 1);
-						break;
-					}
-					case ECUSerialNumber:
-					{
-						//Get the lower useful half of the UUID
-						uint32_t midLowUUID = SIM->UIDML;
-						uint32_t lowUUID = SIM->UIDL;
-						uint8_t ECUSN[10];
-						ECUSN[0] = 0x00;
-						ECUSN[1] = 0x00;
-						ECUSN[2] = (midLowUUID >> 24) & 0xff;
-						ECUSN[3] = (midLowUUID >> 16) & 0xff;
-						ECUSN[4] = (midLowUUID >> 8) & 0xff;
-						ECUSN[5] = midLowUUID & 0xff;
-						ECUSN[6] = (lowUUID >> 24) & 0xff;
-						ECUSN[7] = (lowUUID >> 16) & 0xff;
-						ECUSN[8] = (lowUUID >> 8) & 0xff;
-						ECUSN[9] = lowUUID & 0xff;
-						PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUSN, 10);
-						break;
-					}
-					case SystemSupplierECUHardwarePartNumber:
-					{
-						uint8_t ECUSN[10];
-						ECUSN[0] = 2;
-						ECUSN[1] = 0;
-						ECUSN[2] = 0x0f;
-						ECUSN[3] = 0x0e;
-						ECUSN[4] = 0x0e;
-						ECUSN[5] = 0x0b;
-						ECUSN[6] = 0x0d;
-						ECUSN[7] = 0x0a;
-						ECUSN[8] = 0x0e;
-						ECUSN[9] = 0x0d;
-						PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUSN, 10);
-						break;
-					}
-					case SystemSupplierECUHardwareVersionNumber:
-					{
-						uint8_t ECUSN[10];
-						ECUSN[0] = 3;
-						ECUSN[1] = 0;
-						ECUSN[2] = 0x0f;
-						ECUSN[3] = 0x0e;
-						ECUSN[4] = 0x0e;
-						ECUSN[5] = 0x0b;
-						ECUSN[6] = 0x0d;
-						ECUSN[7] = 0x0a;
-						ECUSN[8] = 0x0e;
-						ECUSN[9] = 0x0d;
-						PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUSN, 10);
-						break;
-					}
-					case SystemSupplierECUSoftwarePartNumber:
-					{
-						uint8_t ECUSN[10];
-						ECUSN[0] = 4;
-						ECUSN[1] = 0;
-						ECUSN[2] = 0x0f;
-						ECUSN[3] = 0x0e;
-						ECUSN[4] = 0x0e;
-						ECUSN[5] = 0x0b;
-						ECUSN[6] = 0x0d;
-						ECUSN[7] = 0x0a;
-						ECUSN[8] = 0x0e;
-						ECUSN[9] = 0x0d;
-						PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUSN, 10);
-						break;
-					}
-					case SystemSupplierECUSoftwareVersionNumber:
-					{
-						uint8_t ECUSN[10];
-						ECUSN[0] = 5;
-						ECUSN[1] = 0;
-						ECUSN[2] = 0x0f;
-						ECUSN[3] = 0x0e;
-						ECUSN[4] = 0x0e;
-						ECUSN[5] = 0x0b;
-						ECUSN[6] = 0x0d;
-						ECUSN[7] = 0x0a;
-						ECUSN[8] = 0x0e;
-						ECUSN[9] = 0x0d;
-						PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUSN, 10);
-						break;
-					}
-					case DiagnosticSpecificationInformation:
-					{
-						uint8_t ECUDSI[3];
-						ECUDSI[0] = 0x0d;	//MBN 10747 2013-02
-						ECUDSI[1] = 0x6d;	//MBN 10761 2013-02
-						ECUDSI[2] = 0xbf;	//MBN 10746-2 2013-04 (Truck)
-						PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDSI, 3);
-						break;
-					}
-					case DiagnosticSpecificationVersionInformationStandardizedDiagnosticData:
-					{
-						uint8_t ECUDVer[2];
-						ECUDVer[0] = 0x0;	//A001 002 30 99 release 2.8
-						ECUDVer[1] = 0x1b;	//
-						PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDVer, 2);
-						break;
-					}
-					case HardwareSupplierIdentification:
-					{
-						uint8_t ECUDVer[2];	//Supplier code 0x0102 is assigned to IMI: email 8/7
-						ECUDVer[0] = 0x01;
-						ECUDVer[1] = 0x02;
-						PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDVer, 2);
-						break;
-					}
-					case SoftwareSupplierIdentification:
-					{
-						uint8_t ECUDVer[2]; //Supplier code 0x0102 is assigned to IMI: email 8/7
-						ECUDVer[0] = 0x01;
-						ECUDVer[1] = 0x02;
-						PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDVer, 2);
-						break;
-					}
-							/*
-							 * VIN code start here
-							 */
-							case VINOriginal:
+						uint16_t DataIdentifier;
+						DataIdentifier = ((uint16_t)data[1]) << 8 | ((uint16_t)data[2]);
+						switch(DataIdentifier)
+						{
+						case ReprogrammingAttemptCounter:
+						{
+							uint8_t buf[4];
+							uint16_t attempts = ConfigSettings_GetReprogrammingAttemptCounter();
+							buf[0] = (attempts >> 8) & 0xFF;
+							buf[1] = (attempts >> 0) & 0xFF;
+							buf[2] = (MAX_REPROGRAM_ATTEMPT >> 8) & 0xFF;
+							buf[2] = (MAX_REPROGRAM_ATTEMPT >> 0) & 0xFF;
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, buf, 4);
+						}
+						case NumberOfAvailableDiscreteValueBytes:
+						{
+							uint8_t ECUDiscrete[1];
+							ECUDiscrete[0] = 0;
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDiscrete, 1);
+							break;
+						}
+						case NumberOfAvailableAnalogValues:
+						{
+							uint8_t ECUAnalog[1];
+							ECUAnalog[0] = 0;
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUAnalog, 1);
+							break;
+						}
+						case ActiveDiagnosticInformation:
+						{
+							uint8_t ECUDSI[4];
+							ECUDSI[0] = utillities_Get_StatusOfECU_states();
+							ECUDSI[1] = 0x00;
+							ECUDSI[2] = 0x01; // This is the diagnostic version??? according to jeremiah.west@daimler.com should be starting at 0x01
+							ECUDSI[3] = ConfigSettings_GetSessionControl();
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDSI, 4);
+							break;
+						}
+						case FreightlinerECUIdentificationHWPartNumber:
+						{
+
+							uint8_t ECUDSI[13] = {'0', '6', '-', '9', '6', '3', '6', '3', '-', '0', '0', '0', ' '};
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDSI, 13);
+							break;
+						}
+						case FreightlinerECUIdentificationSWPartNumber:
+						{
+							SwPartNumberAggregator.requiredNumberOfPositiveResponses = UDS_numberOfChildrenPresent()+1; //Plus one for master and number of children
+							SwPartNumberAggregator.numberOfPositiveResponses = 0;
+
+							pFlashStorage_getFreightlinerECUIdentificationSWPartNumber(SwPartNumberAggregator.mainVersion);
+							SwPartNumberAggregator.numberOfPositiveResponses++;
+
+							if(SwPartNumberAggregator.numberOfPositiveResponses == SwPartNumberAggregator.requiredNumberOfPositiveResponses)
 							{
-								uint8_t ECUDVer[VIN_SIZE]; //size of VIN
-								ConfigSettings_GetVINOriginal(ECUDVer);
-								PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDVer, VIN_SIZE);
-								break;
-							}
-							case VINCurrent:
-							{
-								uint8_t ECUDVer[VIN_SIZE]; //size of VIN
-								ConfigSettings_GetVINCurrent(ECUDVer);
-								PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDVer, VIN_SIZE);
-								break;
-							}
-							case VINOdometerCounter:
-							{
-								uint8_t ECUDVer[1]; //size of VIN odometer
-								ECUDVer[0] = ConfigSettings_GetVINOdometerCounter();
-								PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDVer, 1);
-								break;
-							}
-							case VINOdometerCounterLimit:
-							{
-								uint8_t ECUDVer[1]; //size of VIN odometer
-								ECUDVer[0] = (uint8_t) ConfigSettings_GetVINOdometerCounterLimit();
-								PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDVer, 1);
-								break;
+								SwPartNumberAggregatorSendMessage();
 							}
 
-							case VESPTable:
+							if (WhoAmI == main_ecp)
 							{
-								uint8_t solenoidMap[SOLENOID_MAP_SIZE];
-								ConfigSettings_GetSolenoidMap(solenoidMap);
-
-								PositiveResponseMessageReadDataByIdentifier(DataIdentifier, solenoidMap, 18);
-								break;
+								uint8_t tempBuf[3];
+								tempBuf[0] = ReadDataByIdentifier;
+								tempBuf[1] = (FreightlinerECUIdentificationSWPartNumber>>8)&0xFF;
+								tempBuf[2] = (FreightlinerECUIdentificationSWPartNumber)&0xFF;
+								/* Send a request for seed to the children */
+								UDS_sendToChildren(tempBuf, 3);
 							}
-							case MapingTable:
+							break;
+						}
+						case HardwareVersionInformation:
+						{
+							HardwareVersion_t hardwareVersion;
+							ConfigSettings_GetHardwareVersion(&hardwareVersion);
+							uint8_t HWdata[3];
+							memcpy(&HWdata, &hardwareVersion, 3);
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, HWdata, 3);
+							break;
+						}
+						case SoftwareVersionInformation:
+						{
+							uint8_t SWdata[3];
+							SoftwareVersion_t softwareVersion;
+							pFlashStorage_getApplicationSoftwareVersion(&softwareVersion);
+							memcpy(SWdata,&softwareVersion,3);
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, SWdata, 3);
+							break;
+						}
+						case BootSoftwareVersionInformation:
+						{
+							uint8_t SWdata[3];
+							SoftwareVersion_t softwareVersion;
+							pFlashStorage_getBootLoaderSoftwareVersion(&softwareVersion);
+							memcpy(SWdata,&softwareVersion,3);
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, SWdata, 3);
+							break;
+						}
+						case ECUModelType:
+						{
+							uint8_t ECUModel[1];
+							ECUModel[0] = ECUModel_NUMBER;
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUModel, 1);
+							break;
+						}
+						case ECUSerialNumber:
+						{
+							//Get the lower useful half of the UUID
+							uint32_t midLowUUID = SIM->UIDML;
+							uint32_t lowUUID = SIM->UIDL;
+							uint8_t ECUSN[10];
+							ECUSN[0] = 0x00;
+							ECUSN[1] = 0x00;
+							ECUSN[2] = (midLowUUID >> 24) & 0xff;
+							ECUSN[3] = (midLowUUID >> 16) & 0xff;
+							ECUSN[4] = (midLowUUID >> 8) & 0xff;
+							ECUSN[5] = midLowUUID & 0xff;
+							ECUSN[6] = (lowUUID >> 24) & 0xff;
+							ECUSN[7] = (lowUUID >> 16) & 0xff;
+							ECUSN[8] = (lowUUID >> 8) & 0xff;
+							ECUSN[9] = lowUUID & 0xff;
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUSN, 10);
+							break;
+						}
+						case SystemSupplierECUHardwarePartNumber:
+						{
+							uint8_t ECUSN[10];
+							ECUSN[0] = 2;
+							ECUSN[1] = 0;
+							ECUSN[2] = 0x0f;
+							ECUSN[3] = 0x0e;
+							ECUSN[4] = 0x0e;
+							ECUSN[5] = 0x0b;
+							ECUSN[6] = 0x0d;
+							ECUSN[7] = 0x0a;
+							ECUSN[8] = 0x0e;
+							ECUSN[9] = 0x0d;
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUSN, 10);
+							break;
+						}
+						case SystemSupplierECUHardwareVersionNumber:
+						{
+							uint8_t ECUSN[10];
+							ECUSN[0] = 3;
+							ECUSN[1] = 0;
+							ECUSN[2] = 0x0f;
+							ECUSN[3] = 0x0e;
+							ECUSN[4] = 0x0e;
+							ECUSN[5] = 0x0b;
+							ECUSN[6] = 0x0d;
+							ECUSN[7] = 0x0a;
+							ECUSN[8] = 0x0e;
+							ECUSN[9] = 0x0d;
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUSN, 10);
+							break;
+						}
+						case SystemSupplierECUSoftwarePartNumber:
+						{
+							uint8_t ECUSN[10];
+							ECUSN[0] = 4;
+							ECUSN[1] = 0;
+							ECUSN[2] = 0x0f;
+							ECUSN[3] = 0x0e;
+							ECUSN[4] = 0x0e;
+							ECUSN[5] = 0x0b;
+							ECUSN[6] = 0x0d;
+							ECUSN[7] = 0x0a;
+							ECUSN[8] = 0x0e;
+							ECUSN[9] = 0x0d;
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUSN, 10);
+							break;
+						}
+						case SystemSupplierECUSoftwareVersionNumber:
+						{
+							uint8_t ECUSN[10];
+							ECUSN[0] = 5;
+							ECUSN[1] = 0;
+							ECUSN[2] = 0x0f;
+							ECUSN[3] = 0x0e;
+							ECUSN[4] = 0x0e;
+							ECUSN[5] = 0x0b;
+							ECUSN[6] = 0x0d;
+							ECUSN[7] = 0x0a;
+							ECUSN[8] = 0x0e;
+							ECUSN[9] = 0x0d;
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUSN, 10);
+							break;
+						}
+						case DiagnosticSpecificationInformation:
+						{
+							uint8_t ECUDSI[3];
+							ECUDSI[0] = 0x0d;	//MBN 10747 2013-02
+							ECUDSI[1] = 0x6d;	//MBN 10761 2013-02
+							ECUDSI[2] = 0xbf;	//MBN 10746-2 2013-04 (Truck)
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDSI, 3);
+							break;
+						}
+						case DiagnosticSpecificationVersionInformationStandardizedDiagnosticData:
+						{
+							uint8_t ECUDVer[2];
+							ECUDVer[0] = 0x0;	//A001 002 30 99 release 2.8
+							ECUDVer[1] = 0x1b;	//
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDVer, 2);
+							break;
+						}
+						case HardwareSupplierIdentification:
+						{
+							uint8_t ECUDVer[2];	//Supplier code 0x0102 is assigned to IMI: email 8/7
+							ECUDVer[0] = 0x01;
+							ECUDVer[1] = 0x02;
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDVer, 2);
+							break;
+						}
+						case SoftwareSupplierIdentification:
+						{
+							uint8_t ECUDVer[2]; //Supplier code 0x0102 is assigned to IMI: email 8/7
+							ECUDVer[0] = 0x01;
+							ECUDVer[1] = 0x02;
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDVer, 2);
+							break;
+						}
+						/*
+						 * VIN code start here
+						 */
+						case VINOriginal:
+						{
+							uint8_t ECUDVer[VIN_SIZE]; //size of VIN
+							ConfigSettings_GetVINOriginal(ECUDVer);
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDVer, VIN_SIZE);
+							break;
+						}
+						case VINCurrent:
+						{
+							uint8_t ECUDVer[VIN_SIZE]; //size of VIN
+							ConfigSettings_GetVINCurrent(ECUDVer);
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDVer, VIN_SIZE);
+							break;
+						}
+						case VINOdometerCounter:
+						{
+							uint8_t ECUDVer[1]; //size of VIN odometer
+							ECUDVer[0] = ConfigSettings_GetVINOdometerCounter();
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDVer, 1);
+							break;
+						}
+						case VINOdometerCounterLimit:
+						{
+							uint8_t ECUDVer[1]; //size of VIN odometer
+							ECUDVer[0] = (uint8_t) ConfigSettings_GetVINOdometerCounterLimit();
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDVer, 1);
+							break;
+						}
+
+						case VESPTable:
+						{
+							uint8_t solenoidMap[SOLENOID_MAP_SIZE];
+							ConfigSettings_GetSolenoidMap(solenoidMap);
+
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, solenoidMap, 18);
+							break;
+						}
+						case MapingTable:
+						{
+							uint8_t solenoidMap[DISCRETE_MAP_SIZE];
+							ConfigSettings_GetDiscreteMap(solenoidMap);
+
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, solenoidMap, 18);
+							break;
+						}
+						case HeightTable:
+						{
+							float heightMap[HEIGHT_MAP_SIZE];
+							ConfigSettings_GetHeightMap(heightMap);
+
+
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, heightMap, sizeof(float) * HEIGHT_MAP_SIZE);
+							break;
+						}
+						case SpeedTable:
+						{
+
+							break;
+						}
+						case ReadSoftwareFingerprint:
+							ReadDataByIdentifierReadSoftwareFingerPrint( data, Msg_Size );
+							break;
+						case ReadConfigurationFingerprint:
+						{
+							ReadDataByIdentifierReadConfigurationFingerPrint( data, Msg_Size );
+						}
+						break;
+						default:
+							NegativeResponseMessage(ReadDataByIdentifier,RequestOutOfRange);
+							break;
+						}
+					}
+					break;
+					case RoutineControl:
+					{
+						uint16_t RoutineIdentifier;
+						RoutineIdentifier = (((uint32_t)data[2]) << 8) | ((uint32_t)data[3]);
+						if(isSystemLocked())
+						{
+							NegativeResponseMessage(RoutineControl,SecurityAccessDenied);
+						}
+						else
+						{
+							switch (RoutineIdentifier)
 							{
-								uint8_t solenoidMap[DISCRETE_MAP_SIZE];
-								ConfigSettings_GetDiscreteMap(solenoidMap);
-
-								PositiveResponseMessageReadDataByIdentifier(DataIdentifier, solenoidMap, 18);
-								break;
+							case RoutineEraseMemory: RoutineControlRoutineEraseMemory(data, Msg_Size); break;
+							/* note: RoutineCheckMemory and RoutineCheckRoutine use same process */
+							case RoutineCheckMemory: RoutineControlRoutineCheckMemory(data, Msg_Size); break;
+							case RoutineCheckRoutine: RoutineControlRoutineCheckMemory(data, Msg_Size); break;
+							case RoutineControlFailSafeReaction: RoutineControlRoutineControlFailSafeReaction(data, Msg_Size); break;
+							case RoutineCheckCompatibilityDependencies: RoutineControlRoutineCheckCompatibilityDependencies(data, Msg_Size); break;
+							case RoutineControlLimpHome: break; //TODO: I cannot find documentation for this command, however it is sent with data[1] == 0x81 so it needs no Positive Response
+							case RoutineReloadOriginalSupplierConfiguration: RoutineControlRoutineReloadOriginalSupplierConfiguration(data, Msg_Size); break;
+							case RoutineReloadSupplierDeliveryState: RoutineControlRoutineReloadSupplierDeliveryState(data, Msg_Size); break;
+							default:   NegativeResponseMessage(RoutineControl,RequestOutOfRange); break;
 							}
-					case ReadSoftwareFingerprint:
-						ReadDataByIdentifierReadSoftwareFingerPrint( data, Msg_Size );
-						break;
-					case ReadConfigurationFingerprint:
-					{
-						ReadDataByIdentifierReadConfigurationFingerPrint( data, Msg_Size );
+						}
 					}
-						break;
-					default:
-						NegativeResponseMessage(ReadDataByIdentifier,RequestOutOfRange);
-						break;
-				}
-			}
-			break;
-		case RoutineControl:
-			{
-				uint16_t RoutineIdentifier;
-				RoutineIdentifier = (((uint32_t)data[2]) << 8) | ((uint32_t)data[3]);
-				if(isSystemLocked())
-				{
-					NegativeResponseMessage(RoutineControl,SecurityAccessDenied);
-				}
-				else
-				{
-					switch (RoutineIdentifier)
-					{
-						case RoutineEraseMemory: RoutineControlRoutineEraseMemory(data, Msg_Size); break;
-						/* note: RoutineCheckMemory and RoutineCheckRoutine use same process */
-						case RoutineCheckMemory: RoutineControlRoutineCheckMemory(data, Msg_Size); break;
-						case RoutineCheckRoutine: RoutineControlRoutineCheckMemory(data, Msg_Size); break;
-						case RoutineControlFailSafeReaction: RoutineControlRoutineControlFailSafeReaction(data, Msg_Size); break;
-						case RoutineCheckCompatibilityDependencies: RoutineControlRoutineCheckCompatibilityDependencies(data, Msg_Size); break;
-						case RoutineControlLimpHome: break; //TODO: I cannot find documentation for this command, however it is sent with data[1] == 0x81 so it needs no Positive Response
-						case RoutineReloadOriginalSupplierConfiguration: RoutineControlRoutineReloadOriginalSupplierConfiguration(data, Msg_Size); break;
-						case RoutineReloadSupplierDeliveryState: RoutineControlRoutineReloadSupplierDeliveryState(data, Msg_Size); break;
-						default:   NegativeResponseMessage(RoutineControl,RequestOutOfRange); break;
-					}
-				}
-			}
-			break;
-		case RequestDownload:
+					break;
+					case RequestDownload:
 #ifdef FLASHLOADER
-			/* Request download Record definition
-			 * See 10747 tables 85 and 87 section 8.13
-			 * data[0]   - Request Download
-			 * data[1]   - Data format identifier
-			 * data[2]   - Address and Length Format Identifier
-			 * data[3-n] - Memory Address
-			 * data[(n+1) - k]   - Memory Size
-			 */
-			{
-				uint8_t DataFormatIdentifier = data[1];
-				uint8_t MemoryAddressSize = data[2] & 0x0F;
-				uint8_t MemoryDataSize = (data[2] & 0xF0) >> 4;
-				uint8_t DataIndex;
-				uint32_t MemoryAddess = 0;
-				uint32_t MemorySize = 0;
-				uint8_t ExpectedMessageSize = 3 + MemoryAddressSize + MemoryDataSize;
+						/* Request download Record definition
+						 * See 10747 tables 85 and 87 section 8.13
+						 * data[0]   - Request Download
+						 * data[1]   - Data format identifier
+						 * data[2]   - Address and Length Format Identifier
+						 * data[3-n] - Memory Address
+						 * data[(n+1) - k]   - Memory Size
+						 */
+					{
+						uint8_t DataFormatIdentifier = data[1];
+						uint8_t MemoryAddressSize = data[2] & 0x0F;
+						uint8_t MemoryDataSize = (data[2] & 0xF0) >> 4;
+						uint8_t DataIndex;
+						uint32_t MemoryAddess = 0;
+						uint32_t MemorySize = 0;
+						uint8_t ExpectedMessageSize = 3 + MemoryAddressSize + MemoryDataSize;
 
-				if ( ExpectedMessageSize != *Msg_Size) {
-					// Invalid message size UDS 934
-					NegativeResponseMessage(RequestDownload, IncorrectMessageLengthOrInvalidFormat);
-					break;
-				}
+						if ( ExpectedMessageSize != *Msg_Size) {
+							// Invalid message size UDS 934
+							NegativeResponseMessage(RequestDownload, IncorrectMessageLengthOrInvalidFormat);
+							break;
+						}
 
-				if (UdsFlashProgramming_DownloadActive()) {
-					// Download in progress UDS 935
-					NegativeResponseMessage(RequestDownload, ConditionsNotCorrect);
-					break;
-				}
+						if (UdsFlashProgramming_DownloadActive()) {
+							// Download in progress UDS 935
+							NegativeResponseMessage(RequestDownload, ConditionsNotCorrect);
+							break;
+						}
 
-				// if data format is not 0x00 ( no compression, no encryption ) send negative response
-				if (DataFormatIdentifier != 0x00) {
-					// unsupported Data format Identifier UDS 936
-					NegativeResponseMessage(RequestDownload, RequestOutOfRange);
-					break;
-				}
+						// if data format is not 0x00 ( no compression, no encryption ) send negative response
+						if (DataFormatIdentifier != 0x00) {
+							// unsupported Data format Identifier UDS 936
+							NegativeResponseMessage(RequestDownload, RequestOutOfRange);
+							break;
+						}
 
-				if (BootloaderSeedKey_isLocked() ) {
-					// FlashLoader is locked UDS 937
-					NegativeResponseMessage(RequestDownload, SecurityAccessDenied);
-					break;
-				}
+						if (BootloaderSeedKey_isLocked() ) {
+							// FlashLoader is locked UDS 937
+							NegativeResponseMessage(RequestDownload, SecurityAccessDenied);
+							break;
+						}
 
-				// Parse memory address and size
-				DataIndex = 3;
-				for ( int i = 0; i < MemoryAddressSize; i++ ) {
-					MemoryAddess = MemoryAddess << 8;
-					MemoryAddess = MemoryAddess | data[DataIndex++];
-				}
-				for ( int i = 0; i < MemoryDataSize; i++ ) {
-					MemorySize = MemorySize << 8;
-					MemorySize = MemorySize | data[DataIndex++];
-				}
+						// Parse memory address and size
+						DataIndex = 3;
+						for ( int i = 0; i < MemoryAddressSize; i++ ) {
+							MemoryAddess = MemoryAddess << 8;
+							MemoryAddess = MemoryAddess | data[DataIndex++];
+						}
+						for ( int i = 0; i < MemoryDataSize; i++ ) {
+							MemorySize = MemorySize << 8;
+							MemorySize = MemorySize | data[DataIndex++];
+						}
 
-				if ( (MemoryAddess % 8) != 0u) {
-					// invalid address, Must be multiple of 8
-					// use UDS 938 and return 0x70 Not accepted
-					NegativeResponseMessage(RequestDownload, UploadDownloadNotAccepted);
-					break;
-				}
+						if ( (MemoryAddess % 8) != 0u) {
+							// invalid address, Must be multiple of 8
+							// use UDS 938 and return 0x70 Not accepted
+							NegativeResponseMessage(RequestDownload, UploadDownloadNotAccepted);
+							break;
+						}
 
-				fl_message_t message;
-				message.ID = FL_MESS_REQUEST_DOWNLOAD;
-				/* Get a new buffer, and copy data to it */
-				message.p_buffer = UdsFlashProgramming_GetBufferFromPool(*Msg_Size);
-				if(message.p_buffer != NULL)
-				{
-					memcpy(message.p_buffer->data, data, *Msg_Size);
-					message.p_buffer->data_size = *Msg_Size;
-					message.p_buffer->debug = FL_MESS_REQUEST_DOWNLOAD;
-				}
-				else
-				{
-					//Couldn't get a buffer from the pool
-					NegativeResponseMessage(RoutineControl,BusyRepeatRequest);
-					break;
-				}
-
-
-				if (UdsFlashProgramming_SendMessage(&message) == STATUS_SUCCESS) {
-					// send negative Response with positive response pending, flash task will send postive response
-					NegativeResponseMessage(RequestDownload, RequestCorrectRecievedResponsePending);
-					// ExpectedTransferDataSequenceNumber starts at 1  UDS 978, uDS 979
-					ExpectedTransferDataSequenceNumber = 1;
-					SameSequenceNumberCounter = 0;
-					LastTransferDataSequenceNumber = 0;
-				} else {
-					// Unable to handle request UDS 938
-					NegativeResponseMessage(RequestDownload, UploadDownloadNotAccepted);
-				}
-			}
-#else
-			NegativeResponseMessage(RequestDownload, ServiceNotSupportedInActiveSession);
-#endif
-			break; // end case RequestDownload
-
-		case TransferData:
-#ifdef FLASHLOADER
-		{
-
-			/* Transfer Data Record definition
-			 * See 10747 tables 93 and 94 section 8.15
-			 * data[0]   - TransferData
-			 * data[1]   - SequenceNumber
-			 * data[2-n] - data
-			 */
-			uint8_t SequenceNumber = data[1];
-
-			if(isSystemLocked())
-			{
-				NegativeResponseMessage(TransferData,SecurityAccessDenied);
-			}
-			else
-			{
-				if (  *Msg_Size > (uint32_t)UDS_GetIsotpLinkRecvBufSize( mySendLink)) {
-					// data was too big for link's receive buffer
-					// Invalid message size UDS 1010, FLASH 152
-					NegativeResponseMessage(TransferData, IncorrectMessageLengthOrInvalidFormat);
-					break;
-				}
-
-				// Note: UDS 1011 is for both download and upload, only download is implemented.
-				if (!UdsFlashProgramming_DownloadActive()) {
-					// no Download Request in progress UDS 1011
-					NegativeResponseMessage(TransferData, ConditionsNotCorrect);
-					break;
-				}
-
-				if (( SequenceNumber != LastTransferDataSequenceNumber) && (SequenceNumber != ExpectedTransferDataSequenceNumber))  {
-					// Invalid sequence number UDS 983, 1015
-					NegativeResponseMessage(TransferData, WrongBlockSequenceNumber);
-					break;
-				}
-
-				if ( SequenceNumber == LastTransferDataSequenceNumber) {
-					// same sequence number UDS 983, 984
-					SameSequenceNumberCounter++;
-					if (SameSequenceNumberCounter > 5 ) {
-						// send suspended
-						NegativeResponseMessage(TransferData, TransferDataSuspended);
-						// Send abort to flash task to abort transfer
 						fl_message_t message;
-						message.ID = FL_MESS_ABORT;
-						UdsFlashProgramming_SendMessage(&message);
-
-					} else {
-						// send positive response
-						PositiveResponseMessageTransferData(SequenceNumber, NULL , 0);
-					}
-				}
-
-				if ( SequenceNumber == ExpectedTransferDataSequenceNumber) {
-					// process data block UDS 985
-					fl_message_t message;
-					/* Get a new buffer, and copy data to it */
-					message.p_buffer = UdsFlashProgramming_GetBufferFromPool(*Msg_Size);
-					if(message.p_buffer != NULL)
-					{
-						message.p_buffer->data_size = *Msg_Size;
-						if (message.p_buffer->data_size > message.p_buffer->buffer_size) {
-							/* There may be a better error handling than just trimming data
-							 * But the message size is check above so there shouldn't be buffer overrun here
-							 * This check is just a sanity check before actual copy.
-							 * If the data is actually trimmed then the CRC will fail protecting the process.
-							 */
-							message.p_buffer->data_size = message.p_buffer->buffer_size;
+						message.ID = FL_MESS_REQUEST_DOWNLOAD;
+						/* Get a new buffer, and copy data to it */
+						message.p_buffer = UdsFlashProgramming_GetBufferFromPool(*Msg_Size);
+						if(message.p_buffer != NULL)
+						{
+							memcpy(message.p_buffer->data, data, *Msg_Size);
+							message.p_buffer->data_size = *Msg_Size;
+							message.p_buffer->debug = FL_MESS_REQUEST_DOWNLOAD;
 						}
-						memcpy(message.p_buffer->data, data, message.p_buffer->data_size);
-						message.ID = FL_MESS_TRANSFER_DATA;
-						message.p_buffer->debug = FL_MESS_TRANSFER_DATA;
-						if (UdsFlashProgramming_SendMessage(&message) == STATUS_SUCCESS ) {
-							// Sequence number wrap to 0 from 0xFF
-							if ( ExpectedTransferDataSequenceNumber == 0xFF) {
-								ExpectedTransferDataSequenceNumber = 0;
-							} else {
-								ExpectedTransferDataSequenceNumber = SequenceNumber + 1;
-							}
-							LastTransferDataSequenceNumber = SequenceNumber;
+						else
+						{
+							//Couldn't get a buffer from the pool
+							NegativeResponseMessage(RoutineControl,BusyRepeatRequest);
+							break;
+						}
+
+
+						if (UdsFlashProgramming_SendMessage(&message) == STATUS_SUCCESS) {
+							// send negative Response with positive response pending, flash task will send postive response
+							NegativeResponseMessage(RequestDownload, RequestCorrectRecievedResponsePending);
+							// ExpectedTransferDataSequenceNumber starts at 1  UDS 978, uDS 979
+							ExpectedTransferDataSequenceNumber = 1;
 							SameSequenceNumberCounter = 0;
-							// Debug for testing at DTNA
-							NegativeResponseMessage(TransferData, RequestCorrectRecievedResponsePending);
+							LastTransferDataSequenceNumber = 0;
 						} else {
-								// Unable to post message UDS 1013
-								NegativeResponseMessage(TransferData, BusyRepeatRequest);
-								UdsFlashProgramming_ReturnBufferToPool(message.p_buffer);
-							}
-						} else {
-							// Unable get data buffer UDS 1013
-							// NOTE: with one buffer in the pool this is also the case where the previous transfer is not complete
-							NegativeResponseMessage(TransferData, BusyRepeatRequest);
-							UdsFlashProgramming_ReturnBufferToPool(message.p_buffer);
+							// Unable to handle request UDS 938
+							NegativeResponseMessage(RequestDownload, UploadDownloadNotAccepted);
 						}
 					}
-				}
-			}
-
 #else
-			NegativeResponseMessage(RequestDownload, ServiceNotSupportedInActiveSession);
+					NegativeResponseMessage(RequestDownload, ServiceNotSupportedInActiveSession);
 #endif
-			break; // end case TransferData
-		case RequestTransferExit:
+					break; // end case RequestDownload
+
+					case TransferData:
 #ifdef FLASHLOADER
-		{
-			if ( *Msg_Size != 1) {
-				// Invalid message size UDS 1037
-				NegativeResponseMessage(RequestTransferExit, IncorrectMessageLengthOrInvalidFormat);
-				break;
-			}
+					{
 
-			if (!UdsFlashProgramming_DownloadComplete()) {
-				// Invalid message size UDS 1038
-				NegativeResponseMessage(RequestTransferExit, RequestSequenceError);
-				break;
-			}
+						/* Transfer Data Record definition
+						 * See 10747 tables 93 and 94 section 8.15
+						 * data[0]   - TransferData
+						 * data[1]   - SequenceNumber
+						 * data[2-n] - data
+						 */
+						uint8_t SequenceNumber = data[1];
 
-			if (!UdsFlashProgramming_DownloadActive()) {
-				// Invalid message size UDS 1040
-				NegativeResponseMessage(RequestTransferExit, RequestSequenceError);
-				break;
-			}
-			if (BootloaderSeedKey_isLocked())
-			{
-				NegativeResponseMessage(RequestTransferExit, SecurityAccessDenied);
-			}
+						if(isSystemLocked())
+						{
+							NegativeResponseMessage(TransferData,SecurityAccessDenied);
+						}
+						else
+						{
+							if (  *Msg_Size > (uint32_t)UDS_GetIsotpLinkRecvBufSize( mySendLink)) {
+								// data was too big for link's receive buffer
+								// Invalid message size UDS 1010, FLASH 152
+								NegativeResponseMessage(TransferData, IncorrectMessageLengthOrInvalidFormat);
+								break;
+							}
 
-			fl_message_t message;
-			/* Get a new buffer, and copy data to it */
-			message.p_buffer = UdsFlashProgramming_GetBufferFromPool(*Msg_Size);
-			if(message.p_buffer != NULL)
-			{
-				message.p_buffer->data_size = *Msg_Size;
-				memcpy(message.p_buffer->data, data, message.p_buffer->data_size);
-				message.ID = FL_MESS_TRANSFER_EXIT;
-				message.p_buffer->debug = FL_MESS_TRANSFER_EXIT;
-				if (UdsFlashProgramming_SendMessage(&message) == STATUS_SUCCESS) {
-					NegativeResponseMessage(RequestTransferExit, RequestCorrectRecievedResponsePending);
-				} else {
-					// Unable to post message UDS 1036
-					NegativeResponseMessage(RequestTransferExit, BusyRepeatRequest);
-				}
-			}
-		}
+							// Note: UDS 1011 is for both download and upload, only download is implemented.
+							if (!UdsFlashProgramming_DownloadActive()) {
+								// no Download Request in progress UDS 1011
+								NegativeResponseMessage(TransferData, ConditionsNotCorrect);
+								break;
+							}
+
+							if (( SequenceNumber != LastTransferDataSequenceNumber) && (SequenceNumber != ExpectedTransferDataSequenceNumber))  {
+								// Invalid sequence number UDS 983, 1015
+								NegativeResponseMessage(TransferData, WrongBlockSequenceNumber);
+								break;
+							}
+
+							if ( SequenceNumber == LastTransferDataSequenceNumber) {
+								// same sequence number UDS 983, 984
+								SameSequenceNumberCounter++;
+								if (SameSequenceNumberCounter > 5 ) {
+									// send suspended
+									NegativeResponseMessage(TransferData, TransferDataSuspended);
+									// Send abort to flash task to abort transfer
+									fl_message_t message;
+									message.ID = FL_MESS_ABORT;
+									UdsFlashProgramming_SendMessage(&message);
+
+								} else {
+									// send positive response
+									PositiveResponseMessageTransferData(SequenceNumber, NULL , 0);
+								}
+							}
+
+							if ( SequenceNumber == ExpectedTransferDataSequenceNumber) {
+								// process data block UDS 985
+								fl_message_t message;
+								/* Get a new buffer, and copy data to it */
+								message.p_buffer = UdsFlashProgramming_GetBufferFromPool(*Msg_Size);
+								if(message.p_buffer != NULL)
+								{
+									message.p_buffer->data_size = *Msg_Size;
+									if (message.p_buffer->data_size > message.p_buffer->buffer_size) {
+										/* There may be a better error handling than just trimming data
+										 * But the message size is check above so there shouldn't be buffer overrun here
+										 * This check is just a sanity check before actual copy.
+										 * If the data is actually trimmed then the CRC will fail protecting the process.
+										 */
+										message.p_buffer->data_size = message.p_buffer->buffer_size;
+									}
+									memcpy(message.p_buffer->data, data, message.p_buffer->data_size);
+									message.ID = FL_MESS_TRANSFER_DATA;
+									message.p_buffer->debug = FL_MESS_TRANSFER_DATA;
+									if (UdsFlashProgramming_SendMessage(&message) == STATUS_SUCCESS ) {
+										// Sequence number wrap to 0 from 0xFF
+										if ( ExpectedTransferDataSequenceNumber == 0xFF) {
+											ExpectedTransferDataSequenceNumber = 0;
+										} else {
+											ExpectedTransferDataSequenceNumber = SequenceNumber + 1;
+										}
+										LastTransferDataSequenceNumber = SequenceNumber;
+										SameSequenceNumberCounter = 0;
+										// Debug for testing at DTNA
+										NegativeResponseMessage(TransferData, RequestCorrectRecievedResponsePending);
+									} else {
+										// Unable to post message UDS 1013
+										NegativeResponseMessage(TransferData, BusyRepeatRequest);
+										UdsFlashProgramming_ReturnBufferToPool(message.p_buffer);
+									}
+								} else {
+									// Unable get data buffer UDS 1013
+									// NOTE: with one buffer in the pool this is also the case where the previous transfer is not complete
+									NegativeResponseMessage(TransferData, BusyRepeatRequest);
+									UdsFlashProgramming_ReturnBufferToPool(message.p_buffer);
+								}
+							}
+						}
+					}
+
 #else
-			NegativeResponseMessage(RequestTransferExit, ServiceNotSupportedInActiveSession);
+					NegativeResponseMessage(RequestDownload, ServiceNotSupportedInActiveSession);
 #endif
-			break; // end case RequestTransferExit
+					break; // end case TransferData
+					case RequestTransferExit:
+#ifdef FLASHLOADER
+					{
+						if ( *Msg_Size != 1) {
+							// Invalid message size UDS 1037
+							NegativeResponseMessage(RequestTransferExit, IncorrectMessageLengthOrInvalidFormat);
+							break;
+						}
 
-		default:
-			NegativeResponseMessage(ServiceIdentifier,SubFunctionNotSupported);
-			break;
+						if (!UdsFlashProgramming_DownloadComplete()) {
+							// Invalid message size UDS 1038
+							NegativeResponseMessage(RequestTransferExit, RequestSequenceError);
+							break;
+						}
+
+						if (!UdsFlashProgramming_DownloadActive()) {
+							// Invalid message size UDS 1040
+							NegativeResponseMessage(RequestTransferExit, RequestSequenceError);
+							break;
+						}
+						if (BootloaderSeedKey_isLocked())
+						{
+							NegativeResponseMessage(RequestTransferExit, SecurityAccessDenied);
+						}
+
+						fl_message_t message;
+						/* Get a new buffer, and copy data to it */
+						message.p_buffer = UdsFlashProgramming_GetBufferFromPool(*Msg_Size);
+						if(message.p_buffer != NULL)
+						{
+							message.p_buffer->data_size = *Msg_Size;
+							memcpy(message.p_buffer->data, data, message.p_buffer->data_size);
+							message.ID = FL_MESS_TRANSFER_EXIT;
+							message.p_buffer->debug = FL_MESS_TRANSFER_EXIT;
+							if (UdsFlashProgramming_SendMessage(&message) == STATUS_SUCCESS) {
+								NegativeResponseMessage(RequestTransferExit, RequestCorrectRecievedResponsePending);
+							} else {
+								// Unable to post message UDS 1036
+								NegativeResponseMessage(RequestTransferExit, BusyRepeatRequest);
+							}
+						}
+					}
+#else
+					NegativeResponseMessage(RequestTransferExit, ServiceNotSupportedInActiveSession);
+#endif
+					break; // end case RequestTransferExit
+
+					default:
+						NegativeResponseMessage(ServiceIdentifier,SubFunctionNotSupported);
+						break;
 	}
 }
 
@@ -1684,11 +1716,11 @@ void NegativeResponseMessageSoftwarePartNumber()
  */
 void PositiveResponseMessageSoftwarePartNumber()
 {
-	 uint16_t DataIdentifier = FreightlinerECUIdentificationSWPartNumber;
-		//0004480078001
-	 uint8_t ECUDSI[13];
-	 pFlashStorage_getFreightlinerECUIdentificationSWPartNumber(ECUDSI);
-	 PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDSI, 13);
+	uint16_t DataIdentifier = FreightlinerECUIdentificationSWPartNumber;
+	//0004480078001
+	uint8_t ECUDSI[13];
+	pFlashStorage_getFreightlinerECUIdentificationSWPartNumber(ECUDSI);
+	PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUDSI, 13);
 }
 
 void PositiveResponseMessageDiagnosticSessionControl(uint8_t SubFunction)
@@ -2029,7 +2061,7 @@ static volatile bool child2Response = false;
 static volatile int  missedMessages = 0;
 
 /* UDS Parser for UDS response coming from children
-*
+ *
  * Function: UDS_parse_response
  * Input: 	data - pointer to the UDS message
  * 			Msg_Size - pointer to size of data
@@ -2065,64 +2097,64 @@ void	UDS_parse_response (uint8_t * data, uint16_t *Msg_Size, WhatAmI_states chil
 		uint16_t RoutineIdentifier = ((uint16_t)data[1]) << 8 | ((uint16_t)data[2]);
 		switch(RoutineIdentifier)
 		{
-			case FreightlinerECUIdentificationSWPartNumber:
+		case FreightlinerECUIdentificationSWPartNumber:
+		{
+			if(child == child1)
 			{
-				if(child == child1)
-				{
-					memcpy(SwPartNumberAggregator.Child1Version, &data[3],13);
-					SwPartNumberAggregator.numberOfPositiveResponses++;
-				}
-				else if(child == child2)
-				{
-					memcpy(SwPartNumberAggregator.Child2Version, &data[3],13);
-					SwPartNumberAggregator.numberOfPositiveResponses++;
-				}
-				if(SwPartNumberAggregator.numberOfPositiveResponses == SwPartNumberAggregator.requiredNumberOfPositiveResponses)
-				{
-					SwPartNumberAggregatorSendMessage();
-				}
-				break;
+				memcpy(SwPartNumberAggregator.Child1Version, &data[3],13);
+				SwPartNumberAggregator.numberOfPositiveResponses++;
 			}
-			default: break;
+			else if(child == child2)
+			{
+				memcpy(SwPartNumberAggregator.Child2Version, &data[3],13);
+				SwPartNumberAggregator.numberOfPositiveResponses++;
+			}
+			if(SwPartNumberAggregator.numberOfPositiveResponses == SwPartNumberAggregator.requiredNumberOfPositiveResponses)
+			{
+				SwPartNumberAggregatorSendMessage();
+			}
+			break;
+		}
+		default: break;
 		}
 	}
-		break;
+	break;
 	case SecurityAccessRSI: manageSecurityAccessRSI(data, Msg_Size, child); break;
-		break;
+	break;
 	case CommunicationControlRSI:
 		break;
 
 	case WriteDataByIdentifierRSI:
-		{
-			uint16_t DataIdentifier = ((uint16_t)data[1]) << 8 | ((uint16_t)data[2]);
-			if (DataIdentifier == WriteSWFingerPrint) {
+	{
+		uint16_t DataIdentifier = ((uint16_t)data[1]) << 8 | ((uint16_t)data[2]);
+		if (DataIdentifier == WriteSWFingerPrint) {
 #ifdef FLASHLOADER
-				message.ID = FL_MESS_RSI_WRITE_FINGERPRINT;
+			message.ID = FL_MESS_RSI_WRITE_FINGERPRINT;
 #endif
-				}
 		}
+	}
 	break;
 
 	case RoutineControlRSI:
+	{
+		uint16_t RoutineIdentifier = ((uint16_t)data[2]) << 8 | ((uint16_t)data[3]);
+		switch (RoutineIdentifier)
 		{
-			uint16_t RoutineIdentifier = ((uint16_t)data[2]) << 8 | ((uint16_t)data[3]);
-			switch (RoutineIdentifier)
-			{
 #ifdef FLASHLOADER
-				case RoutineEraseMemory:
-					message.ID = FL_MESS_RSI_ERASE;
-					//DEBUG
-					if (child == child1) child1Response = true;
-					if (child == child2) child2Response = true;
-					break;
-				case RoutineCheckRoutine: message.ID = FL_MESS_RSI_CHECK; break;
-				case RoutineCheckMemory: message.ID = FL_MESS_RSI_CHECK; break;
-				case RoutineCheckCompatibilityDependencies: message.ID = FL_MESS_RSI_COMPATIBILITY; break;
+		case RoutineEraseMemory:
+			message.ID = FL_MESS_RSI_ERASE;
+			//DEBUG
+			if (child == child1) child1Response = true;
+			if (child == child2) child2Response = true;
+			break;
+		case RoutineCheckRoutine: message.ID = FL_MESS_RSI_CHECK; break;
+		case RoutineCheckMemory: message.ID = FL_MESS_RSI_CHECK; break;
+		case RoutineCheckCompatibilityDependencies: message.ID = FL_MESS_RSI_COMPATIBILITY; break;
 #endif
-				default: break;
-			}
+		default: break;
 		}
-		break;
+	}
+	break;
 	case RequestDownloadRSI:
 #ifdef FLASHLOADER
 		message.ID = FL_MESS_RSI_REQUEST_DOWNLOAD;
@@ -2161,7 +2193,7 @@ void	UDS_parse_response (uint8_t * data, uint16_t *Msg_Size, WhatAmI_states chil
 			}
 		}
 	}
-		break;
+	break;
 	case ControlDtcSettingRSI:
 		break;
 	case NegativeResponseSerivceID:
@@ -2174,7 +2206,7 @@ void	UDS_parse_response (uint8_t * data, uint16_t *Msg_Size, WhatAmI_states chil
 		}
 #ifdef FLASHLOADER
 		if (data[2])
-		message.ID = FL_MESS_RSI_NEGATIVE_RESPONSE;
+			message.ID = FL_MESS_RSI_NEGATIVE_RESPONSE;
 #endif
 		break;
 	default:
@@ -2231,9 +2263,9 @@ void manageSecurityAccessRSI(uint8_t * data, uint16_t *Msg_Size, WhatAmI_states 
 				uint32_t key = BootloaderSeedKey_GetKeyForChild(&data[2], child);
 				sendKeyToChild_32(accessType, key, child);
 			}
-/* No need for an ELSE here -- we should never get a SA_ECU_FLASH_MEMEORY request
- * it should respond with a negative the moment it is requested above.
- */
+			/* No need for an ELSE here -- we should never get a SA_ECU_FLASH_MEMEORY request
+			 * it should respond with a negative the moment it is requested above.
+			 */
 #endif
 		}
 		else

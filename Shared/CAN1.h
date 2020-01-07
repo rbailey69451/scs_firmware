@@ -56,6 +56,7 @@ AppStatusTypeDef CAN1_Init(void);
 void CAN1_Rec_Init(void);
 void initVEPS();
 void GoToSleep(void);
+void setHighAndLowHeights(float *heightMap);
 
 /*Value Defines*/
 typedef enum

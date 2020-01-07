@@ -21,6 +21,8 @@ uint8_t currentTruckSpeed;
 
 void stateControl(void *parameters);
 
+void setDesiredHeight(float frontHeight, float rearHeight);
+
 /*System States*/
 typedef enum {
 	SUSP_HIGH = 0x00U,

@@ -50,6 +50,10 @@ typedef struct __attribute__ ((packed))
 	uint8_t	VINCurrent[VIN_SIZE];
 	uint8_t	VINOriginal[VIN_SIZE];
 	uint8_t discreteMap[DISCRETE_MAP_SIZE];
+	float heightMap[HEIGHT_MAP_SIZE];
+	uint8_t highSpeed;
+	uint8_t lowSpeed;
+
 
 
 	/******** READ ME: ***********
@@ -205,6 +209,28 @@ void ConfigSettings_GetDiscreteMap(uint8_t* solenoidMap)
 void ConfigSettings_SetDiscreteMap(uint8_t* solenoidMap)
 {
 	memcpy(EEPROMData.discreteMap, solenoidMap, DISCRETE_MAP_SIZE);
+	writeEEPROM();
+}
+
+/**
+ * get the height Map from the EEPROM
+ *
+ * @param HeightMap this is the output value for the Height map.
+ */
+void ConfigSettings_GetHeightMap(float* heightMap)
+{
+	memcpy(heightMap, EEPROMData.heightMap, sizeof(float) * HEIGHT_MAP_SIZE);
+}
+
+/**
+ * Set the height map to EEPROM
+ *
+ * @param heightMap This is the input for the
+ * storing data in the EEPROM.
+ */
+void ConfigSettings_SetHeightMap(float* heightMap)
+{
+	memcpy(EEPROMData.heightMap, heightMap, sizeof(float) * HEIGHT_MAP_SIZE);
 	writeEEPROM();
 }
 

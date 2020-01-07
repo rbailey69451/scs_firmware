@@ -91,6 +91,8 @@ uint8_t payload1[8], payload2[8], payload3[8];
 uint16_t	dtc_odometer;
 uint8_t		ing_switch_status, ing_switch_status_last;
 
+float frontHighHeight, frontLowHeight, rearHighHeight, rearLowHeight;
+
 
 /*--Prototypes--*/
 void checkForValve(uint8_t ,  controlTypeNames );
@@ -502,11 +504,11 @@ void CAN1_RecieveMessage(void * parameters)
 			currentTruckSpeed = messageStruct.data.data0_32bits.CCVS.values.wheelspeed /256;
 			if(currentTruckSpeed > SUSP_HIGH_SPEED)
 			{
-				currentCommand = SUSP_LOW;
+				setDesiredHeight(frontHighHeight, rearHighHeight );
 			}
 			else if (currentTruckSpeed <SUSP_LOW_SPEED)
 			{
-				currentCommand = SUSP_HIGH;
+				setDesiredHeight(frontLowHeight, rearLowHeight);
 			}
 #endif
 		}
@@ -757,6 +759,14 @@ void initVEPS()
 			xTimerChangePeriod(xOneShotTimer2, temp1 ,0);
 
     initVEPSMap();
+    //Grab the desired heights from eeprom
+    float heightMap[HEIGHT_MAP_SIZE];
+    ConfigSettings_GetHeightMap(heightMap);
+
+
+
+
+
 
 }
 
@@ -915,5 +925,13 @@ int SendUdsMessageCAN1(const uint32_t arbitration_id,
 			&statData3,
 			arbitration_id,
 			data);
+}
+
+void setHighAndLowHeights(float *heightMap)
+{
+    frontHighHeight = heightMap[0];
+    frontLowHeight = heightMap[1];
+    rearHighHeight = heightMap[2];
+	rearLowHeight = heightMap[3];
 }
 
