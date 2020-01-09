@@ -6,7 +6,8 @@
  */
 
 
-#include "control.h"
+#include "../../Shared/control.h"
+
 #include "SEGGER_SYSVIEW.h"
 
 //will need swapped for height at some point
@@ -35,11 +36,12 @@ void openFillValve(axle_ConTypeDef axle);
 void closeFillValve(axle_ConTypeDef axle);
 
 
+
 void stateControl(void *parameters)
 {
 
 	xQueue1 = ( QueueHandle_t) parameters;
-
+	//closeDumpValve();
 
 	for( ;; )
 	{
@@ -86,6 +88,7 @@ void stateControl(void *parameters)
 			break;
 
 		}
+		//The rear axle height sensor is inverted large value is lower ride
 		switch(rearAxleState)
 		{
 		case SUSP_RAISING:
@@ -148,7 +151,7 @@ void openBleedValve(axle_ConTypeDef axle)
 	{
 		valveMessage.Valve = VALVE5; //this matchs the base
 	}
-	valveMessage.ValveDir = VALVE_OPEN;
+	valveMessage.ValveDir = VALVE_CLOSED;
 	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );
 	UBaseType_t sent = xQueueSend( xQueue1, &valveMessage, 0 );	// valve states are different so send the command to valves.c
 
@@ -165,7 +168,7 @@ void closeBleedValve(axle_ConTypeDef axle)
 		{
 			valveMessage.Valve = VALVE5; //this matchs the base
 		}
-	valveMessage.ValveDir = VALVE_CLOSED;
+	valveMessage.ValveDir = VALVE_OPEN;
 	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );
 	UBaseType_t sent = xQueueSend( xQueue1, &valveMessage, 0 );	// valve states are different so send the command to valves.c
 
@@ -203,6 +206,30 @@ void closeFillValve(axle_ConTypeDef axle)
 	UBaseType_t sent = xQueueSend( xQueue1, &valveMessage, 0 );	// valve states are different so send the command to valves.c
 
 }
+void closeDumpValve(void)
+{
+	valveStartParam valveMessage;
+
+	valveMessage.Valve = VALVE3; //this matchs the base
+
+
+	valveMessage.ValveDir = VALVE_CLOSED;
+	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );
+	UBaseType_t sent = xQueueSend( xQueue1, &valveMessage, 0 );	// valve states are different so send the command to valves.c
+
+}
+void openDumpValve(void)
+{
+	valveStartParam valveMessage;
+
+	valveMessage.Valve = VALVE3; //this matchs the base
+
+	valveMessage.ValveDir = VALVE_OPEN;
+	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );
+	UBaseType_t sent = xQueueSend( xQueue1, &valveMessage, 0 );	// valve states are different so send the command to valves.c
+
+}
+
 
 void setDesiredHeight(float frontHeight, float rearHeight)
 {

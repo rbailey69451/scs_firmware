@@ -5,8 +5,8 @@
  *      Author: ldanzer
  */
 
-#ifndef SRC_CONTROL_H_
-#define SRC_CONTROL_H_
+#ifndef SHARED_CONTROL_H_
+#define SHARED_CONTROL_H_
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -22,6 +22,8 @@ uint8_t currentTruckSpeed;
 void stateControl(void *parameters);
 
 void setDesiredHeight(float frontHeight, float rearHeight);
+void openDumpValve(void);
+void closeDumpValve(void);
 
 /*System States*/
 typedef enum {
@@ -47,4 +49,4 @@ Sys_StateTypeDef getRearAxleState(void);
 
 
 
-#endif /* SRC_CONTROL_H_ */
+#endif /* SHARED_CONTROL_H_ */
