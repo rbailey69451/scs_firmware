@@ -25,6 +25,8 @@
 void heightFilter(void *parameters);
 float getHeight1(void);
 float getHeight2(void);
+float getAverageHeight1(void);
+float getAverageHeight2(void);
 
 #endif /* SRC_HEIGHT_H_ */
 

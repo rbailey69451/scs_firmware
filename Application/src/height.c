@@ -13,6 +13,8 @@
 float sensorToDutyCycle(uint32_t adc0, uint32_t adc1);
 volatile float filteredHeight1 = 0;
 volatile float filteredHeight2 = 0;
+float height1Average = 0;
+float height2Average = 0;
 
 void heightFilter(void *parameters)
 {
@@ -21,8 +23,7 @@ void heightFilter(void *parameters)
 	uint8_t number_of_averages = 0;
 	float height1Accumulator = 0;
 	float height2Accumulator =0;
-	float height1Average = 0;
-	float height2Average = 0;
+
 	for( ;; )
 	{
 
@@ -93,4 +94,15 @@ float getHeight1(void)
 float getHeight2(void)
 {
 	return filteredHeight2;
+}
+
+float getAverageHeight1(void)
+{
+	return height1Average;
+
+}
+
+float getAverageHeight2(void)
+{
+	return height2Average;
 }

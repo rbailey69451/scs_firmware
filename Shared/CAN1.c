@@ -93,6 +93,7 @@ uint16_t	dtc_odometer;
 uint8_t		ing_switch_status, ing_switch_status_last;
 
 float frontHighHeight, frontLowHeight, rearHighHeight, rearLowHeight;
+float rightWingDesiredAngle, leftWingDesiredAngle;
 
 
 /*--Prototypes--*/
@@ -397,7 +398,7 @@ void CAN1_Rec_Init(void)
 			{
 					.isRemoteFrame = 0U,
 					.isExtendedFrame = true,
-					.id = XMC_C12_ID
+					.id = PROPB_1D_ID
 			},
 			{
 					.isRemoteFrame = 0U,
@@ -518,39 +519,21 @@ void CAN1_RecieveMessage(void * parameters)
 			}
 #endif
 		}
-		/*
-		else if (messageStruct.messageID == SCA_C23_AR_ID)
-		{
-
-		}
-		*/
 		else if(messageStruct.messageID == SCA_C23_AR_ID)
 		{
 #ifndef FLASHLOADER
-			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.CRC_SG_SCA_C23_AR_Pkt;
-			//do nothing with this for now
 
-			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.SQC_SG_SCA_C23_AR_Pkt;
-			//do nothing with this for now
-
-
-			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.SuspDmpApplySol_Cmd_SCA;
-			checkForValve(bitFieldValue, SuspDmpApplySol_Cmd_SCA);
-			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.SuspDmpRaiseSol_Cmd_SCA;
-			checkForValve(bitFieldValue, SuspDmpRaiseSol_Cmd_SCA);
 #endif
 		}
 		else if(messageStruct.messageID == XMC_C09_AR_ID)
 		{
 
 		}
-		else if(messageStruct.messageID == XMC_C12_ID)
+		else if(messageStruct.messageID == PROPB_1D_ID)
 		{
 #ifndef FLASHLOADER
-			bitFieldValue = messageStruct.data.data0_32bits.xmc_c12.values.TwoSpdAxleSol_Cmd_XMC;
-			checkForValve(bitFieldValue, TwoSpdAxleSol_Cmd_XMC);
-			bitFieldValue = messageStruct.data.data0_32bits.xmc_c12.values.TGB_FA_PrtSol_Cmd_XMC;
-			checkForValve(bitFieldValue, TGB_FA_PrtSol_Cmd_XMC);
+			rightWingDesiredAngle = messageStruct.data.data0_32bits.PROPB1D.values.rightWingAngle;
+			leftWingDesiredAngle = messageStruct.data.data32_64bits.PROPB1D.values.leftWingAngle;
 #endif
 		}
 		//We want all NM messageID's
@@ -813,68 +796,12 @@ void CAN1_SendStatus(void * argument)
 		//only send the status if we are fully awake, incase the task happens to run when transtioning...
 		if(AWAKE == sleep_flag)
 		{
-			uint8_t frontAxleNominal =0;
-			uint8_t rearAxleNominal = 0;
+
 #ifndef FLASHLOADER
-			switch(getRearAxleState())
-			{
-			case SUSP_MAINTAIN:
 
-				if (isHighSetting == true)
-				{
-					rearAxleNominal = 0x01;
-				}
-				else
-				{
-					rearAxleNominal = 0x07;
-				}
-				break;
+			epc_c01.data.data0_32bits.PROPB14.values.rightWingAngle = rightWingCurrentAngle();
+			epc_c01.data.data32_64bits.PROPB14.values.leftWingAngle = leftWingCurrentAngle();
 
-			case SUSP_RAISING:
-
-				rearAxleNominal = 0x09;
-				break;
-
-			case SUSP_LOWERING:
-
-				rearAxleNominal = 0x0A;
-				break;
-			default:
-				break;
-
-			}
-			switch(getFrontAxleState())
-						{
-						case SUSP_MAINTAIN:
-
-							if (isHighSetting == true)
-							{
-								frontAxleNominal = 0x01;
-							}
-							else
-							{
-								frontAxleNominal = 0x07;
-							}
-							break;
-
-						case SUSP_RAISING:
-
-							frontAxleNominal = 0x09;
-							break;
-
-						case SUSP_LOWERING:
-
-							frontAxleNominal = 0x0A;
-							break;
-						default:
-							break;
-
-						}
-			epc_c01.data.data0_32bits.ASC1.values.nominalLevelRearAxle = rearAxleNominal;
-			epc_c01.data.data0_32bits.ASC1.values.nominalLevelFrontAxle = frontAxleNominal;
-
-			epc_c02.data.data0_32bits.ecpcan2.values.OptAirSol2_Stat_ECP = get_status(OptAirSol2_Stat_ECP );
-			epc_c02.data.data0_32bits.ecpcan2.values.SnowDoorEngmnt_Stat_ECP = get_status(SnowDoorEngmnt_Stat_ECP );
 
 
 			/*send ECP_C01 message*/
@@ -882,7 +809,7 @@ void CAN1_SendStatus(void * argument)
 					CAN_INST_1,
 					STATUS1_TX_MB,
 					&statData1,
-					ASC1_ID,
+					PROPB_14_ID,
 					(uint8_t*)&epc_c01.data);
 
 #endif

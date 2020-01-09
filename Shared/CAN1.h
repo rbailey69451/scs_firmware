@@ -189,6 +189,54 @@ typedef union
 	uint32_t data_reg;
 }j1939_ASC1_32_64;
 
+//
+// Define for the J1939 PROPB_14 message
+//
+
+typedef union
+{
+	struct
+	{
+		uint32_t rightWingAngle : 32;
+
+	}values;
+	uint32_t data_reg;
+}j1939_PROPB14_0_32;
+typedef union
+{
+	struct
+	{
+
+		uint32_t leftWingAngle : 32;
+
+	}values;
+	uint32_t data_reg;
+}j1939_PROPB14_32_64;
+
+//
+// Define for the J1939 PROPB_1D message
+//
+
+typedef union
+{
+	struct
+	{
+		uint32_t rightWingAngle : 32;
+
+	}values;
+	uint32_t data_reg;
+}j1939_PROPB1D_0_32;
+typedef union
+{
+	struct
+	{
+
+		uint32_t leftWingAngle : 32;
+
+	}values;
+	uint32_t data_reg;
+}j1939_PROPB1D_32_64;
+
 /*                                       
 **define structure for ecpcan1_ID
 **all bitfields start filling at least sig bit (little endian)
@@ -491,6 +539,8 @@ typedef struct
 			cgw_c1_message_0_32 cgw_c1;
 			j1939_CCVS_0_32 CCVS;
 			j1939_ASC1_0_32 ASC1;
+			j1939_PROPB14_0_32 PROPB14;
+			j1939_PROPB1D_0_32 PROPB1D;
 		} data0_32bits; //stores bits 0 - 32
 		union
 		{
@@ -505,6 +555,8 @@ typedef struct
 			cgw_c1_message_32_64 cgw_c1;
 			j1939_CCVS_32_64 CCVS;
 			j1939_ASC1_32_64 ASC1;
+			j1939_PROPB14_32_64 PROPB14;
+			j1939_PROPB1D_32_64 PROPB1D;
 		} data32_64bits; //stores bits 32 to 64
 	} data; //stores the message data
 } canMessageType;

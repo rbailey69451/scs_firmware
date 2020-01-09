@@ -45,6 +45,8 @@ Sys_StateTypeDef currentCommand;
 
 Sys_StateTypeDef getFrontAxleState(void);
 Sys_StateTypeDef getRearAxleState(void);
+float rightWingCurrentAngle(void);
+float leftWingCurrentAngle(void);
 
 
 

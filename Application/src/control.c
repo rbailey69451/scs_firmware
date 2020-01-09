@@ -161,13 +161,13 @@ void closeBleedValve(axle_ConTypeDef axle)
 {
 	valveStartParam valveMessage;
 	if (axle == FRONT_AXLE)
-		{
-			valveMessage.Valve = VALVE6; //this matchs the base
-		}
-		else
-		{
-			valveMessage.Valve = VALVE5; //this matchs the base
-		}
+	{
+		valveMessage.Valve = VALVE6; //this matchs the base
+	}
+	else
+	{
+		valveMessage.Valve = VALVE5; //this matchs the base
+	}
 	valveMessage.ValveDir = VALVE_OPEN;
 	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );
 	UBaseType_t sent = xQueueSend( xQueue1, &valveMessage, 0 );	// valve states are different so send the command to valves.c
@@ -178,13 +178,13 @@ void openFillValve(axle_ConTypeDef axle)
 {
 	valveStartParam valveMessage;
 	if (axle == FRONT_AXLE)
-		{
-			valveMessage.Valve = VALVE1; //this matchs the base
-		}
-		else
-		{
-			valveMessage.Valve = VALVE2; //this matchs the base
-		}
+	{
+		valveMessage.Valve = VALVE1; //this matchs the base
+	}
+	else
+	{
+		valveMessage.Valve = VALVE2; //this matchs the base
+	}
 	valveMessage.ValveDir = VALVE_OPEN;
 	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );
 	UBaseType_t sent = xQueueSend( xQueue1, &valveMessage, 0 );	// valve states are different so send the command to valves.c
@@ -194,13 +194,13 @@ void closeFillValve(axle_ConTypeDef axle)
 {
 	valveStartParam valveMessage;
 	if (axle == FRONT_AXLE)
-		{
-			valveMessage.Valve = VALVE1; //this matchs the base
-		}
-		else
-		{
-			valveMessage.Valve = VALVE2; //this matchs the base
-		}
+	{
+		valveMessage.Valve = VALVE1; //this matchs the base
+	}
+	else
+	{
+		valveMessage.Valve = VALVE2; //this matchs the base
+	}
 	valveMessage.ValveDir = VALVE_CLOSED;
 	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );
 	UBaseType_t sent = xQueueSend( xQueue1, &valveMessage, 0 );	// valve states are different so send the command to valves.c
@@ -241,4 +241,13 @@ Sys_StateTypeDef getFrontAxleState(void)
 Sys_StateTypeDef getRearAxleState(void)
 { return rearAxleState;}
 
+float rightWingCurrentAngle(void)
+{
+	return getAverageHeight1();
+}
+float leftWingCurrentAngle(void)
+{
+
+	return getAverageHeight2();
+}
 
