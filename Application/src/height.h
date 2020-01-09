@@ -18,7 +18,7 @@
 									//SAMPLE_PERIOD * AVERAGES_TO_TAKE is the period for the filter
 
 #define ADC_MAX_VALUE			5000	//This is used to calculate the PWM duty cycle from the ADC.
-#define HEIGHT_FILTER_GAIN 		0.10 	/* B Gain for 1-pole IIR Filter */
+#define HEIGHT_FILTER_GAIN 		0.50 	/* B Gain for 1-pole IIR Filter */
 
 #define ERROR_DIF				50
 

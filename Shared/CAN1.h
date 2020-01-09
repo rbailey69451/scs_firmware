@@ -221,7 +221,10 @@ typedef union
 {
 	struct
 	{
-		uint32_t rightWingAngle : 32;
+		uint32_t rightWingSetPercent : 8;
+		uint32_t leftWingSetPercent : 8;
+		uint32_t unknown3 : 8;
+		uint32_t unknown4 : 8;
 
 	}values;
 	uint32_t data_reg;
@@ -231,7 +234,10 @@ typedef union
 	struct
 	{
 
-		uint32_t leftWingAngle : 32;
+		uint32_t unknown5 : 8;
+		uint32_t unknown6 : 8;
+		uint32_t unknown7 : 8;
+		uint32_t unknown8 : 8;
 
 	}values;
 	uint32_t data_reg;

@@ -22,10 +22,10 @@ Sys_StateTypeDef rearAxleState = SUSP_MAINTAIN;
 
 QueueHandle_t xQueue1;
 
-#define DEADBAND	0.2
+#define DEADBAND	0.5
 uint8_t currentTruckSpeed =0;
-float desiredRearHeight = 50.0;
-float desiredFrontHeight = 50.0;
+float desiredRearHeight = 66.5;
+float desiredFrontHeight = 47;
 volatile float frontHeight;
 volatile float rearHeight;
 
@@ -47,13 +47,15 @@ void stateControl(void *parameters)
 	{
 
 		//get the current height from ADC
-		frontHeight = getHeight1();
-		rearHeight =  getHeight2();
+		//frontHeight = getHeight1();
+		//rearHeight =  getHeight2();
+		frontHeight = getAverageHeight1();
+		rearHeight =  getAverageHeight2();
 
 		switch(frontAxleState)
 		{
 		case SUSP_RAISING:
-			if(frontHeight > desiredFrontHeight)
+			if(frontHeight > desiredFrontHeight + DEADBAND)
 			{
 				//Turn off valve
 				closeFillValve(FRONT_AXLE);
@@ -61,7 +63,7 @@ void stateControl(void *parameters)
 			}
 			break;
 		case SUSP_LOWERING:
-			if(frontHeight < desiredFrontHeight)
+			if(frontHeight < desiredFrontHeight + DEADBAND)
 			{
 				//turn off valve
 				closeBleedValve(FRONT_AXLE);
@@ -145,11 +147,11 @@ void openBleedValve(axle_ConTypeDef axle)
 	valveStartParam valveMessage;
 	if (axle == FRONT_AXLE)
 	{
-		valveMessage.Valve = VALVE6; //this matchs the base
+		valveMessage.Valve = VALVE5; //this matchs the base
 	}
 	else
 	{
-		valveMessage.Valve = VALVE5; //this matchs the base
+		valveMessage.Valve = VALVE6; //this matchs the base
 	}
 	valveMessage.ValveDir = VALVE_CLOSED;
 	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );
@@ -162,11 +164,11 @@ void closeBleedValve(axle_ConTypeDef axle)
 	valveStartParam valveMessage;
 	if (axle == FRONT_AXLE)
 	{
-		valveMessage.Valve = VALVE6; //this matchs the base
+		valveMessage.Valve = VALVE5; //this matchs the base
 	}
 	else
 	{
-		valveMessage.Valve = VALVE5; //this matchs the base
+		valveMessage.Valve = VALVE6; //this matchs the base
 	}
 	valveMessage.ValveDir = VALVE_OPEN;
 	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );
@@ -243,11 +245,12 @@ Sys_StateTypeDef getRearAxleState(void)
 
 float rightWingCurrentAngle(void)
 {
-	return getAverageHeight1();
+	return getAverageHeight2();
 }
 float leftWingCurrentAngle(void)
 {
 
-	return getAverageHeight2();
+	return getAverageHeight1();
 }
+
 

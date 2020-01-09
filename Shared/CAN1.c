@@ -93,7 +93,7 @@ uint16_t	dtc_odometer;
 uint8_t		ing_switch_status, ing_switch_status_last;
 
 float frontHighHeight, frontLowHeight, rearHighHeight, rearLowHeight;
-float rightWingDesiredAngle, leftWingDesiredAngle;
+uint8_t rightWingDesiredAngle, leftWingDesiredAngle;
 
 
 /*--Prototypes--*/
@@ -326,7 +326,7 @@ AppStatusTypeDef CAN1_Init(void)
 	statData5.is_remote = false;
 	statData5.msg_id_type = FLEXCAN_MSG_ID_EXT;
 
-	MCALstatus = FLEXCAN_DRV_ConfigTxMb(CAN_INST_1, STATUS1_TX_MB, &statData1, ECP_C01_ID);
+	MCALstatus = FLEXCAN_DRV_ConfigTxMb(CAN_INST_1, STATUS1_TX_MB, &statData1, PROPB_14_ID);
 	MCALstatus = FLEXCAN_DRV_ConfigTxMb(CAN_INST_1, STATUS2_TX_MB, &statData2, ECP_C02_ID);
 	MCALstatus = FLEXCAN_DRV_ConfigTxMb(CAN_INST_1, STATUS3_TX_MB, &statData3, PhyCanRspID);
 	MCALstatus = FLEXCAN_DRV_ConfigTxMb(CAN_INST_1, STATUS4_TX_MB, &statData4, IMI_stest_ID);
@@ -502,38 +502,24 @@ void CAN1_RecieveMessage(void * parameters)
 		bitFieldValue = 0;
 
 
-		if(messageStruct.messageID == CCSV_ID )
+		if(messageStruct.messageID == PROPB_1D_ID )
 		{
 #ifndef FLASHLOADER
-			//we divide by 256 because this spn is 1/256 kph per bit
-			currentTruckSpeed = messageStruct.data.data0_32bits.CCVS.values.wheelspeed /256;
-			if(currentTruckSpeed < SUSP_HIGH_SPEED)
-			{
-				isHighSetting = true;
-								setDesiredHeight(frontHighHeight, rearHighHeight );
-			}
-			else if (currentTruckSpeed > SUSP_LOW_SPEED)
-			{
-				isHighSetting = false;
-				setDesiredHeight(frontLowHeight, rearLowHeight);
-			}
-#endif
-		}
-		else if(messageStruct.messageID == SCA_C23_AR_ID)
-		{
-#ifndef FLASHLOADER
+			rightWingDesiredAngle = messageStruct.data.data0_32bits.PROPB1D.values.rightWingSetPercent;
+			leftWingDesiredAngle = messageStruct.data.data0_32bits.PROPB1D.values.leftWingSetPercent;
 
-#endif
-		}
-		else if(messageStruct.messageID == XMC_C09_AR_ID)
-		{
+			//The percent value is 0.5% per bit so div 2
+			float rightWingTemp = rightWingDesiredAngle/2;
+			float leftWingTemp = leftWingDesiredAngle/2;
 
-		}
-		else if(messageStruct.messageID == PROPB_1D_ID)
-		{
-#ifndef FLASHLOADER
-			rightWingDesiredAngle = messageStruct.data.data0_32bits.PROPB1D.values.rightWingAngle;
-			leftWingDesiredAngle = messageStruct.data.data32_64bits.PROPB1D.values.leftWingAngle;
+			float rightM = (rearHighHeight - rearLowHeight)/100;
+			float leftM = (frontHighHeight - frontLowHeight)/100;
+
+			float tempRightAngle = (rightM * rightWingTemp) + rearLowHeight;
+			float tempLeftAngle = (leftM * leftWingTemp) + frontLowHeight;
+
+			setDesiredHeight(tempLeftAngle, tempRightAngle);
+
 #endif
 		}
 		//We want all NM messageID's
@@ -799,8 +785,12 @@ void CAN1_SendStatus(void * argument)
 
 #ifndef FLASHLOADER
 
-			epc_c01.data.data0_32bits.PROPB14.values.rightWingAngle = rightWingCurrentAngle();
-			epc_c01.data.data32_64bits.PROPB14.values.leftWingAngle = leftWingCurrentAngle();
+			float tempRightAngle = rightWingCurrentAngle();
+			float tempLeftAngle = leftWingCurrentAngle();
+
+			memcpy (&(epc_c01.data.data0_32bits.PROPB14.data_reg), &tempRightAngle,4);
+			memcpy (&(epc_c01.data.data32_64bits.PROPB14.data_reg), &tempLeftAngle, 4);
+
 
 
 
