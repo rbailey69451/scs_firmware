@@ -9,6 +9,7 @@
 
 
 /* Kernel includes. */
+#include "../../Shared/control.h"
 #include "FreeRTOS.h"
 #include "task.h"
 #include "queue.h"
@@ -40,7 +41,6 @@
 #include "securityAccess.h"
 #include "UDS_DTC.h"
 #include "flexcan_hw_access.h"
-#include "control.h"
 #include "height.h"
 
 #include "SEGGER_SYSVIEW.h"
