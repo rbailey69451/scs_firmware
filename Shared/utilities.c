@@ -33,6 +33,7 @@ ActiveDiagnosticStatusOfECU_states	utillities_Get_StatusOfECU_states ()
 WhatAmI_states	utillities_GetEcpBankId ()
 {
 	WhatAmI_states	whoami;
+	/*
 	whoami = DontKnow;
 	if (inputStates.input_6==LOW)
 	{
@@ -46,6 +47,9 @@ WhatAmI_states	utillities_GetEcpBankId ()
 	{
 		whoami = main_ecp;
 	}
+ */
+
+	whoami = main_ecp;
 
 	return whoami;
 }
