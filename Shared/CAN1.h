@@ -136,8 +136,8 @@ typedef union
 	struct
 	{
 		uint32_t unknown1 : 8;
-		uint32_t unknown2 : 8;
 		uint32_t wheelspeed : 16; //Wheel speed in 1/256 KPH per bit
+		uint32_t unknown4 : 8;
 	}values;
 	uint32_t data_reg;
 }j1939_CCVS_0_32;

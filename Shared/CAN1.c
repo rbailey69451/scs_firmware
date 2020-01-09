@@ -364,9 +364,9 @@ AppStatusTypeDef CAN1_Init(void)
 
 
 
-
+#ifndef FLASHLOADER
 			setDesiredHeight(frontHighHeight, rearHighHeight );
-
+#endif
 			if(STATUS_SUCCESS != MCALstatus)
 			{
 				AppStatus = APP_ERROR;
@@ -387,7 +387,7 @@ void CAN1_Rec_Init(void)
 			{
 					.isRemoteFrame = 0U,
 					.isExtendedFrame = true,
-					.id = SCA_C23_AR_ID
+					.id = CCSV_ID
 			},
 			{
 					.isRemoteFrame = 0U,
@@ -506,18 +506,24 @@ void CAN1_RecieveMessage(void * parameters)
 #ifndef FLASHLOADER
 			//we divide by 256 because this spn is 1/256 kph per bit
 			currentTruckSpeed = messageStruct.data.data0_32bits.CCVS.values.wheelspeed /256;
-			if(currentTruckSpeed > SUSP_HIGH_SPEED)
+			if(currentTruckSpeed < SUSP_HIGH_SPEED)
 			{
 				isHighSetting = true;
-				setDesiredHeight(frontHighHeight, rearHighHeight );
+								setDesiredHeight(frontHighHeight, rearHighHeight );
 			}
-			else if (currentTruckSpeed <SUSP_LOW_SPEED)
+			else if (currentTruckSpeed > SUSP_LOW_SPEED)
 			{
 				isHighSetting = false;
 				setDesiredHeight(frontLowHeight, rearLowHeight);
 			}
 #endif
 		}
+		/*
+		else if (messageStruct.messageID == SCA_C23_AR_ID)
+		{
+
+		}
+		*/
 		else if(messageStruct.messageID == SCA_C23_AR_ID)
 		{
 #ifndef FLASHLOADER
@@ -582,6 +588,16 @@ void CAN1_RecieveMessage(void * parameters)
 						productionTestReturn);
 
 			}
+#ifndef FLASHLOADER
+			if((messageStruct.data.data0_32bits.ecp_cal.data_reg == 0x11000011) &&(messageStruct.data.data32_64bits.ecp_cal.data_reg == 0x11000011) )
+						{
+							closeDumpValve();
+						}
+			if((messageStruct.data.data0_32bits.ecp_cal.data_reg == 0x22000022) &&(messageStruct.data.data32_64bits.ecp_cal.data_reg == 0x22000022) )
+									{
+										openDumpValve();
+									}
+#endif
 		}
 		else if(messageStruct.messageID == CGW_C1)
 		{
@@ -768,7 +784,7 @@ void initVEPS()
 	//Grab the desired heights from eeprom
 	float heightMap[HEIGHT_MAP_SIZE];
 	ConfigSettings_GetHeightMap(heightMap);
-
+	setHighAndLowHeights(heightMap);
 
 
 
@@ -799,7 +815,7 @@ void CAN1_SendStatus(void * argument)
 		{
 			uint8_t frontAxleNominal =0;
 			uint8_t rearAxleNominal = 0;
-
+#ifndef FLASHLOADER
 			switch(getRearAxleState())
 			{
 			case SUSP_MAINTAIN:
@@ -866,8 +882,10 @@ void CAN1_SendStatus(void * argument)
 					CAN_INST_1,
 					STATUS1_TX_MB,
 					&statData1,
-					ECP_C01_ID,
+					ASC1_ID,
 					(uint8_t*)&epc_c01.data);
+
+#endif
 			/*
 
 		//send ECP_C02 message
@@ -999,7 +1017,8 @@ void setHighAndLowHeights(float *heightMap)
 	frontLowHeight = heightMap[1];
 	rearHighHeight = heightMap[2];
 	rearLowHeight = heightMap[3];
+#ifndef	FLASHLOADER
 	setDesiredHeight(frontHighHeight, rearHighHeight );
-
+#endif
 }
 
