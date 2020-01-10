@@ -515,6 +515,9 @@ void CAN1_RecieveMessage(void * parameters)
 				isHighSetting = false;
 				setDesiredHeight(frontLowHeight, rearLowHeight);
 			}
+
+			CAN2_SendCCSVToChild(messageStruct.data.data0_32bits.CCVS.values.wheelspeed);
+
 #endif
 		}
 		/*

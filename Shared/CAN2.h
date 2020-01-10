@@ -36,6 +36,8 @@ void CAN2_RecieveMessage(void * argument);
 void CAN2_SendChild1Message(uint8_t , uint8_t);
 void CAN2_SendParentFromChild1Message(uint8_t ,uint8_t);
 
+void CAN2_SendCCSVToChild(uint16_t speed);
+
 void CAN2_SendChild1DTCMessage(bool pass, uint8_t valve);
 void CAN2_SendChild2DTCMessage(bool pass, uint8_t valve);
 void CAN2_SendParentFromChild1DTCMessage(bool pass, uint8_t valve);
@@ -43,6 +45,8 @@ void CAN2_SendParentFromChild2DTCMessage(bool pass, uint8_t valve);
 void CAN2_SendParentFromChild1DTC1Message(bool pass);
 void CAN2_SendParentFromChild2DTC1Message(bool pass);
 void CAN2_SendChildNmMessage(bool goToSleep);
+
+
 
 // sends UDS message to CAN2
 int CAN2_SendUdsMessage(const uint32_t arbitration_id, const uint8_t* data, const uint8_t size);
