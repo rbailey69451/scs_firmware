@@ -28,6 +28,8 @@
 #include "isotp_link.h"
 #include "UDS_DTC.h"
 
+#include "control.h"
+
 /*--Defines--*/
 
 
@@ -310,9 +312,23 @@ void CAN2_RecieveMessage(void * parameters)
 				isotp_on_can_message_ts(&g_Can2PtoC2Link, (uint8_t*)&recievedData.data, 8);
 			}
 		}
+		//This message is being repoposed as CCSV1 from parent to child1
 		else if(messageStruct.messageID == IMI_ID_04 && WhoAmI == child1 )	//child 1
 		{
-			checkForValve_Child1(recievedData.data[0], recievedData.data[1]);
+#ifndef FLASHLOADER
+			//we divide by 256 because this spn is 1/256 kph per bit
+			currentTruckSpeed = messageStruct.data.data0_32bits.CCVS.values.wheelspeed /256;
+			if(currentTruckSpeed < SUSP_HIGH_SPEED)
+			{
+				isHighSetting = true;
+								setDesiredHeight(frontHighHeight, rearHighHeight );
+			}
+			else if (currentTruckSpeed > SUSP_LOW_SPEED)
+			{
+				isHighSetting = false;
+				setDesiredHeight(frontLowHeight, rearLowHeight);
+			}
+#endif
 		}
 		else if(messageStruct.messageID == IMI_ID_05 && WhoAmI == child2)	//child 2
 		{
