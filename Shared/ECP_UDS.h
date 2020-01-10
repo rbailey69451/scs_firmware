@@ -111,7 +111,7 @@ typedef enum {
 	VESPTable = 0x200,	// EEPROM Solenoid Map
 	MapingTable = 0x201,
 	HeightTable = 0x202,
-	SpeedTable = 0x203,
+	TrailerTable = 0x203,
 
 } DataIdentifierTypes;
 

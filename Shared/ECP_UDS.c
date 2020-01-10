@@ -326,7 +326,7 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 			break;
 		} //End Switch data[1]
 
-							/* Reset the security every time the mode is changed */
+		/* Reset the security every time the mode is changed */
 		securityAccess_ResetSecurity();
 #ifdef FLASHLOADER
 		BootloaderSeedKey_ResetSecurity();
@@ -612,9 +612,26 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 								PositiveResponseMessageWriteDataByIdentifier(DataIdentifier);
 								break;
 							}
-							case SpeedTable:
+							case TrailerTable:
 							{
+								//forward this message to child1
+								if (WhoAmI == main_ecp)
+								{
+									UDS_sendToChildren(data, *Msg_Size);
+								}
+								else
+								{
+									float heightMap[HEIGHT_MAP_SIZE];
+									memcpy (heightMap, &data[3], (size_t)(*Msg_Size-3));
 
+									ConfigSettings_SetHeightMap(heightMap);
+									//this updates the currently used values
+									setHighAndLowHeights(heightMap);
+
+
+									PositiveResponseMessageWriteDataByIdentifier(DataIdentifier);
+
+								}
 								break;
 							}
 							/*
@@ -936,7 +953,7 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, heightMap, sizeof(float) * HEIGHT_MAP_SIZE);
 							break;
 						}
-						case SpeedTable:
+						case TrailerTable:
 						{
 
 							break;

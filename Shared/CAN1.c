@@ -60,7 +60,7 @@ uint32_t failAddr;
 uint32_t i,j;
 TickType_t	temp1;
 flash_callback_t pCallBack;
-bool isHighSetting = true;
+
 
 
 
@@ -92,7 +92,6 @@ uint8_t payload1[8], payload2[8], payload3[8];
 uint16_t	dtc_odometer;
 uint8_t		ing_switch_status, ing_switch_status_last;
 
-float frontHighHeight, frontLowHeight, rearHighHeight, rearLowHeight;
 
 
 /*--Prototypes--*/
