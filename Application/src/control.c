@@ -21,6 +21,7 @@ Sys_StateTypeDef rearAxleState = SUSP_MAINTAIN;
 #include "valves.h"
 
 QueueHandle_t xQueue1;
+bool isHighSetting = true;
 
 #define DEADBAND	0.2
 uint8_t currentTruckSpeed =0;
@@ -28,6 +29,9 @@ float desiredRearHeight = 50.0;
 float desiredFrontHeight = 50.0;
 volatile float frontHeight;
 volatile float rearHeight;
+
+float frontHighHeight, frontLowHeight, rearHighHeight, rearLowHeight;
+
 
 
 void openBleedValve(axle_ConTypeDef axle);
