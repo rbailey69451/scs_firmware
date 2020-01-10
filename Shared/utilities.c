@@ -49,7 +49,7 @@ WhatAmI_states	utillities_GetEcpBankId ()
 	}
  */
 
-	whoami = main_ecp;
+	whoami = child1;
 
 	return whoami;
 }
