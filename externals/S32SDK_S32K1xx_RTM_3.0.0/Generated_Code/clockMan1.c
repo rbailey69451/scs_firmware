@@ -104,6 +104,13 @@ peripheral_clock_config_t peripheralClockConfig0[NUM_OF_PERIPHERAL_CLOCKS_0] = {
 		.frac             = MULTIPLY_BY_ONE,
 		.divider          = DIVIDE_BY_ONE,
 	},
+	{
+		.clockName		  = FTM1_CLK,
+		.clkGate		  = true,
+		.clkSrc			  = CLK_SRC_SOSC_DIV1,
+		.frac             = MULTIPLY_BY_ONE,
+		.divider          = DIVIDE_BY_ONE,
+	},
     {
         .clockName        = PORTA_CLK,
         .clkGate          = true,
