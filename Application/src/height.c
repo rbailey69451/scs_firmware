@@ -9,10 +9,13 @@
 
 #include "ADC.h"
 #include "height.h"
+#include "pwm_input.h"
 
 float sensorToDutyCycle(uint32_t adc0, uint32_t adc1);
 volatile float filteredHeight1 = 0;
 volatile float filteredHeight2 = 0;
+volatile float	input3Duty = 0;
+volatile float	input4Duty = 0;
 
 void heightFilter(void *parameters)
 {
@@ -29,11 +32,11 @@ void heightFilter(void *parameters)
 
 		//get and sum the current height sensor data,
 		//sensor 1
-		height1Accumulator += sensorToDutyCycle(analogValues.INPUT3_ADC0,analogValues.INPUT3_ADC1);
-
+		//height1Accumulator += sensorToDutyCycle(analogValues.INPUT3_ADC0,analogValues.INPUT3_ADC1);
+		height1Accumulator += getInput3DutyCycle();
 		//sensor 2
-		height2Accumulator += sensorToDutyCycle(analogValues.INPUT4_ADC0,analogValues.INPUT4_ADC1);
-
+		//height2Accumulator += sensorToDutyCycle(analogValues.INPUT4_ADC0,analogValues.INPUT4_ADC1);
+		height2Accumulator += getInput4DutyCycle();
 
 		//increment count
 
@@ -45,7 +48,7 @@ void heightFilter(void *parameters)
 			height1Average = height1Accumulator/number_of_averages;
 			height2Average = height2Accumulator/number_of_averages;
 			//set the averaging values back to start points
-			number_of_averages = 1;
+			number_of_averages = 0;
 			height1Accumulator = 0;
 			height2Accumulator = 0;
 

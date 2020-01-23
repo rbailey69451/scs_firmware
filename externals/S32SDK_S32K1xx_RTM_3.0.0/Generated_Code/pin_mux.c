@@ -67,7 +67,7 @@
 /*! @brief Array of pin configuration structures */
 pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
 {
-    {
+    {// PIn 1 of S32K144 64 LQFP
         .base          = PORTD,
         .pinPortIdx    = 1u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -80,7 +80,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 2 of S32K144 64 LQFP
         .base          = PORTD,
         .pinPortIdx    = 0u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -93,7 +93,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 3 of S32K144 64 LQFP
         .base          = PORTE,
         .pinPortIdx    = 11u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -106,7 +106,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 4 of S32K144 64 LQFP
         .base          = PORTE,
         .pinPortIdx    = 10u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -121,7 +121,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .digitalFilter = false,
         .initValue     = 0u,
     },
-    {
+    {// PIn 5 of S32K144 64 LQFP
         .base          = PORTE,
         .pinPortIdx    = 5u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -134,7 +134,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 6 of S32K144 64 LQFP
         .base          = PORTE,
         .pinPortIdx    = 4u,
         .pullConfig    = PORT_INTERNAL_PULL_UP_ENABLED,
@@ -147,7 +147,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 11 of S32K144 64 LQFP
         .base          = PORTB,
         .pinPortIdx    = 7u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -160,7 +160,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 12 of S32K144 64 LQFP
         .base          = PORTB,
         .pinPortIdx    = 6u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -173,7 +173,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 13 of S32K144 64 LQFP
         .base          = PORTE,
         .pinPortIdx    = 3u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -188,7 +188,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .digitalFilter = false,
         .initValue     = 0u,
     },
-    {
+    {// PIn 14 of S32K144 64 LQFP
         .base          = PORTD,
         .pinPortIdx    = 16u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -201,7 +201,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 15 of S32K144 64 LQFP
         .base          = PORTD,
         .pinPortIdx    = 15u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -214,7 +214,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 16 of S32K144 64 LQFP
         .base          = PORTE,
         .pinPortIdx    = 9u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -227,7 +227,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 17 of S32K144 64 LQFP
         .base          = PORTE,
         .pinPortIdx    = 8u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -240,7 +240,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 18 of S32K144 64 LQFP
         .base          = PORTB,
         .pinPortIdx    = 5u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -255,7 +255,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .digitalFilter = false,
         .initValue     = 0u,
     },
-    {
+    {// PIn 19 of S32K144 64 LQFP
         .base          = PORTB,
         .pinPortIdx    = 4u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -270,7 +270,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .digitalFilter = false,
         .initValue     = 0u,
     },
-    {
+    {// PIn 20 of S32K144 64 LQFP
         .base          = PORTC,
         .pinPortIdx    = 3u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -285,7 +285,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .digitalFilter = false,
         .initValue     = 0u,
     },
-    {
+    {// PIn 21 of S32K144 64 LQFP
         .base          = PORTC,
         .pinPortIdx    = 2u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -300,7 +300,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .digitalFilter = false,
         .initValue     = 0u,
     },
-    {
+    { // PIn 22 of S32K144 64 LQFP
         .base          = PORTD,
         .pinPortIdx    = 7u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -315,7 +315,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .digitalFilter = false,
         .initValue     = 0u,
     },
-    {
+    { // PIn 23 of S32K144 64 LQFP
         .base          = PORTD,
         .pinPortIdx    = 6u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -328,7 +328,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    { // PIn 24 of S32K144 64 LQFP
         .base          = PORTD,
         .pinPortIdx    = 5u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -343,7 +343,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .digitalFilter = false,
 		.initValue     = 0u,
     },
-    {
+    {// PIn 25 of S32K144 64 LQFP
         .base          = PORTC,
         .pinPortIdx    = 1u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -358,7 +358,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .digitalFilter = false,
         .initValue     = 0u,
     },
-    {
+    { // PIn 26 of S32K144 64 LQFP
         .base          = PORTC,
         .pinPortIdx    = 0u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -371,7 +371,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    { // PIn 27 of S32K144 64 LQFP
         .base          = PORTC,
         .pinPortIdx    = 17u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -384,7 +384,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    { // PIn 28 of S32K144 64 LQFP
         .base          = PORTC,
         .pinPortIdx    = 16u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -397,33 +397,33 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    { // PIn 29 of S32K144 64 LQFP
         .base          = PORTC,
         .pinPortIdx    = 15u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
         .passiveFilter = false,
         .driveSelect   = PORT_LOW_DRIVE_STRENGTH,
-        .mux           = PORT_PIN_DISABLED,
+        .mux           = PORT_MUX_ALT2,
         .pinLock       = false,
         .intConfig     = PORT_DMA_INT_DISABLED,
         .clearIntFlag  = false,
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    { // PIn 30 of S32K144 64 LQFP
         .base          = PORTC,
         .pinPortIdx    = 14u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
         .passiveFilter = false,
         .driveSelect   = PORT_LOW_DRIVE_STRENGTH,
-        .mux           = PORT_PIN_DISABLED,
+        .mux           = PORT_MUX_ALT2,
         .pinLock       = false,
         .intConfig     = PORT_DMA_INT_DISABLED,
         .clearIntFlag  = false,
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 31 of S32K144 64 LQFP
         .base          = PORTB,
         .pinPortIdx    = 3u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -436,7 +436,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 32 of S32K144 64 LQFP
         .base          = PORTB,
         .pinPortIdx    = 2u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -509,7 +509,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .digitalFilter = false,
         .initValue     = 0u,
     },
-    {
+    {// PIn 37 of S32K144 64 LQFP
         .base          = PORTA,
         .pinPortIdx    = 7u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -522,7 +522,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 38 of S32K144 64 LQFP
         .base          = PORTA,
         .pinPortIdx    = 6u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -535,7 +535,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 39 of S32K144 64 LQFP
         .base          = PORTE,
         .pinPortIdx    = 7u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -548,7 +548,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 42 of S32K144 64 LQFP
         .base          = PORTB,
         .pinPortIdx    = 13u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -561,7 +561,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 43 of S32K144 64 LQFP
         .base          = PORTB,
         .pinPortIdx    = 12u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -574,7 +574,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 44 of S32K144 64 LQFP
         .base          = PORTD,
         .pinPortIdx    = 4u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -587,7 +587,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 45 of S32K144 64 LQFP
         .base          = PORTD,
         .pinPortIdx    = 3u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -600,7 +600,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 46 of S32K144 64 LQFP
         .base          = PORTD,
         .pinPortIdx    = 2u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -613,7 +613,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 47 of S32K144 64 LQFP
         .base          = PORTA,
         .pinPortIdx    = 3u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -626,7 +626,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 48 of S32K144 64 LQFP
         .base          = PORTA,
         .pinPortIdx    = 2u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -639,7 +639,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 49 of S32K144 64 LQFP
         .base          = PORTA,
         .pinPortIdx    = 1u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -654,7 +654,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .digitalFilter = false,
         .initValue     = 0u,
     },
-    {
+    {// PIn 50 of S32K144 64 LQFP
         .base          = PORTA,
         .pinPortIdx    = 0u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -667,7 +667,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 51 of S32K144 64 LQFP
         .base          = PORTC,
         .pinPortIdx    = 7u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -680,7 +680,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 52 of S32K144 64 LQFP
         .base          = PORTC,
         .pinPortIdx    = 6u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -693,7 +693,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 53 of S32K144 64 LQFP
         .base          = PORTE,
         .pinPortIdx    = 6u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -708,7 +708,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .digitalFilter = false,
         .initValue     = 1u,
     },
-    {
+    {// PIn 54 of S32K144 64 LQFP
         .base          = PORTE,
         .pinPortIdx    = 2u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -721,7 +721,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 55 of S32K144 64 LQFP
         .base          = PORTA,
         .pinPortIdx    = 13u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -734,7 +734,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 56 of S32K144 64 LQFP
         .base          = PORTA,
         .pinPortIdx    = 12u,
         .pullConfig    = PORT_INTERNAL_PULL_UP_ENABLED,
@@ -747,7 +747,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 57 of S32K144 64 LQFP
         .base          = PORTA,
         .pinPortIdx    = 11u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -762,7 +762,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .digitalFilter = false,
         .initValue     = 0u,
     },
-    {
+    {// PIn 58 of S32K144 64 LQFP
         .base          = PORTA,
         .pinPortIdx    = 10u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -775,7 +775,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 59 of S32K144 64 LQFP
         .base          = PORTE,
         .pinPortIdx    = 1u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -788,7 +788,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 60 of S32K144 64 LQFP
         .base          = PORTE,
         .pinPortIdx    = 0u,
         .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
@@ -801,7 +801,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 61 of S32K144 64 LQFP
         .base          = PORTC,
         .pinPortIdx    = 5u,
         .pullConfig    = PORT_INTERNAL_PULL_UP_ENABLED,
@@ -814,7 +814,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 62 of S32K144 64 LQFP
         .base          = PORTC,
         .pinPortIdx    = 4u,
         .pullConfig    = PORT_INTERNAL_PULL_DOWN_ENABLED,
@@ -827,7 +827,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 63 of S32K144 64 LQFP
         .base          = PORTA,
         .pinPortIdx    = 5u,
         .pullConfig    = PORT_INTERNAL_PULL_UP_ENABLED,
@@ -840,7 +840,7 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
-    {
+    {// PIn 64 of S32K144 64 LQFP
         .base          = PORTA,
         .pinPortIdx    = 4u,
         .pullConfig    = PORT_INTERNAL_PULL_UP_ENABLED,
