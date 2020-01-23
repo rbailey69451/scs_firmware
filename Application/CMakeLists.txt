@@ -45,6 +45,7 @@ SET(SRC
 	src/osif_freertos.c
 	src/control.c
 	src/height.c
+	src/pwm_input.c
 )
 
 include_directories(
