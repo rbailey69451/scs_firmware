@@ -11,4 +11,11 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+void FTM1_init(void);
+
+float getInput3DutyCycle(void);
+float getInput4DutyCycle(void);
+
+
+
 #endif /* SRC_PWM_INPUT_H_ */
