@@ -102,11 +102,11 @@ typedef struct {
 
 */
 
-//		if (Subsystem_Y.wing1valve1opencmd == true) openFillValve(FRONT_AXLE);
-//		if (Subsystem_Y.wing1valve1closecmd == true) closeFillValve(FRONT_AXLE);
+		if (Subsystem_Y.wing1valve1opencmd == true) openFillValve(FRONT_AXLE);
+		if (Subsystem_Y.wing1valve1closecmd == true) closeFillValve(FRONT_AXLE);
 
-//		if (Subsystem_Y.wing1valve2opencmd == true) openBleedValve(FRONT_AXLE);
-//		if (Subsystem_Y.wing1valve2closecmd == true) closeBleedValve(FRONT_AXLE);
+		if (Subsystem_Y.wing1valve2opencmd == true) openBleedValve(FRONT_AXLE);
+		if (Subsystem_Y.wing1valve2closecmd == true) closeBleedValve(FRONT_AXLE);
 
 		if (Subsystem_Y.wing2valve1opencmd == true) openFillValve(REAR_AXLE);
 		if (Subsystem_Y.wing2valve1closecmd == true) closeFillValve(REAR_AXLE);
