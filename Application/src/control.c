@@ -19,6 +19,10 @@ Sys_StateTypeDef rearAxleState = SUSP_MAINTAIN;
 
 #include "task.h"
 #include "valves.h"
+#include "Subsystem.h"
+#include "rtwtypes.h"
+#include "zero_crossing_types.h"
+
 
 QueueHandle_t xQueue1;
 
@@ -43,15 +47,74 @@ void stateControl(void *parameters)
 	xQueue1 = ( QueueHandle_t) parameters;
 	//closeDumpValve();
 
+	/* Initialize model */
+	Subsystem_initialize();
+
+
 	for( ;; )
 	{
 
 		//get the current height from ADC
-		//frontHeight = getHeight1();
-		//rearHeight =  getHeight2();
-		frontHeight = getAverageHeight1();
-		rearHeight =  getAverageHeight2();
+		frontHeight = getHeight1();
+		rearHeight =  getHeight2();
+		//frontHeight = getAverageHeight1();
+		//rearHeight =  getAverageHeight2();
+/*
+ External inputs (root inport signals with default storage)
+typedef struct {
+  real32_T wing1positioncommand;       /* '<Root>/wing1 position command'
+  real32_T wing1position;              /* '<Root>/wing1 position'
+  real32_T wing2positioncommand;       /* '<Root>/wing2 position command'
+  real32_T wing2position;              /* '<Root>/wing2 position'
+} ExtU_Subsystem_T;
 
+ /* External inputs (root inport signals with default storage)
+extern ExtU_Subsystem_T Subsystem_U;
+*/
+
+		Subsystem_U.wing1position = frontHeight;
+		Subsystem_U.wing1positioncommand = desiredFrontHeight;
+
+		Subsystem_U.wing2position = rearHeight;
+		Subsystem_U.wing2positioncommand = desiredRearHeight;
+
+		Subsystem_step();
+
+/*
+		/* External outputs (root outports fed by signals with default storage)
+		extern ExtY_Subsystem_T Subsystem_Y;
+
+/* External outputs (root outports fed by signals with default storage)
+typedef struct {
+  boolean_T wing1valve1opencmd;        /* '<Root>/wing1 valve 1 open cmd'
+  boolean_T wing1valve1isopenclosed;/* '<Root>/wing1 valve 1 is open//closed'
+  boolean_T wing1valve1closecmd;       /* '<Root>/wing1valve 1 close cmd'
+  boolean_T wing1valve2opencmd;        /* '<Root>/wing1 valve 2 open cmd'
+  boolean_T wing1valve2isopenclosed;/* '<Root>/wing1 valve 2 is open//closed'
+  boolean_T wing1valve2closecmd;       /* '<Root>/wing1 valve 2 close cmd'
+  boolean_T wing2valve1opencmd;        /* '<Root>/wing2 valve 1 open cmd'
+  boolean_T wing2valve1isopenclosed;/* '<Root>/wing2 valve 1 is open//closed'
+  boolean_T wing2valve1closecmd;       /* '<Root>/wing2 valve 1 close cmd'
+  boolean_T wing2valve2opencmd;        /* '<Root>/wing2 valve 2 open cmd'
+  boolean_T wing2valve2isopenclosed;/* '<Root>/wing2 valve 2 is open//closed'
+  boolean_T wing2valve2closecmd;       /* '<Root>/wing2 valve 2 close cmd'
+} ExtY_Subsystem_T;
+
+*/
+
+//		if (Subsystem_Y.wing1valve1opencmd == true) openFillValve(FRONT_AXLE);
+//		if (Subsystem_Y.wing1valve1closecmd == true) closeFillValve(FRONT_AXLE);
+
+//		if (Subsystem_Y.wing1valve2opencmd == true) openBleedValve(FRONT_AXLE);
+//		if (Subsystem_Y.wing1valve2closecmd == true) closeBleedValve(FRONT_AXLE);
+
+		if (Subsystem_Y.wing2valve1opencmd == true) openFillValve(REAR_AXLE);
+		if (Subsystem_Y.wing2valve1closecmd == true) closeFillValve(REAR_AXLE);
+
+		if (Subsystem_Y.wing2valve2opencmd == true) openBleedValve(REAR_AXLE);
+		if (Subsystem_Y.wing2valve2closecmd == true) closeBleedValve(REAR_AXLE);
+
+/*
 		switch(frontAxleState)
 		{
 		case SUSP_RAISING:
@@ -130,12 +193,13 @@ void stateControl(void *parameters)
 
 		}
 
+*/
 
 
 
 		//else run in calibrate mode?
 
-		vTaskDelay(100);
+		vTaskDelay(10);
 
 
 	}

@@ -34,15 +34,17 @@ void heightFilter(void *parameters)
 		//get and sum the current height sensor data,
 		//sensor 1
 		//height1Accumulator += sensorToDutyCycle(analogValues.INPUT3_ADC0,analogValues.INPUT3_ADC1);
-		height1Accumulator += getInput3DutyCycle();
+		//height1Accumulator += getInput3DutyCycle();
+		//filteredHeight1 = getInput3DutyCycle();
 		//sensor 2
 		//height2Accumulator += sensorToDutyCycle(analogValues.INPUT4_ADC0,analogValues.INPUT4_ADC1);
-		height2Accumulator += getInput4DutyCycle();
+		//height2Accumulator += getInput4DutyCycle();
+		//filteredHeight2 = getInput4DutyCycle();
 
 		//increment count
 
 		number_of_averages++;
-
+/*
 		//if we have taken enough sums, push that into the filter
 		if(AVERAGES_TO_TAKE <= number_of_averages)
 		{
@@ -61,7 +63,7 @@ void heightFilter(void *parameters)
 
 		}
 
-
+*/
 
 
 		//run the loop every 10ms this will let us average a few samples before feeding it into the filter
@@ -91,12 +93,15 @@ float sensorToDutyCycle(uint32_t adc0, uint32_t adc1)
 
 float getHeight1(void)
 {
-	return filteredHeight1;
+	return getInput3DutyCycle();
+	//	return filteredHeight1;
 }
 
 float getHeight2(void)
 {
-	return filteredHeight2;
+
+	return getInput4DutyCycle();
+	//	return filteredHeight2;
 }
 
 float getAverageHeight1(void)
