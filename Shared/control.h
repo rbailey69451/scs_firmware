@@ -36,17 +36,17 @@ typedef enum {
 } Sys_StateTypeDef;
 
 typedef enum {
-	FRONT_AXLE = 0x00,
-	REAR_AXLE = 0x01
+	AXLE_1 = 0x00,
+	AXLE_2 = 0x01
 }axle_ConTypeDef;
 
 
 Sys_StateTypeDef currentCommand;
 
-Sys_StateTypeDef getFrontAxleState(void);
-Sys_StateTypeDef getRearAxleState(void);
-float rightWingCurrentAngle(void);
-float leftWingCurrentAngle(void);
+Sys_StateTypeDef getAxle1State(void);
+Sys_StateTypeDef getAxle2State(void);
+float Wing1CurrentAngle(void);
+float Wing2CurrentAngle(void);
 
 
 

@@ -92,8 +92,8 @@ uint8_t payload1[8], payload2[8], payload3[8];
 uint16_t	dtc_odometer;
 uint8_t		ing_switch_status, ing_switch_status_last;
 
-float frontHighHeight, frontLowHeight, rearHighHeight, rearLowHeight;
-uint8_t rightWingDesiredAngle, leftWingDesiredAngle;
+float highHeight1, lowHeight1, highHeight2, lowHeight2;
+uint8_t Wing1DesiredAngle, Wing2DesiredAngle;
 
 
 /*--Prototypes--*/
@@ -366,7 +366,7 @@ AppStatusTypeDef CAN1_Init(void)
 
 
 #ifndef FLASHLOADER
-			setDesiredHeight(frontHighHeight, rearHighHeight );
+			setDesiredHeight(lowHeight1, lowHeight2 );
 #endif
 			if(STATUS_SUCCESS != MCALstatus)
 			{
@@ -505,20 +505,20 @@ void CAN1_RecieveMessage(void * parameters)
 		if(messageStruct.messageID == PROPB_1D_ID )
 		{
 #ifndef FLASHLOADER
-			rightWingDesiredAngle = messageStruct.data.data0_32bits.PROPB1D.values.rightWingSetPercent;
-			leftWingDesiredAngle = messageStruct.data.data0_32bits.PROPB1D.values.leftWingSetPercent;
+			Wing1DesiredAngle = messageStruct.data.data0_32bits.PROPB1D.values.Wing1SetPercent;
+			Wing2DesiredAngle = messageStruct.data.data0_32bits.PROPB1D.values.Wing2SetPercent;
 
 			//The percent value is 0.5% per bit so div 2
-			float rightWingTemp = rightWingDesiredAngle/2;
-			float leftWingTemp = leftWingDesiredAngle/2;
+			float Wing1Temp = Wing1DesiredAngle/2;
+			float Wing2Temp = Wing2DesiredAngle/2;
 
-			float rightM = (rearHighHeight - rearLowHeight)/100;
-			float leftM = (frontHighHeight - frontLowHeight)/100;
+			float oneM = (highHeight1 - lowHeight1)/100;
+			float twoM = (highHeight2 - lowHeight2)/100;
 
-			float tempRightAngle = (rightM * rightWingTemp) + rearLowHeight;
-			float tempLeftAngle = (leftM * leftWingTemp) + frontLowHeight;
+			float tempAngle1 = (oneM * Wing1Temp) + lowHeight1;
+			float tempAngle2 = (twoM * Wing2Temp) + lowHeight2;
 
-			setDesiredHeight(tempLeftAngle, tempRightAngle);
+			setDesiredHeight(tempAngle1, tempAngle2);
 
 #endif
 		}
@@ -785,11 +785,11 @@ void CAN1_SendStatus(void * argument)
 
 #ifndef FLASHLOADER
 
-			float tempRightAngle = rightWingCurrentAngle();
-			float tempLeftAngle = leftWingCurrentAngle();
+			float tempAngle1 = Wing1CurrentAngle();
+			float tempAngle2 = Wing2CurrentAngle();
 
-			memcpy (&(epc_c01.data.data0_32bits.PROPB14.data_reg), &tempRightAngle,4);
-			memcpy (&(epc_c01.data.data32_64bits.PROPB14.data_reg), &tempLeftAngle, 4);
+			memcpy (&(epc_c01.data.data0_32bits.PROPB14.data_reg), &tempAngle1,4);
+			memcpy (&(epc_c01.data.data32_64bits.PROPB14.data_reg), &tempAngle2, 4);
 
 
 
@@ -930,12 +930,12 @@ int SendUdsMessageCAN1(const uint32_t arbitration_id,
 
 void setHighAndLowHeights(float *heightMap)
 {
-	frontHighHeight = heightMap[0];
-	frontLowHeight = heightMap[1];
-	rearHighHeight = heightMap[2];
-	rearLowHeight = heightMap[3];
+	highHeight1 = heightMap[0];
+	lowHeight1 = heightMap[1];
+	highHeight2 = heightMap[2];
+	lowHeight2 = heightMap[3];
 #ifndef	FLASHLOADER
-	setDesiredHeight(frontHighHeight, rearHighHeight );
+	setDesiredHeight(lowHeight1, lowHeight2 );
 #endif
 }
 

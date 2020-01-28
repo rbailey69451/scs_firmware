@@ -28,10 +28,10 @@ QueueHandle_t xQueue1;
 
 #define DEADBAND	0.5
 uint8_t currentTruckSpeed =0;
-float desiredRearHeight = 66.5;
-float desiredFrontHeight = 47;
-volatile float frontHeight;
-volatile float rearHeight;
+float desiredHeight2 = 36.00;
+float desiredHeight1 = 44.25;
+//volatile float Height1;
+//volatile float Height2;
 
 
 void openBleedValve(axle_ConTypeDef axle);
@@ -55,8 +55,8 @@ void stateControl(void *parameters)
 	{
 
 		//get the current height from ADC
-		frontHeight = getHeight1();
-		rearHeight =  getHeight2();
+		//Height1 = getHeight1();
+		//Height2 =  getHeight2();
 		//frontHeight = getAverageHeight1();
 		//rearHeight =  getAverageHeight2();
 /*
@@ -72,11 +72,11 @@ typedef struct {
 extern ExtU_Subsystem_T Subsystem_U;
 */
 
-		Subsystem_U.wing1position = frontHeight;
-		Subsystem_U.wing1positioncommand = desiredFrontHeight;
+		Subsystem_U.wing1position = getHeight1();
+		Subsystem_U.wing1positioncommand = desiredHeight1;
 
-		Subsystem_U.wing2position = rearHeight;
-		Subsystem_U.wing2positioncommand = desiredRearHeight;
+		Subsystem_U.wing2position = getHeight2();
+		Subsystem_U.wing2positioncommand = desiredHeight2;
 
 		Subsystem_step();
 
@@ -102,17 +102,17 @@ typedef struct {
 
 */
 
-		if (Subsystem_Y.wing1valve1opencmd == true) openFillValve(FRONT_AXLE);
-		if (Subsystem_Y.wing1valve1closecmd == true) closeFillValve(FRONT_AXLE);
+		if (Subsystem_Y.wing1valve1opencmd == true) openFillValve(AXLE_1);
+		if (Subsystem_Y.wing1valve1closecmd == true) closeFillValve(AXLE_1);
 
-		if (Subsystem_Y.wing1valve2opencmd == true) openBleedValve(FRONT_AXLE);
-		if (Subsystem_Y.wing1valve2closecmd == true) closeBleedValve(FRONT_AXLE);
+		if (Subsystem_Y.wing1valve2opencmd == true) openBleedValve(AXLE_1);
+		if (Subsystem_Y.wing1valve2closecmd == true) closeBleedValve(AXLE_1);
 
-		if (Subsystem_Y.wing2valve1opencmd == true) openFillValve(REAR_AXLE);
-		if (Subsystem_Y.wing2valve1closecmd == true) closeFillValve(REAR_AXLE);
+		if (Subsystem_Y.wing2valve2opencmd == true) openFillValve(AXLE_2);
+		if (Subsystem_Y.wing2valve2closecmd == true) closeFillValve(AXLE_2);
 
-		if (Subsystem_Y.wing2valve2opencmd == true) openBleedValve(REAR_AXLE);
-		if (Subsystem_Y.wing2valve2closecmd == true) closeBleedValve(REAR_AXLE);
+		if (Subsystem_Y.wing2valve1opencmd == true) openBleedValve(AXLE_2);
+		if (Subsystem_Y.wing2valve1closecmd == true) closeBleedValve(AXLE_2);
 
 /*
 		switch(frontAxleState)
@@ -121,7 +121,7 @@ typedef struct {
 			if(frontHeight > desiredFrontHeight + DEADBAND)
 			{
 				//Turn off valve
-				closeFillValve(FRONT_AXLE);
+				closeFillValve(AXLE_1);
 				frontAxleState = SUSP_MAINTAIN;
 			}
 			break;
@@ -129,7 +129,7 @@ typedef struct {
 			if(frontHeight < desiredFrontHeight + DEADBAND)
 			{
 				//turn off valve
-				closeBleedValve(FRONT_AXLE);
+				closeBleedValve(AXLE_1);
 				frontAxleState = SUSP_MAINTAIN;
 			}
 			break;
@@ -138,14 +138,14 @@ typedef struct {
 			if(frontHeight > (desiredFrontHeight+DEADBAND))
 			{
 				//bleed
-				openBleedValve(FRONT_AXLE);
+				openBleedValve(AXLE_1);
 				frontAxleState = SUSP_LOWERING;
 			}
 			//to low
 			else if (frontHeight < (desiredFrontHeight-DEADBAND))
 			{
 				//fill
-				openFillValve(FRONT_AXLE);
+				openFillValve(AXLE_1);
 				frontAxleState = SUSP_RAISING;
 			}
 			break;
@@ -160,7 +160,7 @@ typedef struct {
 			if(rearHeight > desiredRearHeight)
 			{
 				//Turn off valve
-				closeFillValve(REAR_AXLE);
+				closeFillValve(AXLE_2);
 				rearAxleState = SUSP_MAINTAIN;
 			}
 			break;
@@ -168,7 +168,7 @@ typedef struct {
 			if(rearHeight < desiredRearHeight)
 			{
 				//turn off valve
-				closeBleedValve(REAR_AXLE);
+				closeBleedValve(AXLE_2);
 				rearAxleState = SUSP_MAINTAIN;
 			}
 			break;
@@ -177,14 +177,14 @@ typedef struct {
 			if(rearHeight > (desiredRearHeight+DEADBAND))
 			{
 				//bleed
-				openBleedValve(REAR_AXLE);
+				openBleedValve(AXLE_2);
 				rearAxleState = SUSP_LOWERING;
 			}
 			//to low
 			else if (rearHeight < (desiredRearHeight-DEADBAND))
 			{
 				//fill
-				openFillValve(REAR_AXLE);
+				openFillValve(AXLE_2);
 				rearAxleState = SUSP_RAISING;
 			}
 			break;
@@ -209,7 +209,7 @@ typedef struct {
 void openBleedValve(axle_ConTypeDef axle)
 {
 	valveStartParam valveMessage;
-	if (axle == FRONT_AXLE)
+	if (axle == AXLE_1)
 	{
 		valveMessage.Valve = VALVE5; //this matchs the base
 	}
@@ -226,7 +226,7 @@ void openBleedValve(axle_ConTypeDef axle)
 void closeBleedValve(axle_ConTypeDef axle)
 {
 	valveStartParam valveMessage;
-	if (axle == FRONT_AXLE)
+	if (axle == AXLE_1)
 	{
 		valveMessage.Valve = VALVE5; //this matchs the base
 	}
@@ -243,7 +243,7 @@ void closeBleedValve(axle_ConTypeDef axle)
 void openFillValve(axle_ConTypeDef axle)
 {
 	valveStartParam valveMessage;
-	if (axle == FRONT_AXLE)
+	if (axle == AXLE_1)
 	{
 		valveMessage.Valve = VALVE1; //this matchs the base
 	}
@@ -259,7 +259,7 @@ void openFillValve(axle_ConTypeDef axle)
 void closeFillValve(axle_ConTypeDef axle)
 {
 	valveStartParam valveMessage;
-	if (axle == FRONT_AXLE)
+	if (axle == AXLE_1)
 	{
 		valveMessage.Valve = VALVE1; //this matchs the base
 	}
@@ -297,24 +297,24 @@ void openDumpValve(void)
 }
 
 
-void setDesiredHeight(float frontHeight, float rearHeight)
+void setDesiredHeight(float Height1, float Height2)
 {
-	desiredRearHeight = rearHeight;
-	desiredFrontHeight = frontHeight;
+	desiredHeight2 = Height2;
+	desiredHeight1 = Height1;
 }
-Sys_StateTypeDef getFrontAxleState(void)
+Sys_StateTypeDef getAxle1State(void)
 { return frontAxleState;}
-Sys_StateTypeDef getRearAxleState(void)
+Sys_StateTypeDef getAxle2State(void)
 { return rearAxleState;}
 
-float rightWingCurrentAngle(void)
+float Wing2CurrentAngle(void)
 {
-	return getAverageHeight2();
+	return getHeight2();
 }
-float leftWingCurrentAngle(void)
+float Wing1CurrentAngle(void)
 {
 
-	return getAverageHeight1();
+	return getHeight1();
 }
 
 
