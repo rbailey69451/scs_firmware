@@ -92,6 +92,8 @@ uint8_t payload1[8], payload2[8], payload3[8];
 uint16_t	dtc_odometer;
 uint8_t		ing_switch_status, ing_switch_status_last;
 
+float highHeight1, lowHeight1, highHeight2, lowHeight2;
+uint8_t Wing1DesiredAngle, Wing2DesiredAngle;
 
 
 /*--Prototypes--*/
@@ -324,7 +326,7 @@ AppStatusTypeDef CAN1_Init(void)
 	statData5.is_remote = false;
 	statData5.msg_id_type = FLEXCAN_MSG_ID_EXT;
 
-	MCALstatus = FLEXCAN_DRV_ConfigTxMb(CAN_INST_1, STATUS1_TX_MB, &statData1, ECP_C01_ID);
+	MCALstatus = FLEXCAN_DRV_ConfigTxMb(CAN_INST_1, STATUS1_TX_MB, &statData1, PROPB_14_ID);
 	MCALstatus = FLEXCAN_DRV_ConfigTxMb(CAN_INST_1, STATUS2_TX_MB, &statData2, ECP_C02_ID);
 	MCALstatus = FLEXCAN_DRV_ConfigTxMb(CAN_INST_1, STATUS3_TX_MB, &statData3, PhyCanRspID);
 	MCALstatus = FLEXCAN_DRV_ConfigTxMb(CAN_INST_1, STATUS4_TX_MB, &statData4, IMI_stest_ID);
@@ -364,7 +366,7 @@ AppStatusTypeDef CAN1_Init(void)
 
 
 #ifndef FLASHLOADER
-			setDesiredHeight(frontHighHeight, rearHighHeight );
+			setDesiredHeight(lowHeight1, lowHeight2 );
 #endif
 			if(STATUS_SUCCESS != MCALstatus)
 			{
@@ -396,7 +398,7 @@ void CAN1_Rec_Init(void)
 			{
 					.isRemoteFrame = 0U,
 					.isExtendedFrame = true,
-					.id = XMC_C12_ID
+					.id = PROPB_1D_ID
 			},
 			{
 					.isRemoteFrame = 0U,
@@ -524,35 +526,10 @@ void CAN1_RecieveMessage(void * parameters)
 		else if (messageStruct.messageID == SCA_C23_AR_ID)
 		{
 
-		}
-		*/
-		else if(messageStruct.messageID == SCA_C23_AR_ID)
-		{
-#ifndef FLASHLOADER
-			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.CRC_SG_SCA_C23_AR_Pkt;
-			//do nothing with this for now
-
-			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.SQC_SG_SCA_C23_AR_Pkt;
-			//do nothing with this for now
 
 
-			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.SuspDmpApplySol_Cmd_SCA;
-			checkForValve(bitFieldValue, SuspDmpApplySol_Cmd_SCA);
-			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.SuspDmpRaiseSol_Cmd_SCA;
-			checkForValve(bitFieldValue, SuspDmpRaiseSol_Cmd_SCA);
-#endif
-		}
-		else if(messageStruct.messageID == XMC_C09_AR_ID)
-		{
 
-		}
-		else if(messageStruct.messageID == XMC_C12_ID)
-		{
-#ifndef FLASHLOADER
-			bitFieldValue = messageStruct.data.data0_32bits.xmc_c12.values.TwoSpdAxleSol_Cmd_XMC;
-			checkForValve(bitFieldValue, TwoSpdAxleSol_Cmd_XMC);
-			bitFieldValue = messageStruct.data.data0_32bits.xmc_c12.values.TGB_FA_PrtSol_Cmd_XMC;
-			checkForValve(bitFieldValue, TGB_FA_PrtSol_Cmd_XMC);
+
 #endif
 		}
 		//We want all NM messageID's
@@ -831,8 +808,12 @@ void CAN1_SendStatus(void * argument)
 					rearAxleNominal = 0x07;
 				}
 				break;
+			float tempAngle1 = Wing1CurrentAngle();
+			float tempAngle2 = Wing2CurrentAngle();
 
 			case SUSP_RAISING:
+			memcpy (&(epc_c01.data.data0_32bits.PROPB14.data_reg), &tempAngle1,4);
+			memcpy (&(epc_c01.data.data32_64bits.PROPB14.data_reg), &tempAngle2, 4);
 
 				rearAxleNominal = 0x09;
 				break;
@@ -1015,12 +996,12 @@ int SendUdsMessageCAN1(const uint32_t arbitration_id,
 
 void setHighAndLowHeights(float *heightMap)
 {
-	frontHighHeight = heightMap[0];
-	frontLowHeight = heightMap[1];
-	rearHighHeight = heightMap[2];
-	rearLowHeight = heightMap[3];
+	highHeight1 = heightMap[0];
+	lowHeight1 = heightMap[1];
+	highHeight2 = heightMap[2];
+	lowHeight2 = heightMap[3];
 #ifndef	FLASHLOADER
-	setDesiredHeight(frontHighHeight, rearHighHeight );
+	setDesiredHeight(lowHeight1, lowHeight2 );
 #endif
 }
 

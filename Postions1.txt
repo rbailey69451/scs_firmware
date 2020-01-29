@@ -1,0 +1,18 @@
+height1 high 17.3
+height2 low 21.73
+
+
+
+rear high height   50
+rear low height		40 -> 45
+
+
+front low height 65
+front high height	75
+
+
+leftWing un-aird	47
+leftwing full		55
+
+rightWing	un-aird	66.5
+rightwing	Full	74.5

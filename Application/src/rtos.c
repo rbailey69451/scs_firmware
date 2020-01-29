@@ -137,7 +137,7 @@ void rtos_start( void )
 
 	xTaskCreate(stateControl, "State control", 256, ( void * ) xQueue1, 2,&control_State);
 
-	xTaskCreate(heightFilter, "Height Filter", 256, NULL, 2,&height_filter);
+//	xTaskCreate(heightFilter, "Height Filter", 256, NULL, 2,&height_filter);
 
 //	taskEXIT_CRITICAL();
 
