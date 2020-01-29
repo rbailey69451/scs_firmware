@@ -332,47 +332,47 @@ AppStatusTypeDef CAN1_Init(void)
 	MCALstatus = FLEXCAN_DRV_ConfigTxMb(CAN_INST_1, STATUS4_TX_MB, &statData4, IMI_stest_ID);
 
 	/*init using NXP libraries*/
-			MCALstatus = FLEXCAN_DRV_Init(CAN_INST_1, &canCom1_State, &canCom1_InitConfig0);
+	MCALstatus = FLEXCAN_DRV_Init(CAN_INST_1, &canCom1_State, &canCom1_InitConfig0);
 
-			INT_SYS_InstallHandler(PORTE_IRQn, SleepISR, (isr_t *)0);
-			INT_SYS_InstallHandler(PORTA_IRQn, SleepISR2, (isr_t *)0);
+	INT_SYS_InstallHandler(PORTE_IRQn, SleepISR, (isr_t *)0);
+	INT_SYS_InstallHandler(PORTA_IRQn, SleepISR2, (isr_t *)0);
 
-			/* Create the one shot timer, storing the handle to the created timer in xOneShotTimer. */
-			xOneShotTimer = xTimerCreate(
-					/* Text name for the software timer - not used by FreeRTOS. */
-					"5Second",
-					/* The software timer's period in ticks. */
-					mainONE_SHOT_TIMER_PERIOD,
-					/* Setting uxAutoRealod to pdFALSE creates a one-shot software timer. */
-					pdFALSE,
-					/* This example does not use the timer id. */
-					0,
-					/* The callback function to be used by the software timer being created. */
-					prvOneShotTimerCallback );
+	/* Create the one shot timer, storing the handle to the created timer in xOneShotTimer. */
+	xOneShotTimer = xTimerCreate(
+			/* Text name for the software timer - not used by FreeRTOS. */
+			"5Second",
+			/* The software timer's period in ticks. */
+			mainONE_SHOT_TIMER_PERIOD,
+			/* Setting uxAutoRealod to pdFALSE creates a one-shot software timer. */
+			pdFALSE,
+			/* This example does not use the timer id. */
+			0,
+			/* The callback function to be used by the software timer being created. */
+			prvOneShotTimerCallback );
 
-			/* Create the one shot timer, storing the handle to the created timer in xOneShotTimer. */
-			xOneShotTimer2 = xTimerCreate(
-					/* Text name for the software timer - not used by FreeRTOS. */
-					"2Second",
-					/* The software timer's period in ticks. */
-					mainONE_SHOT_TIMER_PERIOD2,
-					/* Setting uxAutoRealod to pdFALSE creates a one-shot software timer. */
-					pdFALSE,
-					/* This example does not use the timer id. */
-					0,
-					/* The callback function to be used by the software timer being created. */
-					prvOneShotTimerCallback2 );
+	/* Create the one shot timer, storing the handle to the created timer in xOneShotTimer. */
+	xOneShotTimer2 = xTimerCreate(
+			/* Text name for the software timer - not used by FreeRTOS. */
+			"2Second",
+			/* The software timer's period in ticks. */
+			mainONE_SHOT_TIMER_PERIOD2,
+			/* Setting uxAutoRealod to pdFALSE creates a one-shot software timer. */
+			pdFALSE,
+			/* This example does not use the timer id. */
+			0,
+			/* The callback function to be used by the software timer being created. */
+			prvOneShotTimerCallback2 );
 
 
 
 #ifndef FLASHLOADER
-			setDesiredHeight(lowHeight1, lowHeight2 );
+	setDesiredHeight(lowHeight1, lowHeight2 );
 #endif
-			if(STATUS_SUCCESS != MCALstatus)
-			{
-				AppStatus = APP_ERROR;
-			}
-			return AppStatus;
+	if(STATUS_SUCCESS != MCALstatus)
+	{
+		AppStatus = APP_ERROR;
+	}
+	return AppStatus;
 }
 
 /*
@@ -510,7 +510,7 @@ void CAN1_RecieveMessage(void * parameters)
 			if(currentTruckSpeed < SUSP_HIGH_SPEED)
 			{
 				isHighSetting = true;
-								setDesiredHeight(frontHighHeight, rearHighHeight );
+				setDesiredHeight(frontHighHeight, rearHighHeight );
 			}
 			else if (currentTruckSpeed > SUSP_LOW_SPEED)
 			{
@@ -522,16 +522,7 @@ void CAN1_RecieveMessage(void * parameters)
 
 #endif
 		}
-		/*
-		else if (messageStruct.messageID == SCA_C23_AR_ID)
-		{
 
-
-
-
-
-#endif
-		}
 		//We want all NM messageID's
 		else if((messageStruct.messageID & 0xffffff00) == 0x18ff8000)
 		{
@@ -559,61 +550,61 @@ void CAN1_RecieveMessage(void * parameters)
 			{
 				//return the production build IDCODE
 				/*send ECP_C01 message*/
-				FLEXCAN_DRV_Send(
-						CAN_INST_1,
-						STATUS4_TX_MB,
-						&statData4,
-						IMI_stest_ID,
-						productionTestReturn);
+		FLEXCAN_DRV_Send(
+				CAN_INST_1,
+				STATUS4_TX_MB,
+				&statData4,
+				IMI_stest_ID,
+				productionTestReturn);
 
-			}
-#ifndef FLASHLOADER
-			if((messageStruct.data.data0_32bits.ecp_cal.data_reg == 0x11000011) &&(messageStruct.data.data32_64bits.ecp_cal.data_reg == 0x11000011) )
-						{
-							closeDumpValve();
-						}
-			if((messageStruct.data.data0_32bits.ecp_cal.data_reg == 0x22000022) &&(messageStruct.data.data32_64bits.ecp_cal.data_reg == 0x22000022) )
-									{
-										openDumpValve();
-									}
-#endif
-		}
-		else if(messageStruct.messageID == CGW_C1)
-		{
-			if (messageStruct.data.data32_64bits.cgw_c1.values.odometer == 0x00ffffff)
-			{
-				dtc_odometer = 0x0ffff;
-			}
-			else if(messageStruct.data.data32_64bits.cgw_c1.values.odometer == 0x00fffffe)
-			{
-				dtc_odometer = 0x0fffe;
-			}
-			else
-			{
-				dtc_odometer = (uint16_t) (messageStruct.data.data32_64bits.cgw_c1.values.odometer / 0x080);
-			}
-		}
-		else if(messageStruct.messageID == SCA_C2)
-		{
-			ing_switch_status = messageStruct.data.data0_32bits.sca_c2.values.ing_sw;
-			if (ing_switch_status == 2 && ing_switch_status_last != 2)
-			{
-				DTCUpdateINGCounter();
-			}
-			ing_switch_status_last = ing_switch_status;
-		}
-		else if(messageStruct.messageID == FunCanID)
-		{
-			isotp_on_can_message_ts(&g_funclink, (uint8_t*)&recievedData.data, 8);
-		}
-		else if(messageStruct.messageID == PhyCanReqID)
-		{
-			isotp_on_can_message_ts(&g_phylink, (uint8_t*)&recievedData.data, 8);
-		}
-
-		//A value of zero allows another task to run, but will come back to this one the others are done.
-		vTaskDelay(0);
 	}
+#ifndef FLASHLOADER
+	if((messageStruct.data.data0_32bits.ecp_cal.data_reg == 0x11000011) &&(messageStruct.data.data32_64bits.ecp_cal.data_reg == 0x11000011) )
+	{
+		closeDumpValve();
+	}
+	if((messageStruct.data.data0_32bits.ecp_cal.data_reg == 0x22000022) &&(messageStruct.data.data32_64bits.ecp_cal.data_reg == 0x22000022) )
+	{
+		openDumpValve();
+	}
+#endif
+}
+else if(messageStruct.messageID == CGW_C1)
+{
+	if (messageStruct.data.data32_64bits.cgw_c1.values.odometer == 0x00ffffff)
+	{
+		dtc_odometer = 0x0ffff;
+	}
+	else if(messageStruct.data.data32_64bits.cgw_c1.values.odometer == 0x00fffffe)
+	{
+		dtc_odometer = 0x0fffe;
+	}
+	else
+	{
+		dtc_odometer = (uint16_t) (messageStruct.data.data32_64bits.cgw_c1.values.odometer / 0x080);
+	}
+}
+else if(messageStruct.messageID == SCA_C2)
+{
+	ing_switch_status = messageStruct.data.data0_32bits.sca_c2.values.ing_sw;
+	if (ing_switch_status == 2 && ing_switch_status_last != 2)
+	{
+		DTCUpdateINGCounter();
+	}
+	ing_switch_status_last = ing_switch_status;
+}
+else if(messageStruct.messageID == FunCanID)
+{
+	isotp_on_can_message_ts(&g_funclink, (uint8_t*)&recievedData.data, 8);
+}
+else if(messageStruct.messageID == PhyCanReqID)
+{
+	isotp_on_can_message_ts(&g_phylink, (uint8_t*)&recievedData.data, 8);
+}
+
+//A value of zero allows another task to run, but will come back to this one the others are done.
+vTaskDelay(0);
+}
 }
 
 /***************************************************************************
@@ -795,7 +786,7 @@ void CAN1_SendStatus(void * argument)
 			uint8_t frontAxleNominal =0;
 			uint8_t rearAxleNominal = 0;
 #ifndef FLASHLOADER
-			switch(getRearAxleState())
+			switch(getAxle2State())
 			{
 			case SUSP_MAINTAIN:
 
@@ -808,12 +799,10 @@ void CAN1_SendStatus(void * argument)
 					rearAxleNominal = 0x07;
 				}
 				break;
-			float tempAngle1 = Wing1CurrentAngle();
-			float tempAngle2 = Wing2CurrentAngle();
+
 
 			case SUSP_RAISING:
-			memcpy (&(epc_c01.data.data0_32bits.PROPB14.data_reg), &tempAngle1,4);
-			memcpy (&(epc_c01.data.data32_64bits.PROPB14.data_reg), &tempAngle2, 4);
+
 
 				rearAxleNominal = 0x09;
 				break;
@@ -826,38 +815,35 @@ void CAN1_SendStatus(void * argument)
 				break;
 
 			}
-			switch(getFrontAxleState())
-						{
-						case SUSP_MAINTAIN:
+			switch(getAxle1State())
+			{
+			case SUSP_MAINTAIN:
 
-							if (isHighSetting == true)
-							{
-								frontAxleNominal = 0x01;
-							}
-							else
-							{
-								frontAxleNominal = 0x07;
-							}
-							break;
+				if (isHighSetting == true)
+				{
+					frontAxleNominal = 0x01;
+				}
+				else
+				{
+					frontAxleNominal = 0x07;
+				}
+				break;
 
-						case SUSP_RAISING:
+			case SUSP_RAISING:
 
-							frontAxleNominal = 0x09;
-							break;
+				frontAxleNominal = 0x09;
+				break;
 
-						case SUSP_LOWERING:
+			case SUSP_LOWERING:
 
-							frontAxleNominal = 0x0A;
-							break;
-						default:
-							break;
+				frontAxleNominal = 0x0A;
+				break;
+			default:
+				break;
 
-						}
+			}
 			epc_c01.data.data0_32bits.ASC1.values.nominalLevelRearAxle = rearAxleNominal;
 			epc_c01.data.data0_32bits.ASC1.values.nominalLevelFrontAxle = frontAxleNominal;
-
-			epc_c02.data.data0_32bits.ecpcan2.values.OptAirSol2_Stat_ECP = get_status(OptAirSol2_Stat_ECP );
-			epc_c02.data.data0_32bits.ecpcan2.values.SnowDoorEngmnt_Stat_ECP = get_status(SnowDoorEngmnt_Stat_ECP );
 
 
 			/*send ECP_C01 message*/
@@ -868,17 +854,27 @@ void CAN1_SendStatus(void * argument)
 					ASC1_ID,
 					(uint8_t*)&epc_c01.data);
 
-#endif
-			/*
 
-		//send ECP_C02 message
+			float tempAngle1 = Wing1CurrentAngle();
+			float tempAngle2 = Wing2CurrentAngle();
+			memcpy (&(epc_c02.data.data0_32bits.PROPB14.data_reg), &tempAngle1,4);
+			memcpy (&(epc_c02.data.data32_64bits.PROPB14.data_reg), &tempAngle2, 4);
+
+
+			//send ECP_C02 message
 			ii=0;
 			result = STATUS_BUSY;
 			while((result == STATUS_BUSY) && (ii < 200))
 			{
-				result = FLEXCAN_DRV_Send(CAN_INST_1,STATUS2_TX_MB,&statData2,ECP_C02_ID,(uint8_t*)&epc_c02.data);
+				result = FLEXCAN_DRV_Send(CAN_INST_1,STATUS2_TX_MB,&statData2,PROPB_14_ID,(uint8_t*)&epc_c02.data);
 				ii=ii+1;
 			}
+
+#endif
+			/*
+
+
+
 			ii=0;
 			i++;
 			if (i>9)
@@ -906,7 +902,7 @@ void CAN1_SendStatus(void * argument)
 				}
 
 			}
-			*/
+			 */
 		}
 
 		//	Wait for 100ms ish to send next status messages

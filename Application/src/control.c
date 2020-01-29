@@ -227,7 +227,7 @@ void openBleedValve(axle_ConTypeDef axle)
 void closeBleedValve(axle_ConTypeDef axle)
 {
 	valveStartParam valveMessage;
-	if (axle == FRONT_AXLE)
+	if (axle == AXLE_1)
 		{
 			valveMessage.Valve = VALVE6; //this matchs the base
 		}
@@ -244,7 +244,7 @@ void closeBleedValve(axle_ConTypeDef axle)
 void openFillValve(axle_ConTypeDef axle)
 {
 	valveStartParam valveMessage;
-	if (axle == FRONT_AXLE)
+	if (axle == AXLE_1)
 		{
 			valveMessage.Valve = VALVE1; //this matchs the base
 		}
@@ -260,7 +260,7 @@ void openFillValve(axle_ConTypeDef axle)
 void closeFillValve(axle_ConTypeDef axle)
 {
 	valveStartParam valveMessage;
-	if (axle == FRONT_AXLE)
+	if (axle == AXLE_1)
 		{
 			valveMessage.Valve = VALVE1; //this matchs the base
 		}
