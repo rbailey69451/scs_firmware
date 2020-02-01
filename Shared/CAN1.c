@@ -1012,7 +1012,7 @@ void setHighAndLowHeights(float *heightMap)
 	highHeight2 = heightMap[2];
 	lowHeight2 = heightMap[3];
 #ifndef	FLASHLOADER
-	setDesiredHeight(lowHeight1, lowHeight2 );
+	setDesiredHeight(highHeight1, highHeight2 );
 #endif
 }
 
