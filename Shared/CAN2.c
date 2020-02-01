@@ -439,6 +439,22 @@ void CAN2_SendChild2DTCMessage(bool pass, uint8_t valve)
 				i=i+1;
 		}
 }
+
+/*send child 1 to parent message*/
+void CAN2_SendParentFromChild1Height(float tempAngle1 , float tempAngle2)
+{
+	canMessageType payloadChild;
+	uint8_t	i;
+	status_t result= STATUS_BUSY;
+
+	memcpy (&(payloadChild.data.data0_32bits.PROPB14.data_reg), &tempAngle1,4);
+	memcpy (&(payloadChild.data.data32_64bits.PROPB14.data_reg), &tempAngle2, 4);
+		while(result == STATUS_BUSY)
+		{
+				result = FLEXCAN_DRV_Send(CAN_INST_2,STATUS1_TX_MB,&CstatData1,IMI_ID_00,(uint8_t*)&payloadChild.data);
+				i=i+1;
+		}
+}
 /*send child 1 to parent message*/
 void CAN2_SendParentFromChild1Message(uint8_t ValveID , uint8_t ValveState)
 {

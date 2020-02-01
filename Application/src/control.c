@@ -22,6 +22,7 @@ Sys_StateTypeDef rearAxleState = SUSP_MAINTAIN;
 #include "Subsystem.h"
 #include "rtwtypes.h"
 #include "zero_crossing_types.h"
+#include "CAN2.h"
 
 
 QueueHandle_t xQueue1;
@@ -127,20 +128,20 @@ typedef struct {
 } ExtY_Subsystem_T;
 
 */
-		//This is for "filling" to Decrease the sensor value
-		if (Subsystem_Y.wing1valve2opencmd == true) openFillValve(AXLE_1);
-		if (Subsystem_Y.wing1valve2closecmd == true) closeFillValve(AXLE_1);
+		//This is for "filling" to INCREASE the sensor value
+		if (Subsystem_Y.wing1valve1opencmd == true) openFillValve(AXLE_1);
+		if (Subsystem_Y.wing1valve1closecmd == true) closeFillValve(AXLE_1);
 
-		if (Subsystem_Y.wing1valve1opencmd == true) openBleedValve(AXLE_1);
-		if (Subsystem_Y.wing1valve1closecmd == true) closeBleedValve(AXLE_1);
+		if (Subsystem_Y.wing1valve2opencmd == true) openBleedValve(AXLE_1);
+		if (Subsystem_Y.wing1valve2closecmd == true) closeBleedValve(AXLE_1);
 
 
-		//This is for "Filling" to INCREASE the sensor value
-		if (Subsystem_Y.wing2valve1opencmd == true) openFillValve(AXLE_2);
-		if (Subsystem_Y.wing2valve1closecmd == true) closeFillValve(AXLE_2);
+		//This is for "Filling" to DECREASE the sensor value
+		if (Subsystem_Y.wing2valve2opencmd == true) openFillValve(AXLE_2);
+		if (Subsystem_Y.wing2valve2closecmd == true) closeFillValve(AXLE_2);
 
-		if (Subsystem_Y.wing2valve2opencmd == true) openBleedValve(AXLE_2);
-		if (Subsystem_Y.wing2valve2closecmd == true) closeBleedValve(AXLE_2);
+		if (Subsystem_Y.wing2valve1opencmd == true) openBleedValve(AXLE_2);
+		if (Subsystem_Y.wing2valve1closecmd == true) closeBleedValve(AXLE_2);
 
 /*
 		switch(frontAxleState)
@@ -223,7 +224,7 @@ typedef struct {
 
 */
 
-
+		CAN2_SendParentFromChild1Height(getHeight1(), getHeight2());
 
 		//else run in calibrate mode?
 
