@@ -320,7 +320,7 @@ void CAN2_RecieveMessage(void * parameters)
 		}
 		else if(messageStruct.messageID == IMI_ID_00)
 		{
-			valveCurrentStates[recievedData.data[0]+6].valveState = recievedData.data[1];
+			//valveCurrentStates[recievedData.data[0]+6].valveState = recievedData.data[1];
 		}
 		else if(messageStruct.messageID == IMI_ID_01)
 		{
