@@ -35,6 +35,8 @@ float desiredHeight1 = 44.25;
 //volatile float Height2;
 uint8_t tm[8];
 
+float highHeight1, lowHeight1, highHeight2, lowHeight2;
+
 void openBleedValve(axle_ConTypeDef axle);
 void closeBleedValve(axle_ConTypeDef axle);
 void openFillValve(axle_ConTypeDef axle);

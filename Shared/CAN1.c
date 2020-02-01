@@ -92,7 +92,7 @@ uint8_t payload1[8], payload2[8], payload3[8];
 uint16_t	dtc_odometer;
 uint8_t		ing_switch_status, ing_switch_status_last;
 
-float highHeight1, lowHeight1, highHeight2, lowHeight2;
+
 uint8_t Wing1DesiredAngle, Wing2DesiredAngle;
 
 

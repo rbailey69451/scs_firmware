@@ -321,12 +321,12 @@ void CAN2_RecieveMessage(void * parameters)
 			if(currentTruckSpeed < SUSP_HIGH_SPEED)
 			{
 				isHighSetting = true;
-								setDesiredHeight(frontHighHeight, rearHighHeight );
+								setDesiredHeight(highHeight1, highHeight2 );
 			}
 			else if (currentTruckSpeed > SUSP_LOW_SPEED)
 			{
 				isHighSetting = false;
-				setDesiredHeight(frontLowHeight, rearLowHeight);
+				setDesiredHeight(lowHeight1, lowHeight2);
 			}
 #endif
 		}
