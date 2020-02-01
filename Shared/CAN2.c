@@ -370,6 +370,20 @@ void CAN2_RecieveMessage(void * parameters)
 
 }
 /*send child 1 message*/
+void CAN2_SendCCSVToChild(uint16_t speed)
+{
+	canMessageType	payloadChild;
+	uint8_t i;
+	status_t result= STATUS_BUSY;
+	payloadChild.data.data0_32bits.CCVS.values.wheelspeed = speed;
+		i=0;
+		while((result == STATUS_BUSY) && (i < 200))
+		{
+				result = FLEXCAN_DRV_Send(CAN_INST_2,STATUS1_TX_MB,&CstatData1,IMI_ID_04,(uint8_t*)&payloadChild.data);
+				i=i+1;
+		}
+
+}
 void CAN2_SendChild1Message(uint8_t ValveID , uint8_t ValveDirection)
 {
 	uint8_t	payloadChild[8],i;

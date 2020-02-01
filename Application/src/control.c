@@ -19,20 +19,21 @@ Sys_StateTypeDef rearAxleState = SUSP_MAINTAIN;
 
 #include "task.h"
 #include "valves.h"
+#include "Subsystem.h"
+#include "rtwtypes.h"
+#include "zero_crossing_types.h"
+
 
 QueueHandle_t xQueue1;
 bool isHighSetting = true;
 
-#define DEADBAND	0.2
+#define DEADBAND	0.5
 uint8_t currentTruckSpeed =0;
-float desiredRearHeight = 50.0;
-float desiredFrontHeight = 3.5;
-volatile float frontHeight;
-volatile float rearHeight;
-
-float frontHighHeight, frontLowHeight, rearHighHeight, rearLowHeight;
-
-
+float desiredHeight2 = 36.00;
+float desiredHeight1 = 44.25;
+//volatile float Height1;
+//volatile float Height2;
+uint8_t tm[8];
 
 void openBleedValve(axle_ConTypeDef axle);
 void closeBleedValve(axle_ConTypeDef axle);
@@ -41,34 +42,120 @@ void closeFillValve(axle_ConTypeDef axle);
 
 
 
+uint8_t* getTm(void)
+{
+	tm[0]= (uint8_t)getHeight1()*2;
+	tm[1] = (uint8_t)desiredHeight1*2;
+	tm[2] = (uint8_t)getHeight2()*2;
+	tm[3] = (uint8_t)desiredHeight2*2;
+
+	tm[4] = Subsystem_Y.wing1valve1isopenclosed + Subsystem_Y.wing1valve1opencmd*2 + Subsystem_Y.wing1valve1closecmd*4;
+	tm[5] = Subsystem_Y.wing1valve2isopenclosed+ Subsystem_Y.wing1valve2opencmd*2 + Subsystem_Y.wing1valve2closecmd*4;
+	tm[6]= Subsystem_Y.wing2valve1isopenclosed+ Subsystem_Y.wing2valve1opencmd*2 + Subsystem_Y.wing2valve1closecmd*4;
+	tm[7]= Subsystem_Y.wing2valve2isopenclosed+ Subsystem_Y.wing2valve2opencmd*2 + Subsystem_Y.wing2valve2closecmd*4;
+
+	return tm;
+
+
+}
 void stateControl(void *parameters)
 {
 
 	xQueue1 = ( QueueHandle_t) parameters;
 	//closeDumpValve();
 
+	/* Initialize model */
+	Subsystem_initialize();
+
+	closeDumpValve();
+	closeFillValve(AXLE_1);
+	closeBleedValve(AXLE_1);
+	closeFillValve(AXLE_2);
+	closeBleedValve(AXLE_2);
+
+
+
 	for( ;; )
 	{
 
 		//get the current height from ADC
-		frontHeight = getHeight1();
-		rearHeight =  getHeight2();
+		//Height1 = getHeight1();
+		//Height2 =  getHeight2();
+		//frontHeight = getAverageHeight1();
+		//rearHeight =  getAverageHeight2();
+/*
+ External inputs (root inport signals with default storage)
+typedef struct {
+  real32_T wing1positioncommand;       /* '<Root>/wing1 position command'
+  real32_T wing1position;              /* '<Root>/wing1 position'
+  real32_T wing2positioncommand;       /* '<Root>/wing2 position command'
+  real32_T wing2position;              /* '<Root>/wing2 position'
+} ExtU_Subsystem_T;
 
+ /* External inputs (root inport signals with default storage)
+extern ExtU_Subsystem_T Subsystem_U;
+*/
+
+		Subsystem_U.wing1position = getHeight1();
+		Subsystem_U.wing1positioncommand = desiredHeight1;
+
+		Subsystem_U.wing2position = getHeight2();
+		Subsystem_U.wing2positioncommand = desiredHeight2;
+
+		Subsystem_step();
+
+/*
+		/* External outputs (root outports fed by signals with default storage)
+		extern ExtY_Subsystem_T Subsystem_Y;
+
+/* External outputs (root outports fed by signals with default storage)
+typedef struct {
+  boolean_T wing1valve1opencmd;        /* '<Root>/wing1 valve 1 open cmd'
+  boolean_T wing1valve1isopenclosed;/* '<Root>/wing1 valve 1 is open//closed'
+  boolean_T wing1valve1closecmd;       /* '<Root>/wing1valve 1 close cmd'
+  boolean_T wing1valve2opencmd;        /* '<Root>/wing1 valve 2 open cmd'
+  boolean_T wing1valve2isopenclosed;/* '<Root>/wing1 valve 2 is open//closed'
+  boolean_T wing1valve2closecmd;       /* '<Root>/wing1 valve 2 close cmd'
+  boolean_T wing2valve1opencmd;        /* '<Root>/wing2 valve 1 open cmd'
+  boolean_T wing2valve1isopenclosed;/* '<Root>/wing2 valve 1 is open//closed'
+  boolean_T wing2valve1closecmd;       /* '<Root>/wing2 valve 1 close cmd'
+  boolean_T wing2valve2opencmd;        /* '<Root>/wing2 valve 2 open cmd'
+  boolean_T wing2valve2isopenclosed;/* '<Root>/wing2 valve 2 is open//closed'
+  boolean_T wing2valve2closecmd;       /* '<Root>/wing2 valve 2 close cmd'
+} ExtY_Subsystem_T;
+
+*/
+		//This is for "filling" to Decrease the sensor value
+		if (Subsystem_Y.wing1valve2opencmd == true) openFillValve(AXLE_1);
+		if (Subsystem_Y.wing1valve2closecmd == true) closeFillValve(AXLE_1);
+
+		if (Subsystem_Y.wing1valve1opencmd == true) openBleedValve(AXLE_1);
+		if (Subsystem_Y.wing1valve1closecmd == true) closeBleedValve(AXLE_1);
+
+
+		//This is for "Filling" to INCREASE the sensor value
+		if (Subsystem_Y.wing2valve1opencmd == true) openFillValve(AXLE_2);
+		if (Subsystem_Y.wing2valve1closecmd == true) closeFillValve(AXLE_2);
+
+		if (Subsystem_Y.wing2valve2opencmd == true) openBleedValve(AXLE_2);
+		if (Subsystem_Y.wing2valve2closecmd == true) closeBleedValve(AXLE_2);
+
+/*
 		switch(frontAxleState)
 		{
 		case SUSP_RAISING:
-			if(frontHeight > desiredFrontHeight)
+			if(frontHeight > desiredFrontHeight + DEADBAND)
 			{
 				//Turn off valve
-				closeFillValve(FRONT_AXLE);
+				closeFillValve(AXLE_1);
 				frontAxleState = SUSP_MAINTAIN;
 			}
 			break;
 		case SUSP_LOWERING:
-			if(frontHeight < desiredFrontHeight)
+			if(frontHeight < desiredFrontHeight + DEADBAND)
 			{
 				//turn off valve
-				closeBleedValve(FRONT_AXLE);
+				closeBleedValve(AXLE_1);
 				frontAxleState = SUSP_MAINTAIN;
 			}
 			break;
@@ -77,14 +164,14 @@ void stateControl(void *parameters)
 			if(frontHeight > (desiredFrontHeight+DEADBAND))
 			{
 				//bleed
-				openBleedValve(FRONT_AXLE);
+				openBleedValve(AXLE_1);
 				frontAxleState = SUSP_LOWERING;
 			}
 			//to low
 			else if (frontHeight < (desiredFrontHeight-DEADBAND))
 			{
 				//fill
-				openFillValve(FRONT_AXLE);
+				openFillValve(AXLE_1);
 				frontAxleState = SUSP_RAISING;
 			}
 			break;
@@ -99,7 +186,7 @@ void stateControl(void *parameters)
 			if(rearHeight > desiredRearHeight)
 			{
 				//Turn off valve
-				closeFillValve(REAR_AXLE);
+				closeFillValve(AXLE_2);
 				rearAxleState = SUSP_MAINTAIN;
 			}
 			break;
@@ -107,7 +194,7 @@ void stateControl(void *parameters)
 			if(rearHeight < desiredRearHeight)
 			{
 				//turn off valve
-				closeBleedValve(REAR_AXLE);
+				closeBleedValve(AXLE_2);
 				rearAxleState = SUSP_MAINTAIN;
 			}
 			break;
@@ -116,14 +203,14 @@ void stateControl(void *parameters)
 			if(rearHeight > (desiredRearHeight+DEADBAND))
 			{
 				//bleed
-				openBleedValve(REAR_AXLE);
+				openBleedValve(AXLE_2);
 				rearAxleState = SUSP_LOWERING;
 			}
 			//to low
 			else if (rearHeight < (desiredRearHeight-DEADBAND))
 			{
 				//fill
-				openFillValve(REAR_AXLE);
+				openFillValve(AXLE_2);
 				rearAxleState = SUSP_RAISING;
 			}
 			break;
@@ -132,6 +219,7 @@ void stateControl(void *parameters)
 
 		}
 
+*/
 
 
 
@@ -147,7 +235,7 @@ void stateControl(void *parameters)
 void openBleedValve(axle_ConTypeDef axle)
 {
 	valveStartParam valveMessage;
-	if (axle == FRONT_AXLE)
+	if (axle == AXLE_1)
 	{
 		valveMessage.Valve = VALVE5; //this matchs the base
 	}
@@ -164,7 +252,7 @@ void openBleedValve(axle_ConTypeDef axle)
 void closeBleedValve(axle_ConTypeDef axle)
 {
 	valveStartParam valveMessage;
-	if (axle == FRONT_AXLE)
+	if (axle == AXLE_1)
 		{
 			valveMessage.Valve = VALVE5; //this matchs the base
 		}
@@ -181,7 +269,7 @@ void closeBleedValve(axle_ConTypeDef axle)
 void openFillValve(axle_ConTypeDef axle)
 {
 	valveStartParam valveMessage;
-	if (axle == FRONT_AXLE)
+	if (axle == AXLE_1)
 		{
 			valveMessage.Valve = VALVE1; //this matchs the base
 		}
@@ -197,7 +285,7 @@ void openFillValve(axle_ConTypeDef axle)
 void closeFillValve(axle_ConTypeDef axle)
 {
 	valveStartParam valveMessage;
-	if (axle == FRONT_AXLE)
+	if (axle == AXLE_1)
 		{
 			valveMessage.Valve = VALVE1; //this matchs the base
 		}
@@ -235,14 +323,24 @@ void openDumpValve(void)
 }
 
 
-void setDesiredHeight(float frontHeight, float rearHeight)
+void setDesiredHeight(float Height1, float Height2)
 {
-	desiredRearHeight = rearHeight;
-	desiredFrontHeight = frontHeight;
+	desiredHeight2 = Height2;
+	desiredHeight1 = Height1;
 }
-Sys_StateTypeDef getFrontAxleState(void)
+Sys_StateTypeDef getAxle1State(void)
 { return frontAxleState;}
-Sys_StateTypeDef getRearAxleState(void)
+Sys_StateTypeDef getAxle2State(void)
 { return rearAxleState;}
+
+float Wing2CurrentAngle(void)
+{
+	return getHeight2();
+}
+float Wing1CurrentAngle(void)
+{
+
+	return getHeight1();
+}
 
 

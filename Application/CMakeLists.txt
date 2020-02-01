@@ -46,7 +46,8 @@ SET(SRC
 	src/control.c
 	src/height.c
 	src/pwm_input.c
-)
+	src/Subsystem.c
+	)
 
 include_directories(
 	src

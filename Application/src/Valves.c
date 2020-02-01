@@ -681,6 +681,7 @@ bool valveTest(void)
 		FTM_DRV_SetChnCountVal(FTM0, 0, 500);
 		FTM_DRV_SetSoftwareTriggerCmd(FTM0, true);
 	}
-	return safeToDriveValve;
+	return safeToDriveValve = true;
+//	return safeToDriveValve;
 
 }

@@ -18,8 +18,11 @@
  * J1939 message ID's
  */
 
-#define CCSV_ID			0xCFEF100
+#define CCSV_ID			0x0CFEF100
 #define ASC1_ID			0x18FE5A2F
+#define PROPB_14_ID		0x18FF1418
+#define PROPB_15_ID		0x18FF1518
+#define PROPB_1D_ID		0x18FF1D88
 
 /*
  * CAN message Defines
