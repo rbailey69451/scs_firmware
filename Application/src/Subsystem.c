@@ -6,9 +6,9 @@
  *
  * Code generated for Simulink model 'Subsystem'.
  *
- * Model version                  : 1.2
+ * Model version                  : 1.7
  * Simulink Coder version         : 9.2 (R2019b) 18-Jul-2019
- * C/C++ source code generated on : Tue Jan 28 07:28:53 2020
+ * C/C++ source code generated on : Fri Jan 31 15:24:06 2020
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7
@@ -38,44 +38,221 @@ ExtY_Subsystem_T Subsystem_Y;
 RT_MODEL_Subsystem_T Subsystem_M_;
 RT_MODEL_Subsystem_T *const Subsystem_M = &Subsystem_M_;
 
-/* Model step function */
-void Subsystem_step(void)
+/* Forward declaration for local functions */
+static void Subsystem_SystemCore_release(dsp_simulink_MovingAverage_Su_T *obj);
+static void Subsystem_SystemCore_delete(dsp_simulink_MovingAverage_Su_T *obj);
+static void matlabCodegenHandle_matlabCodeg(dsp_simulink_MovingAverage_Su_T *obj);
+static void rate_scheduler(void);
+
+/*
+ *   This function updates active task flag for each subrate.
+ * The function is called at model base rate, hence the
+ * generated code self-manages all its subrates.
+ */
+static void rate_scheduler(void)
+{
+  /* Compute which subrates run during the next base time step.  Subrates
+   * are an integer multiple of the base rate counter.  Therefore, the subtask
+   * counter is reset when it reaches its limit (zero means run).
+   */
+  (Subsystem_M->Timing.TaskCounters.TID[1])++;
+  if ((Subsystem_M->Timing.TaskCounters.TID[1]) > 2) {/* Sample time: [0.3s, 0.0s] */
+    Subsystem_M->Timing.TaskCounters.TID[1] = 0;
+  }
+}
+
+static void Subsystem_SystemCore_release(dsp_simulink_MovingAverage_Su_T *obj)
+{
+  e_dsp_private_SlidingWindowAv_T *obj_0;
+  if ((obj->isInitialized == 1) && obj->isSetupComplete) {
+    obj_0 = obj->pStatistic;
+    if (obj_0->isInitialized == 1) {
+      obj_0->isInitialized = 2;
+    }
+
+    obj->NumChannels = -1;
+  }
+}
+
+static void Subsystem_SystemCore_delete(dsp_simulink_MovingAverage_Su_T *obj)
+{
+  Subsystem_SystemCore_release(obj);
+}
+
+static void matlabCodegenHandle_matlabCodeg(dsp_simulink_MovingAverage_Su_T *obj)
+{
+  if (!obj->matlabCodegenIsDeleted) {
+    obj->matlabCodegenIsDeleted = true;
+    Subsystem_SystemCore_delete(obj);
+  }
+}
+
+/*
+ * System initialize for atomic system:
+ *    synthesized block
+ *    synthesized block
+ */
+void Subsystem_MovingAverage1_Init(DW_MovingAverage1_Subsystem_T *localDW)
+{
+  /* InitializeConditions for MATLABSystem: '<S1>/Moving Average1' */
+  if (localDW->obj.pStatistic->isInitialized == 1) {
+    localDW->obj.pStatistic->pCumSum = 0.0F;
+    memset(&localDW->obj.pStatistic->pCumSumRev[0], 0, 49U * sizeof(real32_T));
+    localDW->obj.pStatistic->pCumRevIndex = 1.0F;
+  }
+
+  /* End of InitializeConditions for MATLABSystem: '<S1>/Moving Average1' */
+}
+
+/*
+ * Start for atomic system:
+ *    synthesized block
+ *    synthesized block
+ */
+void Subsystem_MovingAverage1_Start(DW_MovingAverage1_Subsystem_T *localDW)
+{
+  /* Start for MATLABSystem: '<S1>/Moving Average1' */
+  localDW->obj.matlabCodegenIsDeleted = false;
+  localDW->objisempty = true;
+  localDW->obj.isInitialized = 1;
+  localDW->obj.NumChannels = 1;
+  localDW->gobj_0.isInitialized = 0;
+  localDW->obj.pStatistic = &localDW->gobj_0;
+  localDW->obj.isSetupComplete = true;
+  localDW->obj.TunablePropsChanged = false;
+}
+
+/*
+ * Output and update for atomic system:
+ *    synthesized block
+ *    synthesized block
+ */
+void Subsystem_MovingAverage1(real32_T rtu_0, B_MovingAverage1_Subsystem_T
+  *localB, DW_MovingAverage1_Subsystem_T *localDW)
+{
+  real32_T cumRevIndex;
+  real32_T csum;
+  real32_T csumrev[49];
+  real32_T z;
+  int32_T z_tmp;
+
+  /* MATLABSystem: '<S1>/Moving Average1' */
+  if (localDW->obj.TunablePropsChanged) {
+    localDW->obj.TunablePropsChanged = false;
+  }
+
+  if (localDW->obj.pStatistic->isInitialized != 1) {
+    localDW->obj.pStatistic->isSetupComplete = false;
+    localDW->obj.pStatistic->isInitialized = 1;
+    localDW->obj.pStatistic->pCumSum = 0.0F;
+    localDW->obj.pStatistic->pCumRevIndex = 1.0F;
+    localDW->obj.pStatistic->isSetupComplete = true;
+    localDW->obj.pStatistic->pCumSum = 0.0F;
+    memset(&localDW->obj.pStatistic->pCumSumRev[0], 0, 49U * sizeof(real32_T));
+    localDW->obj.pStatistic->pCumRevIndex = 1.0F;
+  }
+
+  cumRevIndex = localDW->obj.pStatistic->pCumRevIndex;
+  csum = localDW->obj.pStatistic->pCumSum;
+  for (z_tmp = 0; z_tmp < 49; z_tmp++) {
+    csumrev[z_tmp] = localDW->obj.pStatistic->pCumSumRev[z_tmp];
+  }
+
+  csum += rtu_0;
+  z_tmp = (int32_T)cumRevIndex - 1;
+  z = csumrev[z_tmp] + csum;
+  csumrev[z_tmp] = rtu_0;
+  if (cumRevIndex != 49.0F) {
+    cumRevIndex++;
+  } else {
+    cumRevIndex = 1.0F;
+    csum = 0.0F;
+    for (z_tmp = 47; z_tmp >= 0; z_tmp--) {
+      csumrev[z_tmp] += csumrev[z_tmp + 1];
+    }
+  }
+
+  localDW->obj.pStatistic->pCumSum = csum;
+  memcpy(&localDW->obj.pStatistic->pCumSumRev[0], &csumrev[0], 49U * sizeof
+         (real32_T));
+  localDW->obj.pStatistic->pCumRevIndex = cumRevIndex;
+  localB->MovingAverage1 = z / 50.0F;
+
+  /* End of MATLABSystem: '<S1>/Moving Average1' */
+}
+
+/*
+ * Termination for atomic system:
+ *    synthesized block
+ *    synthesized block
+ */
+void Subsystem_MovingAverage1_Term(DW_MovingAverage1_Subsystem_T *localDW)
+{
+  /* Terminate for MATLABSystem: '<S1>/Moving Average1' */
+  matlabCodegenHandle_matlabCodeg(&localDW->obj);
+}
+
+/*
+ * System initialize for atomic system:
+ *    '<S1>/wing1'
+ *    '<S1>/wing2'
+ */
+void Subsystem_wing1_Init(B_wing1_Subsystem_T *localB)
+{
+  /* SystemInitialize for Enabled and Triggered SubSystem: '<S7>/D Flip-Flop' */
+  /* SystemInitialize for Outport: '<S12>/!Q' */
+  localB->Logic_h = true;
+
+  /* End of SystemInitialize for SubSystem: '<S7>/D Flip-Flop' */
+
+  /* SystemInitialize for Enabled and Triggered SubSystem: '<S6>/D Flip-Flop' */
+  /* SystemInitialize for Outport: '<S11>/!Q' */
+  localB->Logic_n = true;
+
+  /* End of SystemInitialize for SubSystem: '<S6>/D Flip-Flop' */
+
+  /* SystemInitialize for Enabled and Triggered SubSystem: '<S9>/D Flip-Flop' */
+  /* SystemInitialize for Outport: '<S14>/!Q' */
+  localB->Logic = true;
+
+  /* End of SystemInitialize for SubSystem: '<S9>/D Flip-Flop' */
+
+  /* SystemInitialize for Enabled and Triggered SubSystem: '<S8>/D Flip-Flop' */
+  /* SystemInitialize for Outport: '<S13>/!Q' */
+  localB->Logic_i = true;
+
+  /* End of SystemInitialize for SubSystem: '<S8>/D Flip-Flop' */
+}
+
+/*
+ * Output and update for atomic system:
+ *    '<S1>/wing1'
+ *    '<S1>/wing2'
+ */
+void Subsystem_wing1(real32_T rtu_wing1positioncommand, real32_T
+                     rtu_wing1position, boolean_T *rty_wing1valve1opencmd,
+                     boolean_T *rty_wing1valve1isopenclosed, boolean_T
+                     *rty_wing1valve1closecmd, boolean_T *rty_wing1valve2opencmd,
+                     boolean_T *rty_wing1valve2isopenclosed, boolean_T
+                     *rty_wing1valve2closecmd, B_wing1_Subsystem_T *localB,
+                     DW_wing1_Subsystem_T *localDW, ZCE_wing1_Subsystem_T
+                     *localZCE)
 {
   real32_T rtb_TSamp;
   real32_T rtb_Add;
   boolean_T rtb_Compare;
   boolean_T rtb_LogicalOperator2;
   boolean_T rtb_LogicalOperator4;
-  boolean_T rtb_LogicalOperator2_d;
-  boolean_T rtb_LogicalOperator4_o;
-  real32_T Filter;
-
-  /* Outputs for Atomic SubSystem: '<Root>/Subsystem' */
-  /* S-Function (sdspbiquad): '<S2>/Filter' incorporates:
-   *  Inport: '<Root>/wing1 position'
-   */
-  Subsystem_DW.Filter_TEMP_STATES[0] = (0.112120897F * Subsystem_U.wing1position
-    - -1.45284545F * Subsystem_DW.Filter_FILT_STATES[0]) - 0.638106406F *
-    Subsystem_DW.Filter_FILT_STATES[1];
-  Subsystem_DW.Filter_TEMP_STATES[1] = (((-0.347667575F *
-    Subsystem_DW.Filter_FILT_STATES[0] + Subsystem_DW.Filter_TEMP_STATES[0]) +
-    Subsystem_DW.Filter_FILT_STATES[1]) * 0.20379667F - -0.59240669F *
-    Subsystem_DW.Filter_FILT_STATES[2]) - 0.0F *
-    Subsystem_DW.Filter_FILT_STATES[3];
-  Filter = (Subsystem_DW.Filter_TEMP_STATES[1] +
-            Subsystem_DW.Filter_FILT_STATES[2]) + 0.0F *
-    Subsystem_DW.Filter_FILT_STATES[3];
 
   /* SampleTimeMath: '<S10>/TSamp'
    *
    * About '<S10>/TSamp':
    *  y = u * K where K = 1 / ( w * Ts )
    */
-  rtb_TSamp = Filter * 100.0F;
+  rtb_TSamp = rtu_wing1position * 3.33333325F;
 
   /* Sum: '<S2>/Add' incorporates:
    *  Gain: '<S2>/Gain'
-   *  Inport: '<Root>/wing1 position command'
    *  Sum: '<S10>/Diff'
    *  UnitDelay: '<S10>/UD'
    *
@@ -87,13 +264,13 @@ void Subsystem_step(void)
    *
    *  Store in Global RAM
    */
-  rtb_Add = (Subsystem_U.wing1positioncommand - Filter) - (rtb_TSamp -
-    Subsystem_DW.UD_DSTATE) * 0.025F;
+  rtb_Add = (rtu_wing1positioncommand - rtu_wing1position) - (rtb_TSamp -
+    localDW->UD_DSTATE) * 0.5F;
 
   /* RelationalOperator: '<S4>/Compare' incorporates:
    *  Constant: '<S4>/Constant'
    */
-  rtb_Compare = (rtb_Add > 0.5F);
+  rtb_Compare = (rtb_Add > 0.25F);
 
   /* Logic: '<S2>/Logical Operator2' */
   rtb_LogicalOperator2 = !rtb_Compare;
@@ -102,37 +279,34 @@ void Subsystem_step(void)
    *  EnablePort: '<S12>/C'
    *  TriggerPort: '<S12>/Trigger'
    */
-  /* UnitDelay: '<S2>/Unit Delay3' */
-  if (Subsystem_DW.UnitDelay3_DSTATE) {
-    Subsystem_DW.DFlipFlop_MODE_m = true;
-    if (rtb_LogicalOperator2 && (Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_h !=
-         POS_ZCSIG)) {
-      /* Outport: '<Root>/wing1valve 1 close cmd' incorporates:
+  /* UnitDelay: '<S2>/Unit Delay3' incorporates:
+   *  Inport: '<S12>/D'
+   *  Memory generated from: '<S7>/D Flip-Flop'
+   */
+  if (localDW->UnitDelay3_DSTATE) {
+    localDW->DFlipFlop_MODE_m = true;
+    if (rtb_LogicalOperator2 && (localZCE->DFlipFlop_Trig_ZCE_h != POS_ZCSIG)) {
+      *rty_wing1valve1closecmd = localDW->TmpLatchAtDFlipFlopInport1_Prev;
+
+      /* Logic: '<S12>/Logic' incorporates:
        *  Inport: '<S12>/D'
        *  Memory generated from: '<S7>/D Flip-Flop'
        */
-      Subsystem_Y.wing1valve1closecmd = Subsystem_Y.wing1valve1isopenclosed;
-
-      /* Logic: '<S12>/Logic' incorporates:
-       *  Outport: '<Root>/wing1valve 1 close cmd'
-       */
-      Subsystem_B.Logic_h = !Subsystem_Y.wing1valve1closecmd;
+      localB->Logic_h = !*rty_wing1valve1closecmd;
     }
 
-    Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_h = rtb_LogicalOperator2;
+    localZCE->DFlipFlop_Trig_ZCE_h = rtb_LogicalOperator2;
   } else {
-    if (Subsystem_DW.DFlipFlop_MODE_m) {
-      /* Disable for Outport: '<Root>/wing1valve 1 close cmd' incorporates:
-       *  Outport: '<S12>/Q'
-       */
-      Subsystem_Y.wing1valve1closecmd = false;
+    if (localDW->DFlipFlop_MODE_m) {
+      /* Disable for Outport: '<S12>/Q' */
+      *rty_wing1valve1closecmd = false;
 
       /* Disable for Outport: '<S12>/!Q' */
-      Subsystem_B.Logic_h = true;
-      Subsystem_DW.DFlipFlop_MODE_m = false;
+      localB->Logic_h = true;
+      localDW->DFlipFlop_MODE_m = false;
     }
 
-    Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_h = rtb_LogicalOperator2;
+    localZCE->DFlipFlop_Trig_ZCE_h = rtb_LogicalOperator2;
   }
 
   /* End of UnitDelay: '<S2>/Unit Delay3' */
@@ -142,49 +316,48 @@ void Subsystem_step(void)
    *  EnablePort: '<S11>/C'
    *  TriggerPort: '<S11>/Trigger'
    */
-  /* UnitDelay: '<S2>/Unit Delay1' incorporates:
-   *  UnitDelay: '<S2>/Unit Delay'
+  /* UnitDelay: '<S2>/Unit Delay2' incorporates:
+   *  Inport: '<S11>/D'
+   *  Memory generated from: '<S6>/D Flip-Flop'
+   *  UnitDelay: '<S2>/Unit Delay1'
    */
-  if (Subsystem_DW.UnitDelay1_DSTATE) {
-    Subsystem_DW.DFlipFlop_MODE_n = true;
-    if (Subsystem_DW.UnitDelay_DSTATE && (Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_l
-         != POS_ZCSIG)) {
-      /* Outport: '<Root>/wing1 valve 1 is open//closed' incorporates:
+  if (localDW->UnitDelay2_DSTATE) {
+    localDW->DFlipFlop_MODE_n = true;
+    if (localDW->UnitDelay1_DSTATE && (localZCE->DFlipFlop_Trig_ZCE_l !=
+         POS_ZCSIG)) {
+      *rty_wing1valve1isopenclosed = localDW->TmpLatchAtDFlipFlopInport1_Pr_m;
+
+      /* Logic: '<S11>/Logic' incorporates:
        *  Inport: '<S11>/D'
        *  Memory generated from: '<S6>/D Flip-Flop'
        */
-      Subsystem_Y.wing1valve1isopenclosed =
-        Subsystem_DW.TmpLatchAtDFlipFlopInport1_Pr_m;
-
-      /* Logic: '<S11>/Logic' incorporates:
-       *  Outport: '<Root>/wing1 valve 1 is open//closed'
-       */
-      Subsystem_B.Logic_n = !Subsystem_Y.wing1valve1isopenclosed;
+      localB->Logic_n = !*rty_wing1valve1isopenclosed;
     }
 
-    Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_l = Subsystem_DW.UnitDelay_DSTATE;
+    localZCE->DFlipFlop_Trig_ZCE_l = localDW->UnitDelay1_DSTATE;
   } else {
-    if (Subsystem_DW.DFlipFlop_MODE_n) {
-      /* Disable for Outport: '<Root>/wing1 valve 1 is open//closed' incorporates:
-       *  Outport: '<S11>/Q'
-       */
-      Subsystem_Y.wing1valve1isopenclosed = false;
+    if (localDW->DFlipFlop_MODE_n) {
+      /* Disable for Outport: '<S11>/Q' */
+      *rty_wing1valve1isopenclosed = false;
 
       /* Disable for Outport: '<S11>/!Q' */
-      Subsystem_B.Logic_n = true;
-      Subsystem_DW.DFlipFlop_MODE_n = false;
+      localB->Logic_n = true;
+      localDW->DFlipFlop_MODE_n = false;
     }
 
-    Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_l = Subsystem_DW.UnitDelay_DSTATE;
+    localZCE->DFlipFlop_Trig_ZCE_l = localDW->UnitDelay1_DSTATE;
   }
 
-  /* End of UnitDelay: '<S2>/Unit Delay1' */
+  /* End of UnitDelay: '<S2>/Unit Delay2' */
   /* End of Outputs for SubSystem: '<S6>/D Flip-Flop' */
+
+  /* Logic: '<S2>/Logical Operator1' */
+  *rty_wing1valve1opencmd = (rtb_Compare && localB->Logic_n);
 
   /* RelationalOperator: '<S5>/Compare' incorporates:
    *  Constant: '<S5>/Constant'
    */
-  rtb_LogicalOperator2 = (rtb_Add < -0.5F);
+  rtb_LogicalOperator2 = (rtb_Add < -0.25F);
 
   /* Logic: '<S2>/Logical Operator4' */
   rtb_LogicalOperator4 = !rtb_LogicalOperator2;
@@ -193,37 +366,34 @@ void Subsystem_step(void)
    *  EnablePort: '<S14>/C'
    *  TriggerPort: '<S14>/Trigger'
    */
-  /* UnitDelay: '<S2>/Unit Delay5' */
-  if (Subsystem_DW.UnitDelay5_DSTATE) {
-    Subsystem_DW.DFlipFlop_MODE_a = true;
-    if (rtb_LogicalOperator4 && (Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_k !=
-         POS_ZCSIG)) {
-      /* Outport: '<Root>/wing1 valve 2 close cmd' incorporates:
+  /* UnitDelay: '<S2>/Unit Delay5' incorporates:
+   *  Inport: '<S14>/D'
+   *  Memory generated from: '<S9>/D Flip-Flop'
+   */
+  if (localDW->UnitDelay5_DSTATE) {
+    localDW->DFlipFlop_MODE = true;
+    if (rtb_LogicalOperator4 && (localZCE->DFlipFlop_Trig_ZCE != POS_ZCSIG)) {
+      *rty_wing1valve2closecmd = localDW->TmpLatchAtDFlipFlopInport1_Pr_n;
+
+      /* Logic: '<S14>/Logic' incorporates:
        *  Inport: '<S14>/D'
        *  Memory generated from: '<S9>/D Flip-Flop'
        */
-      Subsystem_Y.wing1valve2closecmd = Subsystem_Y.wing1valve2isopenclosed;
-
-      /* Logic: '<S14>/Logic' incorporates:
-       *  Outport: '<Root>/wing1 valve 2 close cmd'
-       */
-      Subsystem_B.Logic_fs = !Subsystem_Y.wing1valve2closecmd;
+      localB->Logic = !*rty_wing1valve2closecmd;
     }
 
-    Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_k = rtb_LogicalOperator4;
+    localZCE->DFlipFlop_Trig_ZCE = rtb_LogicalOperator4;
   } else {
-    if (Subsystem_DW.DFlipFlop_MODE_a) {
-      /* Disable for Outport: '<Root>/wing1 valve 2 close cmd' incorporates:
-       *  Outport: '<S14>/Q'
-       */
-      Subsystem_Y.wing1valve2closecmd = false;
+    if (localDW->DFlipFlop_MODE) {
+      /* Disable for Outport: '<S14>/Q' */
+      *rty_wing1valve2closecmd = false;
 
       /* Disable for Outport: '<S14>/!Q' */
-      Subsystem_B.Logic_fs = true;
-      Subsystem_DW.DFlipFlop_MODE_a = false;
+      localB->Logic = true;
+      localDW->DFlipFlop_MODE = false;
     }
 
-    Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_k = rtb_LogicalOperator4;
+    localZCE->DFlipFlop_Trig_ZCE = rtb_LogicalOperator4;
   }
 
   /* End of UnitDelay: '<S2>/Unit Delay5' */
@@ -233,266 +403,43 @@ void Subsystem_step(void)
    *  EnablePort: '<S13>/C'
    *  TriggerPort: '<S13>/Trigger'
    */
-  /* UnitDelay: '<S2>/Unit Delay4' incorporates:
-   *  UnitDelay: '<S2>/Unit Delay2'
+  /* UnitDelay: '<S2>/Unit Delay6' incorporates:
+   *  Inport: '<S13>/D'
+   *  Memory generated from: '<S8>/D Flip-Flop'
+   *  UnitDelay: '<S2>/Unit Delay4'
    */
-  if (Subsystem_DW.UnitDelay4_DSTATE) {
-    Subsystem_DW.DFlipFlop_MODE_i = true;
-    if (Subsystem_DW.UnitDelay2_DSTATE &&
-        (Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_e != POS_ZCSIG)) {
-      /* Outport: '<Root>/wing1 valve 2 is open//closed' incorporates:
+  if (localDW->UnitDelay6_DSTATE) {
+    localDW->DFlipFlop_MODE_i = true;
+    if (localDW->UnitDelay4_DSTATE && (localZCE->DFlipFlop_Trig_ZCE_e !=
+         POS_ZCSIG)) {
+      *rty_wing1valve2isopenclosed = localDW->TmpLatchAtDFlipFlopInport1_Pr_a;
+
+      /* Logic: '<S13>/Logic' incorporates:
        *  Inport: '<S13>/D'
        *  Memory generated from: '<S8>/D Flip-Flop'
        */
-      Subsystem_Y.wing1valve2isopenclosed =
-        Subsystem_DW.TmpLatchAtDFlipFlopInport1_Pr_a;
-
-      /* Logic: '<S13>/Logic' incorporates:
-       *  Outport: '<Root>/wing1 valve 2 is open//closed'
-       */
-      Subsystem_B.Logic_io = !Subsystem_Y.wing1valve2isopenclosed;
+      localB->Logic_i = !*rty_wing1valve2isopenclosed;
     }
 
-    Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_e = Subsystem_DW.UnitDelay2_DSTATE;
+    localZCE->DFlipFlop_Trig_ZCE_e = localDW->UnitDelay4_DSTATE;
   } else {
-    if (Subsystem_DW.DFlipFlop_MODE_i) {
-      /* Disable for Outport: '<Root>/wing1 valve 2 is open//closed' incorporates:
-       *  Outport: '<S13>/Q'
-       */
-      Subsystem_Y.wing1valve2isopenclosed = false;
+    if (localDW->DFlipFlop_MODE_i) {
+      /* Disable for Outport: '<S13>/Q' */
+      *rty_wing1valve2isopenclosed = false;
 
       /* Disable for Outport: '<S13>/!Q' */
-      Subsystem_B.Logic_io = true;
-      Subsystem_DW.DFlipFlop_MODE_i = false;
+      localB->Logic_i = true;
+      localDW->DFlipFlop_MODE_i = false;
     }
 
-    Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_e = Subsystem_DW.UnitDelay2_DSTATE;
+    localZCE->DFlipFlop_Trig_ZCE_e = localDW->UnitDelay4_DSTATE;
   }
 
-  /* End of UnitDelay: '<S2>/Unit Delay4' */
+  /* End of UnitDelay: '<S2>/Unit Delay6' */
   /* End of Outputs for SubSystem: '<S8>/D Flip-Flop' */
 
-  /* S-Function (sdspbiquad): '<S3>/Filter' incorporates:
-   *  Inport: '<Root>/wing2 position'
-   */
-  Subsystem_DW.Filter_TEMP_STATES_e[0] = (0.112120897F *
-    Subsystem_U.wing2position - -1.45284545F *
-    Subsystem_DW.Filter_FILT_STATES_k[0]) - 0.638106406F *
-    Subsystem_DW.Filter_FILT_STATES_k[1];
-  Subsystem_DW.Filter_TEMP_STATES_e[1] = (((-0.347667575F *
-    Subsystem_DW.Filter_FILT_STATES_k[0] + Subsystem_DW.Filter_TEMP_STATES_e[0])
-    + Subsystem_DW.Filter_FILT_STATES_k[1]) * 0.20379667F - -0.59240669F *
-    Subsystem_DW.Filter_FILT_STATES_k[2]) - 0.0F *
-    Subsystem_DW.Filter_FILT_STATES_k[3];
-  rtb_Add = (Subsystem_DW.Filter_TEMP_STATES_e[1] +
-             Subsystem_DW.Filter_FILT_STATES_k[2]) + 0.0F *
-    Subsystem_DW.Filter_FILT_STATES_k[3];
-
-  /* SampleTimeMath: '<S21>/TSamp'
-   *
-   * About '<S21>/TSamp':
-   *  y = u * K where K = 1 / ( w * Ts )
-   */
-  Filter = rtb_Add * 100.0F;
-
-  /* Sum: '<S3>/Add' incorporates:
-   *  Gain: '<S3>/Gain'
-   *  Inport: '<Root>/wing2 position command'
-   *  Sum: '<S21>/Diff'
-   *  UnitDelay: '<S21>/UD'
-   *
-   * Block description for '<S21>/Diff':
-   *
-   *  Add in CPU
-   *
-   * Block description for '<S21>/UD':
-   *
-   *  Store in Global RAM
-   */
-  rtb_Add = (Subsystem_U.wing2positioncommand - rtb_Add) - (Filter -
-    Subsystem_DW.UD_DSTATE_a) * 0.025F;
-
-  /* RelationalOperator: '<S15>/Compare' incorporates:
-   *  Constant: '<S15>/Constant'
-   */
-  rtb_LogicalOperator4 = (rtb_Add > 0.5F);
-
-  /* Logic: '<S3>/Logical Operator2' */
-  rtb_LogicalOperator2_d = !rtb_LogicalOperator4;
-
-  /* Outputs for Enabled and Triggered SubSystem: '<S18>/D Flip-Flop' incorporates:
-   *  EnablePort: '<S23>/C'
-   *  TriggerPort: '<S23>/Trigger'
-   */
-  /* UnitDelay: '<S3>/Unit Delay3' */
-  if (Subsystem_DW.UnitDelay3_DSTATE_f) {
-    Subsystem_DW.DFlipFlop_MODE_o = true;
-    if (rtb_LogicalOperator2_d && (Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_i !=
-         POS_ZCSIG)) {
-      /* Outport: '<Root>/wing2 valve 1 close cmd' incorporates:
-       *  Inport: '<S23>/D'
-       *  Memory generated from: '<S18>/D Flip-Flop'
-       */
-      Subsystem_Y.wing2valve1closecmd = Subsystem_Y.wing2valve1isopenclosed;
-
-      /* Logic: '<S23>/Logic' incorporates:
-       *  Outport: '<Root>/wing2 valve 1 close cmd'
-       */
-      Subsystem_B.Logic_f = !Subsystem_Y.wing2valve1closecmd;
-    }
-
-    Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_i = rtb_LogicalOperator2_d;
-  } else {
-    if (Subsystem_DW.DFlipFlop_MODE_o) {
-      /* Disable for Outport: '<Root>/wing2 valve 1 close cmd' incorporates:
-       *  Outport: '<S23>/Q'
-       */
-      Subsystem_Y.wing2valve1closecmd = false;
-
-      /* Disable for Outport: '<S23>/!Q' */
-      Subsystem_B.Logic_f = true;
-      Subsystem_DW.DFlipFlop_MODE_o = false;
-    }
-
-    Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_i = rtb_LogicalOperator2_d;
-  }
-
-  /* End of UnitDelay: '<S3>/Unit Delay3' */
-  /* End of Outputs for SubSystem: '<S18>/D Flip-Flop' */
-
-  /* Outputs for Enabled and Triggered SubSystem: '<S17>/D Flip-Flop' incorporates:
-   *  EnablePort: '<S22>/C'
-   *  TriggerPort: '<S22>/Trigger'
-   */
-  /* UnitDelay: '<S3>/Unit Delay1' incorporates:
-   *  UnitDelay: '<S3>/Unit Delay'
-   */
-  if (Subsystem_DW.UnitDelay1_DSTATE_a) {
-    Subsystem_DW.DFlipFlop_MODE_b = true;
-    if (Subsystem_DW.UnitDelay_DSTATE_f &&
-        (Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_p != POS_ZCSIG)) {
-      /* Outport: '<Root>/wing2 valve 1 is open//closed' incorporates:
-       *  Inport: '<S22>/D'
-       *  Memory generated from: '<S17>/D Flip-Flop'
-       */
-      Subsystem_Y.wing2valve1isopenclosed =
-        Subsystem_DW.TmpLatchAtDFlipFlopInport1_Pr_b;
-
-      /* Logic: '<S22>/Logic' incorporates:
-       *  Outport: '<Root>/wing2 valve 1 is open//closed'
-       */
-      Subsystem_B.Logic_b = !Subsystem_Y.wing2valve1isopenclosed;
-    }
-
-    Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_p = Subsystem_DW.UnitDelay_DSTATE_f;
-  } else {
-    if (Subsystem_DW.DFlipFlop_MODE_b) {
-      /* Disable for Outport: '<Root>/wing2 valve 1 is open//closed' incorporates:
-       *  Outport: '<S22>/Q'
-       */
-      Subsystem_Y.wing2valve1isopenclosed = false;
-
-      /* Disable for Outport: '<S22>/!Q' */
-      Subsystem_B.Logic_b = true;
-      Subsystem_DW.DFlipFlop_MODE_b = false;
-    }
-
-    Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_p = Subsystem_DW.UnitDelay_DSTATE_f;
-  }
-
-  /* End of UnitDelay: '<S3>/Unit Delay1' */
-  /* End of Outputs for SubSystem: '<S17>/D Flip-Flop' */
-
-  /* RelationalOperator: '<S16>/Compare' incorporates:
-   *  Constant: '<S16>/Constant'
-   */
-  rtb_LogicalOperator2_d = (rtb_Add < -0.5F);
-
-  /* Logic: '<S3>/Logical Operator4' */
-  rtb_LogicalOperator4_o = !rtb_LogicalOperator2_d;
-
-  /* Outputs for Enabled and Triggered SubSystem: '<S20>/D Flip-Flop' incorporates:
-   *  EnablePort: '<S25>/C'
-   *  TriggerPort: '<S25>/Trigger'
-   */
-  /* UnitDelay: '<S3>/Unit Delay5' */
-  if (Subsystem_DW.UnitDelay5_DSTATE_d) {
-    Subsystem_DW.DFlipFlop_MODE = true;
-    if (rtb_LogicalOperator4_o && (Subsystem_PrevZCX.DFlipFlop_Trig_ZCE !=
-         POS_ZCSIG)) {
-      /* Outport: '<Root>/wing2 valve 2 close cmd' incorporates:
-       *  Inport: '<S25>/D'
-       *  Memory generated from: '<S20>/D Flip-Flop'
-       */
-      Subsystem_Y.wing2valve2closecmd = Subsystem_Y.wing2valve2isopenclosed;
-
-      /* Logic: '<S25>/Logic' incorporates:
-       *  Outport: '<Root>/wing2 valve 2 close cmd'
-       */
-      Subsystem_B.Logic = !Subsystem_Y.wing2valve2closecmd;
-    }
-
-    Subsystem_PrevZCX.DFlipFlop_Trig_ZCE = rtb_LogicalOperator4_o;
-  } else {
-    if (Subsystem_DW.DFlipFlop_MODE) {
-      /* Disable for Outport: '<Root>/wing2 valve 2 close cmd' incorporates:
-       *  Outport: '<S25>/Q'
-       */
-      Subsystem_Y.wing2valve2closecmd = false;
-
-      /* Disable for Outport: '<S25>/!Q' */
-      Subsystem_B.Logic = true;
-      Subsystem_DW.DFlipFlop_MODE = false;
-    }
-
-    Subsystem_PrevZCX.DFlipFlop_Trig_ZCE = rtb_LogicalOperator4_o;
-  }
-
-  /* End of UnitDelay: '<S3>/Unit Delay5' */
-  /* End of Outputs for SubSystem: '<S20>/D Flip-Flop' */
-
-  /* Outputs for Enabled and Triggered SubSystem: '<S19>/D Flip-Flop' incorporates:
-   *  EnablePort: '<S24>/C'
-   *  TriggerPort: '<S24>/Trigger'
-   */
-  /* UnitDelay: '<S3>/Unit Delay4' incorporates:
-   *  UnitDelay: '<S3>/Unit Delay2'
-   */
-  if (Subsystem_DW.UnitDelay4_DSTATE_n) {
-    Subsystem_DW.DFlipFlop_MODE_g = true;
-    if (Subsystem_DW.UnitDelay2_DSTATE_d &&
-        (Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_d != POS_ZCSIG)) {
-      /* Outport: '<Root>/wing2 valve 2 is open//closed' incorporates:
-       *  Inport: '<S24>/D'
-       *  Memory generated from: '<S19>/D Flip-Flop'
-       */
-      Subsystem_Y.wing2valve2isopenclosed =
-        Subsystem_DW.TmpLatchAtDFlipFlopInport1_Pr_k;
-
-      /* Logic: '<S24>/Logic' incorporates:
-       *  Outport: '<Root>/wing2 valve 2 is open//closed'
-       */
-      Subsystem_B.Logic_i = !Subsystem_Y.wing2valve2isopenclosed;
-    }
-
-    Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_d = Subsystem_DW.UnitDelay2_DSTATE_d;
-  } else {
-    if (Subsystem_DW.DFlipFlop_MODE_g) {
-      /* Disable for Outport: '<Root>/wing2 valve 2 is open//closed' incorporates:
-       *  Outport: '<S24>/Q'
-       */
-      Subsystem_Y.wing2valve2isopenclosed = false;
-
-      /* Disable for Outport: '<S24>/!Q' */
-      Subsystem_B.Logic_i = true;
-      Subsystem_DW.DFlipFlop_MODE_g = false;
-    }
-
-    Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_d = Subsystem_DW.UnitDelay2_DSTATE_d;
-  }
-
-  /* End of UnitDelay: '<S3>/Unit Delay4' */
-  /* End of Outputs for SubSystem: '<S19>/D Flip-Flop' */
+  /* Logic: '<S2>/Logical Operator3' */
+  *rty_wing1valve2opencmd = (rtb_LogicalOperator2 && localB->Logic_i);
 
   /* Update for UnitDelay: '<S10>/UD'
    *
@@ -500,171 +447,150 @@ void Subsystem_step(void)
    *
    *  Store in Global RAM
    */
-  Subsystem_DW.UD_DSTATE = rtb_TSamp;
+  localDW->UD_DSTATE = rtb_TSamp;
+
+  /* Update for Memory generated from: '<S7>/D Flip-Flop' */
+  localDW->TmpLatchAtDFlipFlopInport1_Prev = *rty_wing1valve1isopenclosed;
 
   /* Update for UnitDelay: '<S2>/Unit Delay3' */
-  Subsystem_DW.UnitDelay3_DSTATE = Subsystem_B.Logic_h;
+  localDW->UnitDelay3_DSTATE = localB->Logic_h;
 
   /* Update for Memory generated from: '<S6>/D Flip-Flop' */
-  Subsystem_DW.TmpLatchAtDFlipFlopInport1_Pr_m = Subsystem_B.Logic_n;
-
-  /* Update for UnitDelay: '<S2>/Unit Delay1' */
-  Subsystem_DW.UnitDelay1_DSTATE = rtb_Compare;
-
-  /* Update for UnitDelay: '<S2>/Unit Delay' */
-  Subsystem_DW.UnitDelay_DSTATE = rtb_Compare;
-
-  /* Update for UnitDelay: '<S2>/Unit Delay5' */
-  Subsystem_DW.UnitDelay5_DSTATE = Subsystem_B.Logic_fs;
-
-  /* Update for Memory generated from: '<S8>/D Flip-Flop' */
-  Subsystem_DW.TmpLatchAtDFlipFlopInport1_Pr_a = Subsystem_B.Logic_io;
-
-  /* Update for UnitDelay: '<S2>/Unit Delay4' */
-  Subsystem_DW.UnitDelay4_DSTATE = rtb_LogicalOperator2;
+  localDW->TmpLatchAtDFlipFlopInport1_Pr_m = localB->Logic_n;
 
   /* Update for UnitDelay: '<S2>/Unit Delay2' */
-  Subsystem_DW.UnitDelay2_DSTATE = rtb_LogicalOperator2;
+  localDW->UnitDelay2_DSTATE = rtb_Compare;
 
-  /* Update for S-Function (sdspbiquad): '<S2>/Filter' */
-  Subsystem_DW.Filter_FILT_STATES[1] = Subsystem_DW.Filter_FILT_STATES[0];
-  Subsystem_DW.Filter_FILT_STATES[0] = Subsystem_DW.Filter_TEMP_STATES[0];
+  /* Update for UnitDelay: '<S2>/Unit Delay1' */
+  localDW->UnitDelay1_DSTATE = rtb_Compare;
 
-  /* Update for S-Function (sdspbiquad): '<S3>/Filter' */
-  Subsystem_DW.Filter_FILT_STATES_k[1] = Subsystem_DW.Filter_FILT_STATES_k[0];
-  Subsystem_DW.Filter_FILT_STATES_k[0] = Subsystem_DW.Filter_TEMP_STATES_e[0];
+  /* Update for Memory generated from: '<S9>/D Flip-Flop' */
+  localDW->TmpLatchAtDFlipFlopInport1_Pr_n = *rty_wing1valve2isopenclosed;
 
-  /* Update for S-Function (sdspbiquad): '<S2>/Filter' */
-  Subsystem_DW.Filter_FILT_STATES[3] = Subsystem_DW.Filter_FILT_STATES[2];
-  Subsystem_DW.Filter_FILT_STATES[2] = Subsystem_DW.Filter_TEMP_STATES[1];
+  /* Update for UnitDelay: '<S2>/Unit Delay5' */
+  localDW->UnitDelay5_DSTATE = localB->Logic;
 
-  /* Update for S-Function (sdspbiquad): '<S3>/Filter' */
-  Subsystem_DW.Filter_FILT_STATES_k[3] = Subsystem_DW.Filter_FILT_STATES_k[2];
-  Subsystem_DW.Filter_FILT_STATES_k[2] = Subsystem_DW.Filter_TEMP_STATES_e[1];
+  /* Update for Memory generated from: '<S8>/D Flip-Flop' */
+  localDW->TmpLatchAtDFlipFlopInport1_Pr_a = localB->Logic_i;
 
-  /* Update for UnitDelay: '<S21>/UD'
-   *
-   * Block description for '<S21>/UD':
-   *
-   *  Store in Global RAM
-   */
-  Subsystem_DW.UD_DSTATE_a = Filter;
+  /* Update for UnitDelay: '<S2>/Unit Delay6' */
+  localDW->UnitDelay6_DSTATE = rtb_LogicalOperator2;
 
-  /* Update for UnitDelay: '<S3>/Unit Delay3' */
-  Subsystem_DW.UnitDelay3_DSTATE_f = Subsystem_B.Logic_f;
+  /* Update for UnitDelay: '<S2>/Unit Delay4' */
+  localDW->UnitDelay4_DSTATE = rtb_LogicalOperator2;
+}
 
-  /* Update for Memory generated from: '<S17>/D Flip-Flop' */
-  Subsystem_DW.TmpLatchAtDFlipFlopInport1_Pr_b = Subsystem_B.Logic_b;
+/* Model step function */
+void Subsystem_step(void)
+{
+  boolean_T rtb_valve2opencmd;
+  boolean_T rtb_valve1opencmd;
 
-  /* Update for UnitDelay: '<S3>/Unit Delay1' */
-  Subsystem_DW.UnitDelay1_DSTATE_a = rtb_LogicalOperator4;
+  /* Inport: '<Root>/wing1 position' */
+  Subsystem_MovingAverage1(Subsystem_U.wing1position, &Subsystem_B.MovingAverage,
+    &Subsystem_DW.MovingAverage);
+  if (Subsystem_M->Timing.TaskCounters.TID[1] == 0) {
+    /* Outputs for Atomic SubSystem: '<S1>/wing1' */
+    /* Inport: '<Root>/wing1 position command' */
+    Subsystem_wing1(Subsystem_U.wing1positioncommand,
+                    Subsystem_B.MovingAverage.MovingAverage1, &rtb_valve2opencmd,
+                    &Subsystem_B.D_l, &Subsystem_B.D_n, &rtb_valve1opencmd,
+                    &Subsystem_B.D_ih, &Subsystem_B.D_i, &Subsystem_B.wing1,
+                    &Subsystem_DW.wing1, &Subsystem_PrevZCX.wing1);
 
-  /* Update for UnitDelay: '<S3>/Unit Delay' */
-  Subsystem_DW.UnitDelay_DSTATE_f = rtb_LogicalOperator4;
+    /* End of Outputs for SubSystem: '<S1>/wing1' */
 
-  /* Update for UnitDelay: '<S3>/Unit Delay5' */
-  Subsystem_DW.UnitDelay5_DSTATE_d = Subsystem_B.Logic;
+    /* Outport: '<Root>/wing1 valve 1 open cmd' */
+    Subsystem_Y.wing1valve1opencmd = rtb_valve2opencmd;
 
-  /* Update for Memory generated from: '<S19>/D Flip-Flop' */
-  Subsystem_DW.TmpLatchAtDFlipFlopInport1_Pr_k = Subsystem_B.Logic_i;
+    /* Outport: '<Root>/wing1 valve 1 is open//closed' */
+    Subsystem_Y.wing1valve1isopenclosed = Subsystem_B.D_l;
 
-  /* Update for UnitDelay: '<S3>/Unit Delay4' */
-  Subsystem_DW.UnitDelay4_DSTATE_n = rtb_LogicalOperator2_d;
+    /* Outport: '<Root>/wing1valve 1 close cmd' */
+    Subsystem_Y.wing1valve1closecmd = Subsystem_B.D_n;
 
-  /* Update for UnitDelay: '<S3>/Unit Delay2' */
-  Subsystem_DW.UnitDelay2_DSTATE_d = rtb_LogicalOperator2_d;
+    /* Outport: '<Root>/wing1 valve 2 open cmd' */
+    Subsystem_Y.wing1valve2opencmd = rtb_valve1opencmd;
 
-  /* Outport: '<Root>/wing1 valve 1 open cmd' incorporates:
-   *  Logic: '<S2>/Logical Operator1'
-   */
-  Subsystem_Y.wing1valve1opencmd = (rtb_Compare && Subsystem_B.Logic_n);
+    /* Outport: '<Root>/wing1 valve 2 is open//closed' */
+    Subsystem_Y.wing1valve2isopenclosed = Subsystem_B.D_ih;
 
-  /* Outport: '<Root>/wing1 valve 2 open cmd' incorporates:
-   *  Logic: '<S2>/Logical Operator3'
-   */
-  Subsystem_Y.wing1valve2opencmd = (rtb_LogicalOperator2 && Subsystem_B.Logic_io);
+    /* Outport: '<Root>/wing1 valve 2 close cmd' */
+    Subsystem_Y.wing1valve2closecmd = Subsystem_B.D_i;
+  }
 
-  /* Outport: '<Root>/wing2 valve 1 open cmd' incorporates:
-   *  Logic: '<S3>/Logical Operator1'
-   */
-  Subsystem_Y.wing2valve1opencmd = (rtb_LogicalOperator4 && Subsystem_B.Logic_b);
+  /* Inport: '<Root>/wing2 position' */
+  Subsystem_MovingAverage1(Subsystem_U.wing2position,
+    &Subsystem_B.MovingAverage1, &Subsystem_DW.MovingAverage1);
+  if (Subsystem_M->Timing.TaskCounters.TID[1] == 0) {
+    /* Outputs for Atomic SubSystem: '<S1>/wing2' */
+    /* Inport: '<Root>/wing2 position command' */
+    Subsystem_wing1(Subsystem_U.wing2positioncommand,
+                    Subsystem_B.MovingAverage1.MovingAverage1,
+                    &rtb_valve1opencmd, &Subsystem_B.D_c3, &Subsystem_B.D_c,
+                    &rtb_valve2opencmd, &Subsystem_B.D_m, &Subsystem_B.D,
+                    &Subsystem_B.wing2, &Subsystem_DW.wing2,
+                    &Subsystem_PrevZCX.wing2);
 
-  /* Outport: '<Root>/wing2 valve 2 open cmd' incorporates:
-   *  Logic: '<S3>/Logical Operator3'
-   */
-  Subsystem_Y.wing2valve2opencmd = (rtb_LogicalOperator2_d &&
-    Subsystem_B.Logic_i);
+    /* End of Outputs for SubSystem: '<S1>/wing2' */
 
-  /* End of Outputs for SubSystem: '<Root>/Subsystem' */
+    /* Outport: '<Root>/wing2 valve 1 open cmd' */
+    Subsystem_Y.wing2valve1opencmd = rtb_valve1opencmd;
+
+    /* Outport: '<Root>/wing2 valve 1 is open//closed' */
+    Subsystem_Y.wing2valve1isopenclosed = Subsystem_B.D_c3;
+
+    /* Outport: '<Root>/wing2 valve 1 close cmd' */
+    Subsystem_Y.wing2valve1closecmd = Subsystem_B.D_c;
+
+    /* Outport: '<Root>/wing2 valve 2 open cmd' */
+    Subsystem_Y.wing2valve2opencmd = rtb_valve2opencmd;
+
+    /* Outport: '<Root>/wing2 valve 2 is open//closed' */
+    Subsystem_Y.wing2valve2isopenclosed = Subsystem_B.D_m;
+
+    /* Outport: '<Root>/wing2 valve 2 close cmd' */
+    Subsystem_Y.wing2valve2closecmd = Subsystem_B.D;
+  }
+
+  rate_scheduler();
 }
 
 /* Model initialize function */
 void Subsystem_initialize(void)
 {
-  Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_l = POS_ZCSIG;
-  Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_h = POS_ZCSIG;
-  Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_e = POS_ZCSIG;
-  Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_k = POS_ZCSIG;
-  Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_p = POS_ZCSIG;
-  Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_i = POS_ZCSIG;
-  Subsystem_PrevZCX.DFlipFlop_Trig_ZCE_d = POS_ZCSIG;
-  Subsystem_PrevZCX.DFlipFlop_Trig_ZCE = POS_ZCSIG;
+  /* Start for Inport: '<Root>/wing1 position' */
+  Subsystem_MovingAverage1_Start(&Subsystem_DW.MovingAverage);
 
-  /* SystemInitialize for Atomic SubSystem: '<Root>/Subsystem' */
-  /* SystemInitialize for Enabled and Triggered SubSystem: '<S7>/D Flip-Flop' */
-  /* SystemInitialize for Outport: '<S12>/!Q' */
-  Subsystem_B.Logic_h = true;
+  /* Start for Inport: '<Root>/wing2 position' */
+  Subsystem_MovingAverage1_Start(&Subsystem_DW.MovingAverage1);
+  Subsystem_PrevZCX.wing2.DFlipFlop_Trig_ZCE_l = POS_ZCSIG;
+  Subsystem_PrevZCX.wing2.DFlipFlop_Trig_ZCE_h = POS_ZCSIG;
+  Subsystem_PrevZCX.wing2.DFlipFlop_Trig_ZCE_e = POS_ZCSIG;
+  Subsystem_PrevZCX.wing2.DFlipFlop_Trig_ZCE = POS_ZCSIG;
+  Subsystem_PrevZCX.wing1.DFlipFlop_Trig_ZCE_l = POS_ZCSIG;
+  Subsystem_PrevZCX.wing1.DFlipFlop_Trig_ZCE_h = POS_ZCSIG;
+  Subsystem_PrevZCX.wing1.DFlipFlop_Trig_ZCE_e = POS_ZCSIG;
+  Subsystem_PrevZCX.wing1.DFlipFlop_Trig_ZCE = POS_ZCSIG;
 
-  /* End of SystemInitialize for SubSystem: '<S7>/D Flip-Flop' */
+  /* SystemInitialize for Atomic SubSystem: '<S1>/wing1' */
+  Subsystem_wing1_Init(&Subsystem_B.wing1);
 
-  /* SystemInitialize for Enabled and Triggered SubSystem: '<S6>/D Flip-Flop' */
-  /* SystemInitialize for Outport: '<S11>/!Q' */
-  Subsystem_B.Logic_n = true;
+  /* End of SystemInitialize for SubSystem: '<S1>/wing1' */
 
-  /* End of SystemInitialize for SubSystem: '<S6>/D Flip-Flop' */
+  /* SystemInitialize for Atomic SubSystem: '<S1>/wing2' */
+  Subsystem_wing1_Init(&Subsystem_B.wing2);
 
-  /* SystemInitialize for Enabled and Triggered SubSystem: '<S9>/D Flip-Flop' */
-  /* SystemInitialize for Outport: '<S14>/!Q' */
-  Subsystem_B.Logic_fs = true;
-
-  /* End of SystemInitialize for SubSystem: '<S9>/D Flip-Flop' */
-
-  /* SystemInitialize for Enabled and Triggered SubSystem: '<S8>/D Flip-Flop' */
-  /* SystemInitialize for Outport: '<S13>/!Q' */
-  Subsystem_B.Logic_io = true;
-
-  /* End of SystemInitialize for SubSystem: '<S8>/D Flip-Flop' */
-
-  /* SystemInitialize for Enabled and Triggered SubSystem: '<S18>/D Flip-Flop' */
-  /* SystemInitialize for Outport: '<S23>/!Q' */
-  Subsystem_B.Logic_f = true;
-
-  /* End of SystemInitialize for SubSystem: '<S18>/D Flip-Flop' */
-
-  /* SystemInitialize for Enabled and Triggered SubSystem: '<S17>/D Flip-Flop' */
-  /* SystemInitialize for Outport: '<S22>/!Q' */
-  Subsystem_B.Logic_b = true;
-
-  /* End of SystemInitialize for SubSystem: '<S17>/D Flip-Flop' */
-
-  /* SystemInitialize for Enabled and Triggered SubSystem: '<S20>/D Flip-Flop' */
-  /* SystemInitialize for Outport: '<S25>/!Q' */
-  Subsystem_B.Logic = true;
-
-  /* End of SystemInitialize for SubSystem: '<S20>/D Flip-Flop' */
-
-  /* SystemInitialize for Enabled and Triggered SubSystem: '<S19>/D Flip-Flop' */
-  /* SystemInitialize for Outport: '<S24>/!Q' */
-  Subsystem_B.Logic_i = true;
-
-  /* End of SystemInitialize for SubSystem: '<S19>/D Flip-Flop' */
-  /* End of SystemInitialize for SubSystem: '<Root>/Subsystem' */
+  /* End of SystemInitialize for SubSystem: '<S1>/wing2' */
+  Subsystem_MovingAverage1_Init(&Subsystem_DW.MovingAverage);
+  Subsystem_MovingAverage1_Init(&Subsystem_DW.MovingAverage1);
 }
 
 /* Model terminate function */
 void Subsystem_terminate(void)
 {
-  /* (no terminate code required) */
+  Subsystem_MovingAverage1_Term(&Subsystem_DW.MovingAverage);
+  Subsystem_MovingAverage1_Term(&Subsystem_DW.MovingAverage1);
 }
 
 /*

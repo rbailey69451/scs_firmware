@@ -33,7 +33,7 @@ float desiredHeight2 = 36.00;
 float desiredHeight1 = 44.25;
 //volatile float Height1;
 //volatile float Height2;
-
+uint8_t tm[8];
 
 void openBleedValve(axle_ConTypeDef axle);
 void closeBleedValve(axle_ConTypeDef axle);
@@ -42,6 +42,22 @@ void closeFillValve(axle_ConTypeDef axle);
 
 
 
+uint8_t* getTm(void)
+{
+	tm[0]= (uint8_t)getHeight1()*2;
+	tm[1] = (uint8_t)desiredHeight1*2;
+	tm[2] = (uint8_t)getHeight2()*2;
+	tm[3] = (uint8_t)desiredHeight2*2;
+
+	tm[4] = Subsystem_Y.wing1valve1isopenclosed + Subsystem_Y.wing1valve1opencmd*2 + Subsystem_Y.wing1valve1closecmd*4;
+	tm[5] = Subsystem_Y.wing1valve2isopenclosed+ Subsystem_Y.wing1valve2opencmd*2 + Subsystem_Y.wing1valve2closecmd*4;
+	tm[6]= Subsystem_Y.wing2valve1isopenclosed+ Subsystem_Y.wing2valve1opencmd*2 + Subsystem_Y.wing2valve1closecmd*4;
+	tm[7]= Subsystem_Y.wing2valve2isopenclosed+ Subsystem_Y.wing2valve2opencmd*2 + Subsystem_Y.wing2valve2closecmd*4;
+
+	return tm;
+
+
+}
 void stateControl(void *parameters)
 {
 
@@ -50,6 +66,13 @@ void stateControl(void *parameters)
 
 	/* Initialize model */
 	Subsystem_initialize();
+
+	closeDumpValve();
+	closeFillValve(AXLE_1);
+	closeBleedValve(AXLE_1);
+	closeFillValve(AXLE_2);
+	closeBleedValve(AXLE_2);
+
 
 
 	for( ;; )
@@ -102,18 +125,20 @@ typedef struct {
 } ExtY_Subsystem_T;
 
 */
+		//This is for "filling" to Decrease the sensor value
+		if (Subsystem_Y.wing1valve2opencmd == true) openFillValve(AXLE_1);
+		if (Subsystem_Y.wing1valve2closecmd == true) closeFillValve(AXLE_1);
 
-		if (Subsystem_Y.wing1valve1opencmd == true) openFillValve(AXLE_1);
-		if (Subsystem_Y.wing1valve1closecmd == true) closeFillValve(AXLE_1);
+		if (Subsystem_Y.wing1valve1opencmd == true) openBleedValve(AXLE_1);
+		if (Subsystem_Y.wing1valve1closecmd == true) closeBleedValve(AXLE_1);
 
-		if (Subsystem_Y.wing1valve2opencmd == true) openBleedValve(AXLE_1);
-		if (Subsystem_Y.wing1valve2closecmd == true) closeBleedValve(AXLE_1);
 
-		if (Subsystem_Y.wing2valve2opencmd == true) openFillValve(AXLE_2);
-		if (Subsystem_Y.wing2valve2closecmd == true) closeFillValve(AXLE_2);
+		//This is for "Filling" to INCREASE the sensor value
+		if (Subsystem_Y.wing2valve1opencmd == true) openFillValve(AXLE_2);
+		if (Subsystem_Y.wing2valve1closecmd == true) closeFillValve(AXLE_2);
 
-		if (Subsystem_Y.wing2valve1opencmd == true) openBleedValve(AXLE_2);
-		if (Subsystem_Y.wing2valve1closecmd == true) closeBleedValve(AXLE_2);
+		if (Subsystem_Y.wing2valve2opencmd == true) openBleedValve(AXLE_2);
+		if (Subsystem_Y.wing2valve2closecmd == true) closeBleedValve(AXLE_2);
 
 /*
 		switch(frontAxleState)
@@ -200,7 +225,7 @@ typedef struct {
 
 		//else run in calibrate mode?
 
-		vTaskDelay(10);
+		vTaskDelay(100);
 
 
 	}
