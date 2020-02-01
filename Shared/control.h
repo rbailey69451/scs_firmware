@@ -19,8 +19,8 @@
 
 uint8_t currentTruckSpeed;
 bool isHighSetting;
-float frontHighHeight, frontLowHeight, rearHighHeight, rearLowHeight;
 
+uint8_t* getTm(void);
 
 void stateControl(void *parameters);
 

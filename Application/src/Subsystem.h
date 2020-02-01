@@ -6,9 +6,9 @@
  *
  * Code generated for Simulink model 'Subsystem'.
  *
- * Model version                  : 1.2
+ * Model version                  : 1.7
  * Simulink Coder version         : 9.2 (R2019b) 18-Jul-2019
- * C/C++ source code generated on : Tue Jan 28 07:28:53 2020
+ * C/C++ source code generated on : Fri Jan 31 15:24:06 2020
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7
@@ -18,6 +18,7 @@
 
 #ifndef RTW_HEADER_Subsystem_h_
 #define RTW_HEADER_Subsystem_h_
+#include <string.h>
 #ifndef Subsystem_COMMON_INCLUDES_
 # define Subsystem_COMMON_INCLUDES_
 #include "rtwtypes.h"
@@ -35,62 +36,82 @@
 # define rtmSetErrorStatus(rtm, val)   ((rtm)->errorStatus = (val))
 #endif
 
-/* Block signals (default storage) */
+/* Block signals for system '<S1>/Moving Average1' */
 typedef struct {
-  boolean_T Logic;                     /* '<S25>/Logic' */
-  boolean_T Logic_i;                   /* '<S24>/Logic' */
-  boolean_T Logic_f;                   /* '<S23>/Logic' */
-  boolean_T Logic_b;                   /* '<S22>/Logic' */
-  boolean_T Logic_fs;                  /* '<S14>/Logic' */
-  boolean_T Logic_io;                  /* '<S13>/Logic' */
+  real32_T MovingAverage1;             /* '<S1>/Moving Average1' */
+} B_MovingAverage1_Subsystem_T;
+
+/* Block states (default storage) for system '<S1>/Moving Average1' */
+typedef struct {
+  e_dsp_private_SlidingWindowAv_T gobj_0;/* '<S1>/Moving Average1' */
+  e_dsp_private_SlidingWindowAv_T gobj_1;/* '<S1>/Moving Average1' */
+  dsp_simulink_MovingAverage_Su_T obj; /* '<S1>/Moving Average1' */
+  boolean_T objisempty;                /* '<S1>/Moving Average1' */
+} DW_MovingAverage1_Subsystem_T;
+
+/* Block signals for system '<S1>/wing1' */
+typedef struct {
+  boolean_T Logic;                     /* '<S14>/Logic' */
+  boolean_T Logic_i;                   /* '<S13>/Logic' */
   boolean_T Logic_h;                   /* '<S12>/Logic' */
   boolean_T Logic_n;                   /* '<S11>/Logic' */
+} B_wing1_Subsystem_T;
+
+/* Block states (default storage) for system '<S1>/wing1' */
+typedef struct {
+  real32_T UD_DSTATE;                  /* '<S10>/UD' */
+  boolean_T UnitDelay3_DSTATE;         /* '<S2>/Unit Delay3' */
+  boolean_T UnitDelay2_DSTATE;         /* '<S2>/Unit Delay2' */
+  boolean_T UnitDelay1_DSTATE;         /* '<S2>/Unit Delay1' */
+  boolean_T UnitDelay5_DSTATE;         /* '<S2>/Unit Delay5' */
+  boolean_T UnitDelay6_DSTATE;         /* '<S2>/Unit Delay6' */
+  boolean_T UnitDelay4_DSTATE;         /* '<S2>/Unit Delay4' */
+  boolean_T TmpLatchAtDFlipFlopInport1_Prev;/* synthesized block */
+  boolean_T TmpLatchAtDFlipFlopInport1_Pr_m;/* synthesized block */
+  boolean_T TmpLatchAtDFlipFlopInport1_Pr_n;/* synthesized block */
+  boolean_T TmpLatchAtDFlipFlopInport1_Pr_a;/* synthesized block */
+  boolean_T DFlipFlop_MODE;            /* '<S9>/D Flip-Flop' */
+  boolean_T DFlipFlop_MODE_i;          /* '<S8>/D Flip-Flop' */
+  boolean_T DFlipFlop_MODE_m;          /* '<S7>/D Flip-Flop' */
+  boolean_T DFlipFlop_MODE_n;          /* '<S6>/D Flip-Flop' */
+} DW_wing1_Subsystem_T;
+
+/* Zero-crossing (trigger) state for system '<S1>/wing1' */
+typedef struct {
+  ZCSigState DFlipFlop_Trig_ZCE;       /* '<S9>/D Flip-Flop' */
+  ZCSigState DFlipFlop_Trig_ZCE_e;     /* '<S8>/D Flip-Flop' */
+  ZCSigState DFlipFlop_Trig_ZCE_h;     /* '<S7>/D Flip-Flop' */
+  ZCSigState DFlipFlop_Trig_ZCE_l;     /* '<S6>/D Flip-Flop' */
+} ZCE_wing1_Subsystem_T;
+
+/* Block signals (default storage) */
+typedef struct {
+  boolean_T D;                         /* '<S25>/D' */
+  boolean_T D_m;                       /* '<S24>/D' */
+  boolean_T D_c;                       /* '<S23>/D' */
+  boolean_T D_c3;                      /* '<S22>/D' */
+  boolean_T D_i;                       /* '<S14>/D' */
+  boolean_T D_ih;                      /* '<S13>/D' */
+  boolean_T D_n;                       /* '<S12>/D' */
+  boolean_T D_l;                       /* '<S11>/D' */
+  B_wing1_Subsystem_T wing2;           /* '<S1>/wing2' */
+  B_wing1_Subsystem_T wing1;           /* '<S1>/wing1' */
+  B_MovingAverage1_Subsystem_T MovingAverage;/* '<S1>/Moving Average1' */
+  B_MovingAverage1_Subsystem_T MovingAverage1;/* '<S1>/Moving Average1' */
 } B_Subsystem_T;
 
 /* Block states (default storage) for system '<Root>' */
 typedef struct {
-  real32_T Filter_FILT_STATES[4];      /* '<S2>/Filter' */
-  real32_T UD_DSTATE;                  /* '<S10>/UD' */
-  real32_T Filter_FILT_STATES_k[4];    /* '<S3>/Filter' */
-  real32_T UD_DSTATE_a;                /* '<S21>/UD' */
-  real32_T Filter_TEMP_STATES[2];      /* '<S2>/Filter' */
-  real32_T Filter_TEMP_STATES_e[2];    /* '<S3>/Filter' */
-  boolean_T UnitDelay3_DSTATE;         /* '<S2>/Unit Delay3' */
-  boolean_T UnitDelay1_DSTATE;         /* '<S2>/Unit Delay1' */
-  boolean_T UnitDelay_DSTATE;          /* '<S2>/Unit Delay' */
-  boolean_T UnitDelay5_DSTATE;         /* '<S2>/Unit Delay5' */
-  boolean_T UnitDelay4_DSTATE;         /* '<S2>/Unit Delay4' */
-  boolean_T UnitDelay2_DSTATE;         /* '<S2>/Unit Delay2' */
-  boolean_T UnitDelay3_DSTATE_f;       /* '<S3>/Unit Delay3' */
-  boolean_T UnitDelay1_DSTATE_a;       /* '<S3>/Unit Delay1' */
-  boolean_T UnitDelay_DSTATE_f;        /* '<S3>/Unit Delay' */
-  boolean_T UnitDelay5_DSTATE_d;       /* '<S3>/Unit Delay5' */
-  boolean_T UnitDelay4_DSTATE_n;       /* '<S3>/Unit Delay4' */
-  boolean_T UnitDelay2_DSTATE_d;       /* '<S3>/Unit Delay2' */
-  boolean_T TmpLatchAtDFlipFlopInport1_Pr_m;/* synthesized block */
-  boolean_T TmpLatchAtDFlipFlopInport1_Pr_a;/* synthesized block */
-  boolean_T TmpLatchAtDFlipFlopInport1_Pr_b;/* synthesized block */
-  boolean_T TmpLatchAtDFlipFlopInport1_Pr_k;/* synthesized block */
-  boolean_T DFlipFlop_MODE;            /* '<S20>/D Flip-Flop' */
-  boolean_T DFlipFlop_MODE_g;          /* '<S19>/D Flip-Flop' */
-  boolean_T DFlipFlop_MODE_o;          /* '<S18>/D Flip-Flop' */
-  boolean_T DFlipFlop_MODE_b;          /* '<S17>/D Flip-Flop' */
-  boolean_T DFlipFlop_MODE_a;          /* '<S9>/D Flip-Flop' */
-  boolean_T DFlipFlop_MODE_i;          /* '<S8>/D Flip-Flop' */
-  boolean_T DFlipFlop_MODE_m;          /* '<S7>/D Flip-Flop' */
-  boolean_T DFlipFlop_MODE_n;          /* '<S6>/D Flip-Flop' */
+  DW_wing1_Subsystem_T wing2;          /* '<S1>/wing2' */
+  DW_wing1_Subsystem_T wing1;          /* '<S1>/wing1' */
+  DW_MovingAverage1_Subsystem_T MovingAverage;/* '<S1>/Moving Average1' */
+  DW_MovingAverage1_Subsystem_T MovingAverage1;/* '<S1>/Moving Average1' */
 } DW_Subsystem_T;
 
 /* Zero-crossing (trigger) state */
 typedef struct {
-  ZCSigState DFlipFlop_Trig_ZCE;       /* '<S20>/D Flip-Flop' */
-  ZCSigState DFlipFlop_Trig_ZCE_d;     /* '<S19>/D Flip-Flop' */
-  ZCSigState DFlipFlop_Trig_ZCE_i;     /* '<S18>/D Flip-Flop' */
-  ZCSigState DFlipFlop_Trig_ZCE_p;     /* '<S17>/D Flip-Flop' */
-  ZCSigState DFlipFlop_Trig_ZCE_k;     /* '<S9>/D Flip-Flop' */
-  ZCSigState DFlipFlop_Trig_ZCE_e;     /* '<S8>/D Flip-Flop' */
-  ZCSigState DFlipFlop_Trig_ZCE_h;     /* '<S7>/D Flip-Flop' */
-  ZCSigState DFlipFlop_Trig_ZCE_l;     /* '<S6>/D Flip-Flop' */
+  ZCE_wing1_Subsystem_T wing2;         /* '<S1>/wing2' */
+  ZCE_wing1_Subsystem_T wing1;         /* '<S1>/wing1' */
 } PrevZCX_Subsystem_T;
 
 /* External inputs (root inport signals with default storage) */
@@ -120,6 +141,17 @@ typedef struct {
 /* Real-time Model Data Structure */
 struct tag_RTM_Subsystem_T {
   const char_T * volatile errorStatus;
+
+  /*
+   * Timing:
+   * The following substructure contains information regarding
+   * the timing information for the model.
+   */
+  struct {
+    struct {
+      uint8_T TID[2];
+    } TaskCounters;
+  } Timing;
 };
 
 /* Block signals (default storage) */
@@ -161,8 +193,6 @@ extern RT_MODEL_Subsystem_T *const Subsystem_M;
  * Block '<S3>/Scope4' : Unused code path elimination
  * Block '<S3>/Scope5' : Unused code path elimination
  * Block '<S3>/Scope6' : Unused code path elimination
- * Block '<S2>/Zero-Order Hold' : Eliminated since input and output rates are identical
- * Block '<S3>/Zero-Order Hold' : Eliminated since input and output rates are identical
  */
 
 /*-
@@ -177,37 +207,37 @@ extern RT_MODEL_Subsystem_T *const Subsystem_M;
  * MATLAB hilite_system command to trace the generated code back
  * to the parent model.  For example,
  *
- * hilite_system('wings/Subsystem')    - opens subsystem wings/Subsystem
- * hilite_system('wings/Subsystem/Kp') - opens and selects block Kp
+ * hilite_system('sms/Subsystem')    - opens subsystem sms/Subsystem
+ * hilite_system('sms/Subsystem/Kp') - opens and selects block Kp
  *
  * Here is the system hierarchy for this model
  *
- * '<Root>' : 'wings'
- * '<S1>'   : 'wings/Subsystem'
- * '<S2>'   : 'wings/Subsystem/wing1'
- * '<S3>'   : 'wings/Subsystem/wing2'
- * '<S4>'   : 'wings/Subsystem/wing1/Compare To Constant'
- * '<S5>'   : 'wings/Subsystem/wing1/Compare To Constant1'
- * '<S6>'   : 'wings/Subsystem/wing1/D Flip-Flop'
- * '<S7>'   : 'wings/Subsystem/wing1/D Flip-Flop1'
- * '<S8>'   : 'wings/Subsystem/wing1/D Flip-Flop2'
- * '<S9>'   : 'wings/Subsystem/wing1/D Flip-Flop3'
- * '<S10>'  : 'wings/Subsystem/wing1/Discrete Derivative'
- * '<S11>'  : 'wings/Subsystem/wing1/D Flip-Flop/D Flip-Flop'
- * '<S12>'  : 'wings/Subsystem/wing1/D Flip-Flop1/D Flip-Flop'
- * '<S13>'  : 'wings/Subsystem/wing1/D Flip-Flop2/D Flip-Flop'
- * '<S14>'  : 'wings/Subsystem/wing1/D Flip-Flop3/D Flip-Flop'
- * '<S15>'  : 'wings/Subsystem/wing2/Compare To Constant'
- * '<S16>'  : 'wings/Subsystem/wing2/Compare To Constant1'
- * '<S17>'  : 'wings/Subsystem/wing2/D Flip-Flop'
- * '<S18>'  : 'wings/Subsystem/wing2/D Flip-Flop1'
- * '<S19>'  : 'wings/Subsystem/wing2/D Flip-Flop2'
- * '<S20>'  : 'wings/Subsystem/wing2/D Flip-Flop3'
- * '<S21>'  : 'wings/Subsystem/wing2/Discrete Derivative'
- * '<S22>'  : 'wings/Subsystem/wing2/D Flip-Flop/D Flip-Flop'
- * '<S23>'  : 'wings/Subsystem/wing2/D Flip-Flop1/D Flip-Flop'
- * '<S24>'  : 'wings/Subsystem/wing2/D Flip-Flop2/D Flip-Flop'
- * '<S25>'  : 'wings/Subsystem/wing2/D Flip-Flop3/D Flip-Flop'
+ * '<Root>' : 'sms'
+ * '<S1>'   : 'sms/Subsystem'
+ * '<S2>'   : 'sms/Subsystem/wing1'
+ * '<S3>'   : 'sms/Subsystem/wing2'
+ * '<S4>'   : 'sms/Subsystem/wing1/Compare To Constant'
+ * '<S5>'   : 'sms/Subsystem/wing1/Compare To Constant1'
+ * '<S6>'   : 'sms/Subsystem/wing1/D Flip-Flop'
+ * '<S7>'   : 'sms/Subsystem/wing1/D Flip-Flop1'
+ * '<S8>'   : 'sms/Subsystem/wing1/D Flip-Flop2'
+ * '<S9>'   : 'sms/Subsystem/wing1/D Flip-Flop3'
+ * '<S10>'  : 'sms/Subsystem/wing1/Discrete Derivative'
+ * '<S11>'  : 'sms/Subsystem/wing1/D Flip-Flop/D Flip-Flop'
+ * '<S12>'  : 'sms/Subsystem/wing1/D Flip-Flop1/D Flip-Flop'
+ * '<S13>'  : 'sms/Subsystem/wing1/D Flip-Flop2/D Flip-Flop'
+ * '<S14>'  : 'sms/Subsystem/wing1/D Flip-Flop3/D Flip-Flop'
+ * '<S15>'  : 'sms/Subsystem/wing2/Compare To Constant'
+ * '<S16>'  : 'sms/Subsystem/wing2/Compare To Constant1'
+ * '<S17>'  : 'sms/Subsystem/wing2/D Flip-Flop'
+ * '<S18>'  : 'sms/Subsystem/wing2/D Flip-Flop1'
+ * '<S19>'  : 'sms/Subsystem/wing2/D Flip-Flop2'
+ * '<S20>'  : 'sms/Subsystem/wing2/D Flip-Flop3'
+ * '<S21>'  : 'sms/Subsystem/wing2/Discrete Derivative'
+ * '<S22>'  : 'sms/Subsystem/wing2/D Flip-Flop/D Flip-Flop'
+ * '<S23>'  : 'sms/Subsystem/wing2/D Flip-Flop1/D Flip-Flop'
+ * '<S24>'  : 'sms/Subsystem/wing2/D Flip-Flop2/D Flip-Flop'
+ * '<S25>'  : 'sms/Subsystem/wing2/D Flip-Flop3/D Flip-Flop'
  */
 #endif                                 /* RTW_HEADER_Subsystem_h_ */
 

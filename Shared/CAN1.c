@@ -510,12 +510,12 @@ void CAN1_RecieveMessage(void * parameters)
 			if(currentTruckSpeed < SUSP_HIGH_SPEED)
 			{
 				isHighSetting = true;
-				setDesiredHeight(frontHighHeight, rearHighHeight );
+				setDesiredHeight(highHeight1, highHeight2 );
 			}
 			else if (currentTruckSpeed > SUSP_LOW_SPEED)
 			{
 				isHighSetting = false;
-				setDesiredHeight(frontLowHeight, rearLowHeight);
+				setDesiredHeight(lowHeight1, lowHeight2);
 			}
 
 			CAN2_SendCCSVToChild(messageStruct.data.data0_32bits.CCVS.values.wheelspeed);
@@ -550,61 +550,61 @@ void CAN1_RecieveMessage(void * parameters)
 			{
 				//return the production build IDCODE
 				/*send ECP_C01 message*/
-		FLEXCAN_DRV_Send(
-				CAN_INST_1,
-				STATUS4_TX_MB,
-				&statData4,
-				IMI_stest_ID,
-				productionTestReturn);
+				FLEXCAN_DRV_Send(
+						CAN_INST_1,
+						STATUS4_TX_MB,
+						&statData4,
+						IMI_stest_ID,
+						productionTestReturn);
 
-	}
+			}
 #ifndef FLASHLOADER
-	if((messageStruct.data.data0_32bits.ecp_cal.data_reg == 0x11000011) &&(messageStruct.data.data32_64bits.ecp_cal.data_reg == 0x11000011) )
-	{
-		closeDumpValve();
-	}
-	if((messageStruct.data.data0_32bits.ecp_cal.data_reg == 0x22000022) &&(messageStruct.data.data32_64bits.ecp_cal.data_reg == 0x22000022) )
-	{
-		openDumpValve();
-	}
+			if((messageStruct.data.data0_32bits.ecp_cal.data_reg == 0x11000011) &&(messageStruct.data.data32_64bits.ecp_cal.data_reg == 0x11000011) )
+			{
+				closeDumpValve();
+			}
+			if((messageStruct.data.data0_32bits.ecp_cal.data_reg == 0x22000022) &&(messageStruct.data.data32_64bits.ecp_cal.data_reg == 0x22000022) )
+			{
+				openDumpValve();
+			}
 #endif
-}
-else if(messageStruct.messageID == CGW_C1)
-{
-	if (messageStruct.data.data32_64bits.cgw_c1.values.odometer == 0x00ffffff)
-	{
-		dtc_odometer = 0x0ffff;
-	}
-	else if(messageStruct.data.data32_64bits.cgw_c1.values.odometer == 0x00fffffe)
-	{
-		dtc_odometer = 0x0fffe;
-	}
-	else
-	{
-		dtc_odometer = (uint16_t) (messageStruct.data.data32_64bits.cgw_c1.values.odometer / 0x080);
-	}
-}
-else if(messageStruct.messageID == SCA_C2)
-{
-	ing_switch_status = messageStruct.data.data0_32bits.sca_c2.values.ing_sw;
-	if (ing_switch_status == 2 && ing_switch_status_last != 2)
-	{
-		DTCUpdateINGCounter();
-	}
-	ing_switch_status_last = ing_switch_status;
-}
-else if(messageStruct.messageID == FunCanID)
-{
-	isotp_on_can_message_ts(&g_funclink, (uint8_t*)&recievedData.data, 8);
-}
-else if(messageStruct.messageID == PhyCanReqID)
-{
-	isotp_on_can_message_ts(&g_phylink, (uint8_t*)&recievedData.data, 8);
-}
+		}
+		else if(messageStruct.messageID == CGW_C1)
+		{
+			if (messageStruct.data.data32_64bits.cgw_c1.values.odometer == 0x00ffffff)
+			{
+				dtc_odometer = 0x0ffff;
+			}
+			else if(messageStruct.data.data32_64bits.cgw_c1.values.odometer == 0x00fffffe)
+			{
+				dtc_odometer = 0x0fffe;
+			}
+			else
+			{
+				dtc_odometer = (uint16_t) (messageStruct.data.data32_64bits.cgw_c1.values.odometer / 0x080);
+			}
+		}
+		else if(messageStruct.messageID == SCA_C2)
+		{
+			ing_switch_status = messageStruct.data.data0_32bits.sca_c2.values.ing_sw;
+			if (ing_switch_status == 2 && ing_switch_status_last != 2)
+			{
+				DTCUpdateINGCounter();
+			}
+			ing_switch_status_last = ing_switch_status;
+		}
+		else if(messageStruct.messageID == FunCanID)
+		{
+			isotp_on_can_message_ts(&g_funclink, (uint8_t*)&recievedData.data, 8);
+		}
+		else if(messageStruct.messageID == PhyCanReqID)
+		{
+			isotp_on_can_message_ts(&g_phylink, (uint8_t*)&recievedData.data, 8);
+		}
 
-//A value of zero allows another task to run, but will come back to this one the others are done.
-vTaskDelay(0);
-}
+		//A value of zero allows another task to run, but will come back to this one the others are done.
+		vTaskDelay(0);
+	}
 }
 
 /***************************************************************************
@@ -860,6 +860,9 @@ void CAN1_SendStatus(void * argument)
 			memcpy (&(epc_c02.data.data0_32bits.PROPB14.data_reg), &tempAngle1,4);
 			memcpy (&(epc_c02.data.data32_64bits.PROPB14.data_reg), &tempAngle2, 4);
 
+			uint8_t* tempTmptr = getTm();
+
+			memcpy (&(epc_tm.data), tempTmptr, 8);
 
 			//send ECP_C02 message
 			ii=0;
@@ -869,9 +872,21 @@ void CAN1_SendStatus(void * argument)
 				result = FLEXCAN_DRV_Send(CAN_INST_1,STATUS2_TX_MB,&statData2,PROPB_14_ID,(uint8_t*)&epc_c02.data);
 				ii=ii+1;
 			}
+			result = STATUS_BUSY;
+			ii=0;
+			while((result == STATUS_BUSY) && (ii < 200))
+			{
+				result = 			FLEXCAN_DRV_Send(
+						CAN_INST_1,
+						STATUS2_TX_MB,
+						&statData4,
+						PROPB_15_ID,
+						(uint8_t*)&epc_tm.data);
+				ii=ii+1;
+			}
 
 #endif
-			/*
+/*
 
 
 
@@ -902,7 +917,7 @@ void CAN1_SendStatus(void * argument)
 				}
 
 			}
-			 */
+ */
 		}
 
 		//	Wait for 100ms ish to send next status messages
