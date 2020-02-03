@@ -50,6 +50,11 @@ void stateControl(void *parameters)
 	/* Initialize model */
 	Subsystem_initialize();
 
+	closeBleedValve(AXLE_1);
+	closeFillValve(AXLE_1);
+	closeBleedValve(AXLE_2);
+	closeFillValve(AXLE_2);
+
 
 	for( ;; )
 	{
@@ -102,17 +107,17 @@ typedef struct {
 
 */
 
-		if (Subsystem_Y.wing1valve1opencmd == true) openFillValve(AXLE_1);
-		if (Subsystem_Y.wing1valve1closecmd == true) closeFillValve(AXLE_1);
+		if (Subsystem_Y.wing1valve2opencmd == true) openFillValve(AXLE_1);
+		if (Subsystem_Y.wing1valve2closecmd == true) closeFillValve(AXLE_1);
 
-		if (Subsystem_Y.wing1valve2opencmd == true) openBleedValve(AXLE_1);
-		if (Subsystem_Y.wing1valve2closecmd == true) closeBleedValve(AXLE_1);
+		if (Subsystem_Y.wing1valve1opencmd == true) openBleedValve(AXLE_1);
+		if (Subsystem_Y.wing1valve1closecmd == true) closeBleedValve(AXLE_1);
 
-		if (Subsystem_Y.wing2valve2opencmd == true) openFillValve(AXLE_2);
-		if (Subsystem_Y.wing2valve2closecmd == true) closeFillValve(AXLE_2);
+		if (Subsystem_Y.wing2valve1opencmd == true) openFillValve(AXLE_2);
+		if (Subsystem_Y.wing2valve1closecmd == true) closeFillValve(AXLE_2);
 
-		if (Subsystem_Y.wing2valve1opencmd == true) openBleedValve(AXLE_2);
-		if (Subsystem_Y.wing2valve1closecmd == true) closeBleedValve(AXLE_2);
+		if (Subsystem_Y.wing2valve2opencmd == true) openBleedValve(AXLE_2);
+		if (Subsystem_Y.wing2valve2closecmd == true) closeBleedValve(AXLE_2);
 
 /*
 		switch(frontAxleState)
