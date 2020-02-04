@@ -135,7 +135,7 @@ void rtos_start( void )
 
 	xTaskCreate(IMI_UDS, "ECP UDS task", 256, NULL, 2, &ECP_UDS1);
 
-	xTaskCreate(stateControl, "State control", 256, ( void * ) xQueue1, 2,&control_State);
+	xTaskCreate(stateControl, "State control", 256, ( void * ) xQueue1, 3,&control_State);
 
 //	xTaskCreate(heightFilter, "Height Filter", 256, NULL, 2,&height_filter);
 

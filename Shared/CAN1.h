@@ -24,7 +24,7 @@
 
 /*--Definitions--*/
 
-#define	STATUS1_CYCLE_TIME			100			/*Cycle time in ms for the ECP status update*/
+#define	STATUS1_CYCLE_TIME			50			/*Cycle time in ms for the ECP status update*/
 
 /*Function List*/
 
@@ -567,7 +567,7 @@ typedef struct
 	} data; //stores the message data
 } canMessageType;
 
-canMessageType epc_c01,epc_c02;
+canMessageType epc_c01,epc_c02,epc_tm;
 
 typedef struct
 {

@@ -14,6 +14,7 @@ uint16_t	input3HighCount = 0, input3LowCount = 0, input4HighCount =0, input4LowC
 uint16_t	input3HighStart = 0, input3LowStart = 0, input3HighEnd = 0, input3LowEnd =0;
 uint16_t	input4HighStart = 0, input4LowStart = 0, input4HighEnd = 0, input4LowEnd =0;
 uint32_t input3Period = 0, input4Period = 0;
+float lastGoodDuty3 =0, lastGoodDuty4;
 
 void FTM1_init(void)
 {
@@ -115,27 +116,31 @@ void FTM1_Ch2_Ch3_IRQHandler(void)
 float getInput3DutyCycle(void)
 {
 
-	if ((20000 < input3Period) && (input3Period < 120000))
+	if ((40000 < input3Period) && (input3Period < 70000))
 	{
-		return (((float)input3HighCount/(float)input3Period) *100);
+
+			lastGoodDuty3 = (((float)input3HighCount/(float)input3Period) *100);
+			return lastGoodDuty3;
+
 	}
 	else
 	{
 		//error condtion
-		return (float)0;
+		return lastGoodDuty3;
 	}
 }
 
 float getInput4DutyCycle(void)
 {
 
-	if ((20000 < input4Period) && (input4Period < 120000))
+	if ((40000 < input4Period) && (input4Period < 70000))
 	{
-		return (((float)input4HighCount/(float)input4Period) *100);
+		lastGoodDuty4 = (((float)input4HighCount/(float)input4Period) *100);
+		return lastGoodDuty4;
 	}
 	else
 	{
 		//error condtion
-		return (float)0;
+		return lastGoodDuty4;
 	}
 }
