@@ -16,7 +16,6 @@
 
 /*--Definitions--*/
 
-#define	STATUS1_CYCLE_TIME			100			/*Cycle time in ms for the ECP status update*/
 
 
 #define CAN_INST_2 1	/*CAN instance 1 (channel 1)*/

@@ -18,7 +18,7 @@
 #define SUSP_LOW_SPEED 55						/*kph - Speed when transition to low suspension setting*/
 
 uint8_t currentTruckSpeed;
-bool isHighSetting;
+
 
 uint8_t* getTm(void);
 

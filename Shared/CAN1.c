@@ -60,7 +60,7 @@ uint32_t failAddr;
 uint32_t i,j;
 TickType_t	temp1;
 flash_callback_t pCallBack;
-bool isHighSetting = true;
+
 
 
 

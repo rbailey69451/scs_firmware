@@ -25,7 +25,7 @@ Sys_StateTypeDef rearAxleState = SUSP_MAINTAIN;
 
 
 QueueHandle_t xQueue1;
-bool isHighSetting = true;
+
 
 #define DEADBAND	0.5
 uint8_t currentTruckSpeed =0;
@@ -46,11 +46,11 @@ uint8_t* getTm(void)
 {
 	tm[0]= (uint8_t)(getHeight1()*2);
 	tm[1] = (uint8_t)(desiredHeight1*2);
-	tm[2] = (uint8_t)(Subsystem_Y.filteredwing1*2);
+	//tm[2] = (uint8_t)(Subsystem_Y.filteredwing1*2);
 
 	tm[3] = (uint8_t)(getHeight2()*2);
 	tm[4] = (uint8_t)(desiredHeight2*2);
-	tm[5] = (uint8_t)(Subsystem_Y.filteredwing2*2);
+	//tm[5] = (uint8_t)(Subsystem_Y.filteredwing2*2);
 
 	tm[6] = Subsystem_Y.wing1valve1isopenclosed + Subsystem_Y.wing1valve1opencmd*2 + Subsystem_Y.wing1valve1closecmd*4;
 	tm[6] = tm[6] + Subsystem_Y.wing1valve2isopenclosed*16 + Subsystem_Y.wing1valve2opencmd*32 + Subsystem_Y.wing1valve2closecmd*64;
