@@ -511,6 +511,7 @@ void CAN2_SendParentFromChild2Message(uint8_t ValveID , uint8_t ValveState)
 /*send the TM message back to the master*/
 void CAN2_SendTM2Message(void)
 {
+#ifndef FLASHLOADER
 	uint8_t	i;
 	status_t result= STATUS_BUSY;
 	uint8_t* tempTmptr = getTm();
@@ -521,6 +522,7 @@ void CAN2_SendTM2Message(void)
 				result = FLEXCAN_DRV_Send(CAN_INST_2,STATUS1_TX_MB,&CstatData1,IMI_ID_01,(uint8_t*)&epcTrailer_tm.data);
 				i=i+1;
 		}
+#endif
 }
 
 /*send child 2 to parent DTC message*/
