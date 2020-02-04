@@ -6,9 +6,9 @@
  *
  * Code generated for Simulink model 'Subsystem'.
  *
- * Model version                  : 1.7
+ * Model version                  : 1.9
  * Simulink Coder version         : 9.2 (R2019b) 18-Jul-2019
- * C/C++ source code generated on : Fri Jan 31 15:24:06 2020
+ * C/C++ source code generated on : Tue Feb  4 05:22:35 2020
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7
@@ -61,11 +61,9 @@ typedef struct {
 typedef struct {
   real32_T UD_DSTATE;                  /* '<S10>/UD' */
   boolean_T UnitDelay3_DSTATE;         /* '<S2>/Unit Delay3' */
-  boolean_T UnitDelay2_DSTATE;         /* '<S2>/Unit Delay2' */
   boolean_T UnitDelay1_DSTATE;         /* '<S2>/Unit Delay1' */
   boolean_T UnitDelay5_DSTATE;         /* '<S2>/Unit Delay5' */
-  boolean_T UnitDelay6_DSTATE;         /* '<S2>/Unit Delay6' */
-  boolean_T UnitDelay4_DSTATE;         /* '<S2>/Unit Delay4' */
+  boolean_T UnitDelay2_DSTATE;         /* '<S2>/Unit Delay2' */
   boolean_T TmpLatchAtDFlipFlopInport1_Prev;/* synthesized block */
   boolean_T TmpLatchAtDFlipFlopInport1_Pr_m;/* synthesized block */
   boolean_T TmpLatchAtDFlipFlopInport1_Pr_n;/* synthesized block */
@@ -87,12 +85,12 @@ typedef struct {
 /* Block signals (default storage) */
 typedef struct {
   boolean_T D;                         /* '<S25>/D' */
-  boolean_T D_m;                       /* '<S24>/D' */
-  boolean_T D_c;                       /* '<S23>/D' */
-  boolean_T D_c3;                      /* '<S22>/D' */
+  boolean_T D_o;                       /* '<S24>/D' */
+  boolean_T D_a;                       /* '<S23>/D' */
+  boolean_T D_n;                       /* '<S22>/D' */
   boolean_T D_i;                       /* '<S14>/D' */
   boolean_T D_ih;                      /* '<S13>/D' */
-  boolean_T D_n;                       /* '<S12>/D' */
+  boolean_T D_ns;                      /* '<S12>/D' */
   boolean_T D_l;                       /* '<S11>/D' */
   B_wing1_Subsystem_T wing2;           /* '<S1>/wing2' */
   B_wing1_Subsystem_T wing1;           /* '<S1>/wing1' */
@@ -136,6 +134,8 @@ typedef struct {
   boolean_T wing2valve2opencmd;        /* '<Root>/wing2 valve 2 open cmd' */
   boolean_T wing2valve2isopenclosed;/* '<Root>/wing2 valve 2 is open//closed' */
   boolean_T wing2valve2closecmd;       /* '<Root>/wing2 valve 2 close cmd' */
+  real32_T filteredwing1;              /* '<Root>/filteredwing1' */
+  real32_T filteredwing2;              /* '<Root>/filteredwing2' */
 } ExtY_Subsystem_T;
 
 /* Real-time Model Data Structure */
