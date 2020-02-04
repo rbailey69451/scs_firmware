@@ -872,6 +872,8 @@ void CAN1_SendStatus(void * argument)
 				result = FLEXCAN_DRV_Send(CAN_INST_1,STATUS2_TX_MB,&statData2,PROPB_14_ID,(uint8_t*)&epc_c02.data);
 				ii=ii+1;
 			}
+
+
 			result = STATUS_BUSY;
 			ii=0;
 			while((result == STATUS_BUSY) && (ii < 200))
@@ -884,6 +886,8 @@ void CAN1_SendStatus(void * argument)
 						(uint8_t*)&epc_tm.data);
 				ii=ii+1;
 			}
+
+			CAN2_SendTM2Message();
 
 #endif
 /*

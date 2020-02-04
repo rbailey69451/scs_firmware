@@ -340,15 +340,15 @@ void CAN2_RecieveMessage(void * parameters)
 		}
 		else if(messageStruct.messageID == IMI_ID_01)
 		{
-			valveCurrentStates[recievedData.data[0]+12].valveState = recievedData.data[1];
+			//valveCurrentStates[recievedData.data[0]+12].valveState = recievedData.data[1];
 		}
 		else if(messageStruct.messageID == IMI_ID_10 && WhoAmI == main_ecp)
 		{
-			valveTestStatus(recievedData.data[0], recievedData.data[1]+6);
+			//valveTestStatus(recievedData.data[0], recievedData.data[1]+6);
 		}
 		else if(messageStruct.messageID == IMI_ID_11 && WhoAmI == main_ecp)
 		{
-			valveTestStatus(recievedData.data[0], recievedData.data[1]+12);
+			//valveTestStatus(recievedData.data[0], recievedData.data[1]+12);
 		}
 		else if(messageStruct.messageID == IMI_ID_20 && WhoAmI == main_ecp)
 		{
@@ -440,7 +440,7 @@ void CAN2_SendChild2DTCMessage(bool pass, uint8_t valve)
 		}
 }
 
-/*send child 1 to parent message*/
+/*send the postion sensor data back*/
 void CAN2_SendParentFromChild1Height(float tempAngle1 , float tempAngle2)
 {
 	canMessageType payloadChild;
@@ -507,6 +507,22 @@ void CAN2_SendParentFromChild2Message(uint8_t ValveID , uint8_t ValveState)
 				i=i+1;
 		}
 }
+
+/*send the TM message back to the master*/
+void CAN2_SendTM2Message(void)
+{
+	uint8_t	i;
+	status_t result= STATUS_BUSY;
+	uint8_t* tempTmptr = getTm();
+
+	memcpy (&(epcTrailer_tm.data), tempTmptr, 8);
+		while(result == STATUS_BUSY)
+		{
+				result = FLEXCAN_DRV_Send(CAN_INST_2,STATUS1_TX_MB,&CstatData1,IMI_ID_01,(uint8_t*)&epcTrailer_tm.data);
+				i=i+1;
+		}
+}
+
 /*send child 2 to parent DTC message*/
 void CAN2_SendParentFromChild2DTCMessage(bool pass, uint8_t valve)
 {
