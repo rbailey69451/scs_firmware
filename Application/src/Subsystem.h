@@ -6,9 +6,9 @@
  *
  * Code generated for Simulink model 'Subsystem'.
  *
- * Model version                  : 1.2
+ * Model version                  : 1.3
  * Simulink Coder version         : 9.2 (R2019b) 18-Jul-2019
- * C/C++ source code generated on : Tue Jan 28 07:28:53 2020
+ * C/C++ source code generated on : Tue Feb  4 09:43:15 2020
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7
@@ -38,12 +38,12 @@
 /* Block signals (default storage) */
 typedef struct {
   boolean_T Logic;                     /* '<S25>/Logic' */
-  boolean_T Logic_i;                   /* '<S24>/Logic' */
-  boolean_T Logic_f;                   /* '<S23>/Logic' */
-  boolean_T Logic_b;                   /* '<S22>/Logic' */
-  boolean_T Logic_fs;                  /* '<S14>/Logic' */
-  boolean_T Logic_io;                  /* '<S13>/Logic' */
-  boolean_T Logic_h;                   /* '<S12>/Logic' */
+  boolean_T Logic_d;                   /* '<S24>/Logic' */
+  boolean_T Logic_h;                   /* '<S23>/Logic' */
+  boolean_T Logic_hb;                  /* '<S22>/Logic' */
+  boolean_T Logic_f;                   /* '<S14>/Logic' */
+  boolean_T Logic_i;                   /* '<S13>/Logic' */
+  boolean_T Logic_h0;                  /* '<S12>/Logic' */
   boolean_T Logic_n;                   /* '<S11>/Logic' */
 } B_Subsystem_T;
 
@@ -51,46 +51,42 @@ typedef struct {
 typedef struct {
   real32_T Filter_FILT_STATES[4];      /* '<S2>/Filter' */
   real32_T UD_DSTATE;                  /* '<S10>/UD' */
-  real32_T Filter_FILT_STATES_k[4];    /* '<S3>/Filter' */
-  real32_T UD_DSTATE_a;                /* '<S21>/UD' */
+  real32_T Filter_FILT_STATES_p[4];    /* '<S3>/Filter' */
+  real32_T UD_DSTATE_l;                /* '<S21>/UD' */
   real32_T Filter_TEMP_STATES[2];      /* '<S2>/Filter' */
-  real32_T Filter_TEMP_STATES_e[2];    /* '<S3>/Filter' */
+  real32_T Filter_TEMP_STATES_l[2];    /* '<S3>/Filter' */
   boolean_T UnitDelay3_DSTATE;         /* '<S2>/Unit Delay3' */
   boolean_T UnitDelay1_DSTATE;         /* '<S2>/Unit Delay1' */
-  boolean_T UnitDelay_DSTATE;          /* '<S2>/Unit Delay' */
   boolean_T UnitDelay5_DSTATE;         /* '<S2>/Unit Delay5' */
-  boolean_T UnitDelay4_DSTATE;         /* '<S2>/Unit Delay4' */
   boolean_T UnitDelay2_DSTATE;         /* '<S2>/Unit Delay2' */
-  boolean_T UnitDelay3_DSTATE_f;       /* '<S3>/Unit Delay3' */
-  boolean_T UnitDelay1_DSTATE_a;       /* '<S3>/Unit Delay1' */
-  boolean_T UnitDelay_DSTATE_f;        /* '<S3>/Unit Delay' */
-  boolean_T UnitDelay5_DSTATE_d;       /* '<S3>/Unit Delay5' */
-  boolean_T UnitDelay4_DSTATE_n;       /* '<S3>/Unit Delay4' */
-  boolean_T UnitDelay2_DSTATE_d;       /* '<S3>/Unit Delay2' */
+  boolean_T UnitDelay3_DSTATE_m;       /* '<S3>/Unit Delay3' */
+  boolean_T UnitDelay1_DSTATE_i;       /* '<S3>/Unit Delay1' */
+  boolean_T UnitDelay5_DSTATE_l;       /* '<S3>/Unit Delay5' */
+  boolean_T UnitDelay2_DSTATE_e;       /* '<S3>/Unit Delay2' */
   boolean_T TmpLatchAtDFlipFlopInport1_Pr_m;/* synthesized block */
   boolean_T TmpLatchAtDFlipFlopInport1_Pr_a;/* synthesized block */
-  boolean_T TmpLatchAtDFlipFlopInport1_Pr_b;/* synthesized block */
-  boolean_T TmpLatchAtDFlipFlopInport1_Pr_k;/* synthesized block */
+  boolean_T TmpLatchAtDFlipFlopInport1_P_n2;/* synthesized block */
+  boolean_T TmpLatchAtDFlipFlopInport1_Pr_o;/* synthesized block */
   boolean_T DFlipFlop_MODE;            /* '<S20>/D Flip-Flop' */
   boolean_T DFlipFlop_MODE_g;          /* '<S19>/D Flip-Flop' */
-  boolean_T DFlipFlop_MODE_o;          /* '<S18>/D Flip-Flop' */
-  boolean_T DFlipFlop_MODE_b;          /* '<S17>/D Flip-Flop' */
+  boolean_T DFlipFlop_MODE_m;          /* '<S18>/D Flip-Flop' */
+  boolean_T DFlipFlop_MODE_f;          /* '<S17>/D Flip-Flop' */
   boolean_T DFlipFlop_MODE_a;          /* '<S9>/D Flip-Flop' */
   boolean_T DFlipFlop_MODE_i;          /* '<S8>/D Flip-Flop' */
-  boolean_T DFlipFlop_MODE_m;          /* '<S7>/D Flip-Flop' */
+  boolean_T DFlipFlop_MODE_mo;         /* '<S7>/D Flip-Flop' */
   boolean_T DFlipFlop_MODE_n;          /* '<S6>/D Flip-Flop' */
 } DW_Subsystem_T;
 
 /* Zero-crossing (trigger) state */
 typedef struct {
   ZCSigState DFlipFlop_Trig_ZCE;       /* '<S20>/D Flip-Flop' */
-  ZCSigState DFlipFlop_Trig_ZCE_d;     /* '<S19>/D Flip-Flop' */
-  ZCSigState DFlipFlop_Trig_ZCE_i;     /* '<S18>/D Flip-Flop' */
-  ZCSigState DFlipFlop_Trig_ZCE_p;     /* '<S17>/D Flip-Flop' */
+  ZCSigState DFlipFlop_Trig_ZCE_n;     /* '<S19>/D Flip-Flop' */
+  ZCSigState DFlipFlop_Trig_ZCE_j;     /* '<S18>/D Flip-Flop' */
+  ZCSigState DFlipFlop_Trig_ZCE_l;     /* '<S17>/D Flip-Flop' */
   ZCSigState DFlipFlop_Trig_ZCE_k;     /* '<S9>/D Flip-Flop' */
   ZCSigState DFlipFlop_Trig_ZCE_e;     /* '<S8>/D Flip-Flop' */
   ZCSigState DFlipFlop_Trig_ZCE_h;     /* '<S7>/D Flip-Flop' */
-  ZCSigState DFlipFlop_Trig_ZCE_l;     /* '<S6>/D Flip-Flop' */
+  ZCSigState DFlipFlop_Trig_ZCE_l5;    /* '<S6>/D Flip-Flop' */
 } PrevZCX_Subsystem_T;
 
 /* External inputs (root inport signals with default storage) */
@@ -115,6 +111,8 @@ typedef struct {
   boolean_T wing2valve2opencmd;        /* '<Root>/wing2 valve 2 open cmd' */
   boolean_T wing2valve2isopenclosed;/* '<Root>/wing2 valve 2 is open//closed' */
   boolean_T wing2valve2closecmd;       /* '<Root>/wing2 valve 2 close cmd' */
+  real32_T wing1posfilterdata;         /* '<Root>/wing1posfilterdata' */
+  real32_T wing2posfilterdata;         /* '<Root>/wing2posfilterdata' */
 } ExtY_Subsystem_T;
 
 /* Real-time Model Data Structure */

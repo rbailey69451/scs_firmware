@@ -46,11 +46,11 @@ uint8_t* getTm(void)
 {
 	tm[0]= (uint8_t)(getHeight1()*2);
 	tm[1] = (uint8_t)(desiredHeight1*2);
-	//tm[2] = (uint8_t)(Subsystem_Y.filteredwing1*2);
+	tm[2] = (uint8_t)(Subsystem_Y.wing1posfilterdata*2);
 
 	tm[3] = (uint8_t)(getHeight2()*2);
 	tm[4] = (uint8_t)(desiredHeight2*2);
-	//tm[5] = (uint8_t)(Subsystem_Y.filteredwing2*2);
+	tm[5] = (uint8_t)(Subsystem_Y.wing2posfilterdata*2);
 
 	tm[6] = Subsystem_Y.wing1valve1isopenclosed + Subsystem_Y.wing1valve1opencmd*2 + Subsystem_Y.wing1valve1closecmd*4;
 	tm[6] = tm[6] + Subsystem_Y.wing1valve2isopenclosed*16 + Subsystem_Y.wing1valve2opencmd*32 + Subsystem_Y.wing1valve2closecmd*64;
@@ -139,43 +139,43 @@ typedef struct {
 
 */
 		//This is for "filling" to INCREASE  the sensor value
-		if (Subsystem_Y.wing1valve1opencmd == true && wing1valve1opencmdLast == false)
+		if (Subsystem_Y.wing1valve2opencmd == true && wing1valve2opencmdLast == false)
 		{
 			openFillValve(AXLE_1);
 			closeBleedValve(AXLE_1);
 		}
 
-		if (Subsystem_Y.wing1valve1closecmd == true && wing1valve1closecmdLast == false)
+		if (Subsystem_Y.wing1valve2closecmd == true && wing1valve2closecmdLast == false)
 		{
 			closeFillValve(AXLE_1);
 		}
 
-		if (Subsystem_Y.wing1valve2opencmd == true && wing1valve2opencmdLast == false)
+		if (Subsystem_Y.wing1valve1opencmd == true && wing1valve1opencmdLast == false)
 		{
 			openBleedValve(AXLE_1);
 			closeFillValve(AXLE_1);
 		}
-		if (Subsystem_Y.wing1valve2closecmd == true && wing1valve2closecmdLast == false)
+		if (Subsystem_Y.wing1valve1closecmd == true && wing1valve1closecmdLast == false)
 		{
 			closeBleedValve(AXLE_1);
 		}
 
 		//This is for "Filling" to INCREASE the sensor value
-		if (Subsystem_Y.wing2valve1opencmd == true && wing2valve1opencmdLast ==false)
+		if (Subsystem_Y.wing2valve2opencmd == true && wing2valve2opencmdLast ==false)
 		{
 			openFillValve(AXLE_2);
 			closeBleedValve(AXLE_2);
 		}
-		if (Subsystem_Y.wing2valve1closecmd == true && wing2valve1closecmdLast ==false)
+		if (Subsystem_Y.wing2valve2closecmd == true && wing2valve2closecmdLast ==false)
 		{
 			closeFillValve(AXLE_2);
 		}
-		if (Subsystem_Y.wing2valve2opencmd == true && wing2valve2opencmdLast == false)
+		if (Subsystem_Y.wing2valve1opencmd == true && wing2valve1opencmdLast == false)
 		{
 			openBleedValve(AXLE_2);
 			closeFillValve(AXLE_2);
 		}
-		if (Subsystem_Y.wing2valve2closecmd == true && wing2valve2closecmdLast == false)
+		if (Subsystem_Y.wing2valve1closecmd == true && wing2valve1closecmdLast == false)
 		{
 			closeBleedValve(AXLE_2);
 		}
