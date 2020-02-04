@@ -24,7 +24,7 @@
 
 /*--Definitions--*/
 
-#define	STATUS1_CYCLE_TIME			10			/*Cycle time in ms for the ECP status update*/
+#define	STATUS1_CYCLE_TIME			50			/*Cycle time in ms for the ECP status update*/
 
 /*Function List*/
 

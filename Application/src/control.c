@@ -47,15 +47,18 @@ void closeFillValve(axle_ConTypeDef axle);
 
 uint8_t* getTm(void)
 {
-	tm[0]= (uint8_t)getHeight1()*2;
-	tm[1] = (uint8_t)desiredHeight1*2;
-	tm[2] = (uint8_t)getHeight2()*2;
-	tm[3] = (uint8_t)desiredHeight2*2;
+	tm[0]= (uint8_t)(getHeight1()*2);
+	tm[1] = (uint8_t)(desiredHeight1*2);
+	tm[2] = (uint8_t)(Subsystem_Y.filteredwing1*2);
 
-	tm[4] = Subsystem_Y.wing1valve1isopenclosed + Subsystem_Y.wing1valve1opencmd*2 + Subsystem_Y.wing1valve1closecmd*4;
-	tm[5] = Subsystem_Y.wing1valve2isopenclosed+ Subsystem_Y.wing1valve2opencmd*2 + Subsystem_Y.wing1valve2closecmd*4;
-	tm[6]= Subsystem_Y.wing2valve1isopenclosed+ Subsystem_Y.wing2valve1opencmd*2 + Subsystem_Y.wing2valve1closecmd*4;
-	tm[7]= Subsystem_Y.wing2valve2isopenclosed+ Subsystem_Y.wing2valve2opencmd*2 + Subsystem_Y.wing2valve2closecmd*4;
+	tm[3] = (uint8_t)(getHeight2()*2);
+	tm[4] = (uint8_t)(desiredHeight2*2);
+	tm[5] = (uint8_t)(Subsystem_Y.filteredwing2*2);
+
+	tm[6] = Subsystem_Y.wing1valve1isopenclosed + Subsystem_Y.wing1valve1opencmd*2 + Subsystem_Y.wing1valve1closecmd*4;
+	tm[6] = tm[6] + Subsystem_Y.wing1valve2isopenclosed*16 + Subsystem_Y.wing1valve2opencmd*32 + Subsystem_Y.wing1valve2closecmd*64;
+	tm[7]= Subsystem_Y.wing2valve1isopenclosed+ Subsystem_Y.wing2valve1opencmd*2 + Subsystem_Y.wing2valve1closecmd*4;
+	tm[7]= tm[7] + Subsystem_Y.wing2valve2isopenclosed*16 + Subsystem_Y.wing2valve2opencmd*32 + Subsystem_Y.wing2valve2closecmd*64;
 
 	return tm;
 
@@ -63,6 +66,17 @@ uint8_t* getTm(void)
 }
 void stateControl(void *parameters)
 {
+	boolean_T wing1valve1closecmdLast = false;
+	boolean_T wing1valve2closecmdLast = false;
+	boolean_T wing2valve1closecmdLast = false;
+	boolean_T wing2valve2closecmdLast = false;
+
+	boolean_T wing1valve1opencmdLast = false;
+	boolean_T wing1valve2opencmdLast = false;
+	boolean_T wing2valve1opencmdLast = false;
+	boolean_T wing2valve2opencmdLast = false;
+
+
 
 	xQueue1 = ( QueueHandle_t) parameters;
 	//closeDumpValve();
@@ -128,20 +142,57 @@ typedef struct {
 } ExtY_Subsystem_T;
 
 */
-		//This is for "filling" to INCREASE the sensor value
-		if (Subsystem_Y.wing1valve1opencmd == true) openFillValve(AXLE_1);
-		if (Subsystem_Y.wing1valve1closecmd == true) closeFillValve(AXLE_1);
+		//This is for "filling" to INCREASE  the sensor value
+		if (Subsystem_Y.wing1valve1opencmd == true && wing1valve1opencmdLast == false)
+		{
+			openFillValve(AXLE_1);
+			closeBleedValve(AXLE_1);
+		}
 
-		if (Subsystem_Y.wing1valve2opencmd == true) openBleedValve(AXLE_1);
-		if (Subsystem_Y.wing1valve2closecmd == true) closeBleedValve(AXLE_1);
+		if (Subsystem_Y.wing1valve1closecmd == true && wing1valve1closecmdLast == false)
+		{
+			closeFillValve(AXLE_1);
+		}
 
+		if (Subsystem_Y.wing1valve2opencmd == true && wing1valve2opencmdLast == false)
+		{
+			openBleedValve(AXLE_1);
+			closeFillValve(AXLE_1);
+		}
+		if (Subsystem_Y.wing1valve2closecmd == true && wing1valve2closecmdLast == false)
+		{
+			closeBleedValve(AXLE_1);
+		}
 
-		//This is for "Filling" to DECREASE the sensor value
-		if (Subsystem_Y.wing2valve2opencmd == true) openFillValve(AXLE_2);
-		if (Subsystem_Y.wing2valve2closecmd == true) closeFillValve(AXLE_2);
+		//This is for "Filling" to INCREASE the sensor value
+		if (Subsystem_Y.wing2valve1opencmd == true && wing2valve1opencmdLast ==false)
+		{
+			openFillValve(AXLE_2);
+			closeBleedValve(AXLE_2);
+		}
+		if (Subsystem_Y.wing2valve1closecmd == true && wing2valve1closecmdLast ==false)
+		{
+			closeFillValve(AXLE_2);
+		}
+		if (Subsystem_Y.wing2valve2opencmd == true && wing2valve2opencmdLast == false)
+		{
+			openBleedValve(AXLE_2);
+			closeFillValve(AXLE_2);
+		}
+		if (Subsystem_Y.wing2valve2closecmd == true && wing2valve2closecmdLast == false)
+		{
+			closeBleedValve(AXLE_2);
+		}
 
-		if (Subsystem_Y.wing2valve1opencmd == true) openBleedValve(AXLE_2);
-		if (Subsystem_Y.wing2valve1closecmd == true) closeBleedValve(AXLE_2);
+		wing1valve1closecmdLast=Subsystem_Y.wing1valve1closecmd;
+		wing1valve2closecmdLast=Subsystem_Y.wing1valve2closecmd;
+		wing2valve1closecmdLast=Subsystem_Y.wing2valve1closecmd;
+		wing2valve2closecmdLast=Subsystem_Y.wing2valve2closecmd;
+
+		wing1valve1opencmdLast = Subsystem_Y.wing1valve1opencmd;
+		wing1valve2opencmdLast = Subsystem_Y.wing1valve2opencmd;
+		wing2valve1opencmdLast = Subsystem_Y.wing2valve1opencmd;
+		wing2valve2opencmdLast = Subsystem_Y.wing2valve2opencmd;
 
 /*
 		switch(frontAxleState)
