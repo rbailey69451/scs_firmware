@@ -11,6 +11,7 @@
 #include "FreeRTOS.h"
 #include "flexcan_driver.h"
 #include "CAN2.h"
+#include "CAN1.h"
 #include "ECP_MASTER_DEFS.h"
 #include "canCom2.h"
 #include "pins_driver.h"
@@ -246,6 +247,10 @@ void CAN2_RecieveMessage(void * parameters)
 	canMessageType messageStruct;
 	flexcan_msgbuff_t recievedData;
 	const static flexcan_msgbuff_t emptyData = {0};
+
+	uint8_t	ii=0;
+
+	status_t result= STATUS_BUSY;
 /***************************************************
 *			Start CODE
 *
@@ -321,10 +326,37 @@ void CAN2_RecieveMessage(void * parameters)
 		else if(messageStruct.messageID == IMI_ID_00)
 		{
 			//valveCurrentStates[recievedData.data[0]+6].valveState = recievedData.data[1];
+			result = STATUS_BUSY;
+		    memcpy (&(trailer_height.data), &(recievedData.data), 8);
+			ii=0;
+			while((result == STATUS_BUSY) && (ii < 200))
+			{
+				result = 			FLEXCAN_DRV_Send(
+						CAN_INST_1,
+						STATUS2_TX_MB,
+						&CstatData4,
+						PROPB_16_ID,
+						(uint8_t*)&trailer_height.data);
+				ii=ii+1;
+			}
 		}
 		else if(messageStruct.messageID == IMI_ID_01)
 		{
-			valveCurrentStates[recievedData.data[0]+12].valveState = recievedData.data[1];
+			//valveCurrentStates[recievedData.data[0]+12].valveState = recievedData.data[1];
+			//
+			result = STATUS_BUSY;
+		    memcpy (&(epcTrailer_tm.data), &(recievedData.data), 8);
+			ii=0;
+			while((result == STATUS_BUSY) && (ii < 200))
+			{
+				result = 			FLEXCAN_DRV_Send(
+						CAN_INST_1,
+						STATUS2_TX_MB,
+						&CstatData4,
+						PROPB_17_ID,
+						(uint8_t*)&epcTrailer_tm.data);
+				ii=ii+1;
+			}
 		}
 		else if(messageStruct.messageID == IMI_ID_10 && WhoAmI == main_ecp)
 		{
