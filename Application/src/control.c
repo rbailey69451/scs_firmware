@@ -161,21 +161,21 @@ typedef struct {
 		}
 
 		//This is for "Filling" to INCREASE the sensor value
-		if (Subsystem_Y.wing2valve2opencmd == true && wing2valve2opencmdLast ==false)
+		if (Subsystem_Y.wing2valve1opencmd == true && wing2valve1opencmdLast ==false)
 		{
 			openFillValve(AXLE_2);
 			closeBleedValve(AXLE_2);
 		}
-		if (Subsystem_Y.wing2valve2closecmd == true && wing2valve2closecmdLast ==false)
+		if (Subsystem_Y.wing2valve1closecmd == true && wing2valve1closecmdLast ==false)
 		{
 			closeFillValve(AXLE_2);
 		}
-		if (Subsystem_Y.wing2valve1opencmd == true && wing2valve1opencmdLast == false)
+		if (Subsystem_Y.wing2valve2opencmd == true && wing2valve2opencmdLast == false)
 		{
 			openBleedValve(AXLE_2);
 			closeFillValve(AXLE_2);
 		}
-		if (Subsystem_Y.wing2valve1closecmd == true && wing2valve1closecmdLast == false)
+		if (Subsystem_Y.wing2valve2closecmd == true && wing2valve2closecmdLast == false)
 		{
 			closeBleedValve(AXLE_2);
 		}

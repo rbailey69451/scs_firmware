@@ -802,6 +802,24 @@ void CAN1_SendStatus(void * argument)
 					PROPB_14_ID,
 					(uint8_t*)&epc_c01.data);
 
+			uint8_t* tempTmptr = getTm();
+
+			memcpy (&(epc_tm.data), tempTmptr, 8);
+
+
+			result = STATUS_BUSY;
+			ii=0;
+			while((result == STATUS_BUSY) && (ii < 200))
+			{
+				result = 			FLEXCAN_DRV_Send(
+						CAN_INST_1,
+						STATUS2_TX_MB,
+						&statData4,
+						PROPB_15_ID,
+						(uint8_t*)&epc_tm.data);
+				ii=ii+1;
+			}
+
 #endif
 			/*
 

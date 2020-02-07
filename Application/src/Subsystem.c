@@ -8,7 +8,7 @@
  *
  * Model version                  : 1.3
  * Simulink Coder version         : 9.2 (R2019b) 18-Jul-2019
- * C/C++ source code generated on : Tue Feb  4 09:43:15 2020
+ * C/C++ source code generated on : Wed Feb  5 13:21:59 2020
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7
@@ -284,8 +284,11 @@ void Subsystem_step(void)
 
   /* End of Outputs for SubSystem: '<S8>/D Flip-Flop' */
 
-  /* S-Function (sdspbiquad): '<S3>/Filter' */
-  Subsystem_DW.Filter_TEMP_STATES_l[0] = (0.0F - -1.45284545F *
+  /* S-Function (sdspbiquad): '<S3>/Filter' incorporates:
+   *  Inport: '<Root>/wing2 position'
+   */
+  Subsystem_DW.Filter_TEMP_STATES_l[0] = (0.112120897F *
+    Subsystem_U.wing2position - -1.45284545F *
     Subsystem_DW.Filter_FILT_STATES_p[0]) - 0.638106406F *
     Subsystem_DW.Filter_FILT_STATES_p[1];
   Subsystem_DW.Filter_TEMP_STATES_l[1] = (((-0.347667575F *
