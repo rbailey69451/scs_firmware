@@ -21,6 +21,7 @@ uint8_t currentTruckSpeed;
 bool isHighSetting;
 
 uint8_t* getTm(void);
+uint8_t* getTm_elacm(void);
 
 void stateControl(void *parameters);
 

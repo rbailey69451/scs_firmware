@@ -109,7 +109,7 @@ void rtos_start( void )
     isotpInit();
     securityAccess_Init(); //Requires ConfigSettings
     UDS_DTC_Init();
-    FTM1_init();
+//    FTM1_init();
 /*
  * set up power mode initialization
  */

@@ -22,6 +22,7 @@ Sys_StateTypeDef rearAxleState = SUSP_MAINTAIN;
 #include "Subsystem.h"
 #include "rtwtypes.h"
 #include "zero_crossing_types.h"
+#include "ADC.h"
 
 
 QueueHandle_t xQueue1;
@@ -46,21 +47,43 @@ uint8_t* getTm(void)
 {
 	tm[0]= (uint8_t)(getHeight1()*2);
 	tm[1] = (uint8_t)(desiredHeight1*2);
-	tm[2] = (uint8_t)(Subsystem_Y.filteredwing1*2);
+//	tm[2] = (uint8_t)(Subsystem_Y.filteredwing1*2);
 
 	tm[3] = (uint8_t)(getHeight2()*2);
 	tm[4] = (uint8_t)(desiredHeight2*2);
-	tm[5] = (uint8_t)(Subsystem_Y.filteredwing2*2);
+//	tm[5] = (uint8_t)(Subsystem_Y.filteredwing2*2);
 
-	tm[6] = Subsystem_Y.wing1valve1isopenclosed + Subsystem_Y.wing1valve1opencmd*2 + Subsystem_Y.wing1valve1closecmd*4;
-	tm[6] = tm[6] + Subsystem_Y.wing1valve2isopenclosed*16 + Subsystem_Y.wing1valve2opencmd*32 + Subsystem_Y.wing1valve2closecmd*64;
-	tm[7]= Subsystem_Y.wing2valve1isopenclosed+ Subsystem_Y.wing2valve1opencmd*2 + Subsystem_Y.wing2valve1closecmd*4;
-	tm[7]= tm[7] + Subsystem_Y.wing2valve2isopenclosed*16 + Subsystem_Y.wing2valve2opencmd*32 + Subsystem_Y.wing2valve2closecmd*64;
+//	tm[6] = Subsystem_Y.wing1valve1isopenclosed + Subsystem_Y.wing1valve1opencmd*2 + Subsystem_Y.wing1valve1closecmd*4;
+//	tm[6] = tm[6] + Subsystem_Y.wing1valve2isopenclosed*16 + Subsystem_Y.wing1valve2opencmd*32 + Subsystem_Y.wing1valve2closecmd*64;
+//	tm[7]= Subsystem_Y.wing2valve1isopenclosed+ Subsystem_Y.wing2valve1opencmd*2 + Subsystem_Y.wing2valve1closecmd*4;
+//	tm[7]= tm[7] + Subsystem_Y.wing2valve2isopenclosed*16 + Subsystem_Y.wing2valve2opencmd*32 + Subsystem_Y.wing2valve2closecmd*64;
 
 	return tm;
 
 
 }
+
+uint8_t* getTm_elacm(void)
+{
+	tm[0]=(uint8_t) ((255.0/150.0)*desiredHeight1);
+	tm[1] = (uint8_t) (255.0/150.0)*desiredHeight2;
+	tm[2] = analogValues_elacm.INPUT3_ADC0;
+
+	tm[3] = analogValues_elacm.INPUT4_ADC0;
+	tm[4] = analogValues_elacm.INPUT5_ADC0;
+	tm[5] = analogValues_elacm.INPUT6_ADC0;
+
+//	tm[6] = Subsystem_Y.wing1valve1isopenclosed + Subsystem_Y.wing1valve1opencmd*2 + Subsystem_Y.wing1valve1closecmd*4;
+//	tm[6] = tm[6] + Subsystem_Y.wing1valve2isopenclosed*16 + Subsystem_Y.wing1valve2opencmd*32 + Subsystem_Y.wing1valve2closecmd*64;
+//	tm[7]= Subsystem_Y.wing2valve1isopenclosed+ Subsystem_Y.wing2valve1opencmd*2 + Subsystem_Y.wing2valve1closecmd*4;
+//	tm[7]= tm[7] + Subsystem_Y.wing2valve2isopenclosed*16 + Subsystem_Y.wing2valve2opencmd*32 + Subsystem_Y.wing2valve2closecmd*64;
+
+	return tm;
+
+
+}
+
+
 void stateControl(void *parameters)
 {
 	boolean_T wing1valve1closecmdLast = false;
@@ -100,183 +123,80 @@ void stateControl(void *parameters)
 /*
  External inputs (root inport signals with default storage)
 typedef struct {
-  real32_T wing1positioncommand;       /* '<Root>/wing1 position command'
-  real32_T wing1position;              /* '<Root>/wing1 position'
-  real32_T wing2positioncommand;       /* '<Root>/wing2 position command'
-  real32_T wing2position;              /* '<Root>/wing2 position'
+  real32_T pressure1command;            '<Root>/pressure1 command'
+  real32_T pressure1;                   '<Root>/pressure1'
+  real32_T pressure2command;            '<Root>/pressure2 command'
+  real32_T pressure2;                   '<Root>/pressure2'
 } ExtU_Subsystem_T;
+*/
 
  /* External inputs (root inport signals with default storage)
 extern ExtU_Subsystem_T Subsystem_U;
 */
 
-		Subsystem_U.wing1position = getHeight1();
-		Subsystem_U.wing1positioncommand = desiredHeight1;
+		Subsystem_U.pressure1 =  (150.0/255.0)*((float)analogValues_elacm.INPUT3_ADC0);
+		Subsystem_U.pressure1command = desiredHeight1;
 
-		Subsystem_U.wing2position = getHeight2();
-		Subsystem_U.wing2positioncommand = desiredHeight2;
+		Subsystem_U.pressure2 =  (150.0/255.0)*((float)analogValues_elacm.INPUT3_ADC0);
+		Subsystem_U.pressure2command = desiredHeight2;
 
 		Subsystem_step();
 
-/*
-		/* External outputs (root outports fed by signals with default storage)
-		extern ExtY_Subsystem_T Subsystem_Y;
 
-/* External outputs (root outports fed by signals with default storage)
-typedef struct {
-  boolean_T wing1valve1opencmd;        /* '<Root>/wing1 valve 1 open cmd'
-  boolean_T wing1valve1isopenclosed;/* '<Root>/wing1 valve 1 is open//closed'
-  boolean_T wing1valve1closecmd;       /* '<Root>/wing1valve 1 close cmd'
-  boolean_T wing1valve2opencmd;        /* '<Root>/wing1 valve 2 open cmd'
-  boolean_T wing1valve2isopenclosed;/* '<Root>/wing1 valve 2 is open//closed'
-  boolean_T wing1valve2closecmd;       /* '<Root>/wing1 valve 2 close cmd'
-  boolean_T wing2valve1opencmd;        /* '<Root>/wing2 valve 1 open cmd'
-  boolean_T wing2valve1isopenclosed;/* '<Root>/wing2 valve 1 is open//closed'
-  boolean_T wing2valve1closecmd;       /* '<Root>/wing2 valve 1 close cmd'
-  boolean_T wing2valve2opencmd;        /* '<Root>/wing2 valve 2 open cmd'
-  boolean_T wing2valve2isopenclosed;/* '<Root>/wing2 valve 2 is open//closed'
-  boolean_T wing2valve2closecmd;       /* '<Root>/wing2 valve 2 close cmd'
-} ExtY_Subsystem_T;
 
-*/
 		//This is for "filling" to INCREASE  the sensor value
-		if (Subsystem_Y.wing1valve1opencmd == true && wing1valve1opencmdLast == false)
+		if (Subsystem_Y.liftaxel1valve1opencmd == true && wing1valve1opencmdLast == false)
 		{
 			openFillValve(AXLE_1);
 			closeBleedValve(AXLE_1);
 		}
 
-		if (Subsystem_Y.wing1valve1closecmd == true && wing1valve1closecmdLast == false)
+		if (Subsystem_Y.liftaxel1valve1closecmd == true && wing1valve1closecmdLast == false)
 		{
 			closeFillValve(AXLE_1);
 		}
 
-		if (Subsystem_Y.wing1valve2opencmd == true && wing1valve2opencmdLast == false)
+		if (Subsystem_Y.liftaxel1valve2opencmd == true && wing1valve2opencmdLast == false)
 		{
 			openBleedValve(AXLE_1);
 			closeFillValve(AXLE_1);
 		}
-		if (Subsystem_Y.wing1valve2closecmd == true && wing1valve2closecmdLast == false)
+		if (Subsystem_Y.liftaxel1valve2closecmd == true && wing1valve2closecmdLast == false)
 		{
 			closeBleedValve(AXLE_1);
 		}
 
 		//This is for "Filling" to INCREASE the sensor value
-		if (Subsystem_Y.wing2valve1opencmd == true && wing2valve1opencmdLast ==false)
+		if (Subsystem_Y.liftaxel2valve1opencmd == true && wing2valve1opencmdLast ==false)
 		{
-			openFillValve(AXLE_2);
-			closeBleedValve(AXLE_2);
+//			openFillValve(AXLE_2);
+//			closeBleedValve(AXLE_2);
 		}
-		if (Subsystem_Y.wing2valve1closecmd == true && wing2valve1closecmdLast ==false)
+		if (Subsystem_Y.liftaxel2valve1closecmd == true && wing2valve1closecmdLast ==false)
 		{
-			closeFillValve(AXLE_2);
+//			closeFillValve(AXLE_2);
 		}
-		if (Subsystem_Y.wing2valve2opencmd == true && wing2valve2opencmdLast == false)
+		if (Subsystem_Y.liftaxel2valve2opencmd == true && wing2valve2opencmdLast == false)
 		{
-			openBleedValve(AXLE_2);
-			closeFillValve(AXLE_2);
+//			openBleedValve(AXLE_2);
+//			closeFillValve(AXLE_2);
 		}
-		if (Subsystem_Y.wing2valve2closecmd == true && wing2valve2closecmdLast == false)
+		if (Subsystem_Y.liftaxel2valve2closecmd == true && wing2valve2closecmdLast == false)
 		{
-			closeBleedValve(AXLE_2);
-		}
-
-		wing1valve1closecmdLast=Subsystem_Y.wing1valve1closecmd;
-		wing1valve2closecmdLast=Subsystem_Y.wing1valve2closecmd;
-		wing2valve1closecmdLast=Subsystem_Y.wing2valve1closecmd;
-		wing2valve2closecmdLast=Subsystem_Y.wing2valve2closecmd;
-
-		wing1valve1opencmdLast = Subsystem_Y.wing1valve1opencmd;
-		wing1valve2opencmdLast = Subsystem_Y.wing1valve2opencmd;
-		wing2valve1opencmdLast = Subsystem_Y.wing2valve1opencmd;
-		wing2valve2opencmdLast = Subsystem_Y.wing2valve2opencmd;
-
-/*
-		switch(frontAxleState)
-		{
-		case SUSP_RAISING:
-			if(frontHeight > desiredFrontHeight + DEADBAND)
-			{
-				//Turn off valve
-				closeFillValve(AXLE_1);
-				frontAxleState = SUSP_MAINTAIN;
-			}
-			break;
-		case SUSP_LOWERING:
-			if(frontHeight < desiredFrontHeight + DEADBAND)
-			{
-				//turn off valve
-				closeBleedValve(AXLE_1);
-				frontAxleState = SUSP_MAINTAIN;
-			}
-			break;
-		case SUSP_MAINTAIN:
-			//to high
-			if(frontHeight > (desiredFrontHeight+DEADBAND))
-			{
-				//bleed
-				openBleedValve(AXLE_1);
-				frontAxleState = SUSP_LOWERING;
-			}
-			//to low
-			else if (frontHeight < (desiredFrontHeight-DEADBAND))
-			{
-				//fill
-				openFillValve(AXLE_1);
-				frontAxleState = SUSP_RAISING;
-			}
-			break;
-		default:
-			break;
-
-		}
-		//The rear axle height sensor is inverted large value is lower ride
-		switch(rearAxleState)
-		{
-		case SUSP_RAISING:
-			if(rearHeight > desiredRearHeight)
-			{
-				//Turn off valve
-				closeFillValve(AXLE_2);
-				rearAxleState = SUSP_MAINTAIN;
-			}
-			break;
-		case SUSP_LOWERING:
-			if(rearHeight < desiredRearHeight)
-			{
-				//turn off valve
-				closeBleedValve(AXLE_2);
-				rearAxleState = SUSP_MAINTAIN;
-			}
-			break;
-		case SUSP_MAINTAIN:
-			//to high
-			if(rearHeight > (desiredRearHeight+DEADBAND))
-			{
-				//bleed
-				openBleedValve(AXLE_2);
-				rearAxleState = SUSP_LOWERING;
-			}
-			//to low
-			else if (rearHeight < (desiredRearHeight-DEADBAND))
-			{
-				//fill
-				openFillValve(AXLE_2);
-				rearAxleState = SUSP_RAISING;
-			}
-			break;
-		default:
-			break;
-
+//			closeBleedValve(AXLE_2);
 		}
 
-*/
+		wing1valve1closecmdLast=Subsystem_Y.liftaxel1valve1closecmd;
+		wing1valve2closecmdLast=Subsystem_Y.liftaxel1valve2closecmd;
+		wing2valve1closecmdLast=Subsystem_Y.liftaxel2valve1closecmd;
+		wing2valve2closecmdLast=Subsystem_Y.liftaxel2valve2closecmd;
 
+		wing1valve1opencmdLast = Subsystem_Y.liftaxel1valve1opencmd;
+		wing1valve2opencmdLast = Subsystem_Y.liftaxel1valve2opencmd;
+		wing2valve1opencmdLast = Subsystem_Y.liftaxel2valve1opencmd;
+		wing2valve2opencmdLast = Subsystem_Y.liftaxel2valve2opencmd;
 
-
-		//else run in calibrate mode?
-
-		vTaskDelay(100);
+		vTaskDelay(10);
 
 
 	}
@@ -322,11 +242,11 @@ void openFillValve(axle_ConTypeDef axle)
 	valveStartParam valveMessage;
 	if (axle == AXLE_1)
 		{
-			valveMessage.Valve = VALVE1; //this matchs the base
+			valveMessage.Valve = VALVE2; //this matchs the base
 		}
 		else
 		{
-			valveMessage.Valve = VALVE2; //this matchs the base
+			valveMessage.Valve = VALVE1; //this matchs the base
 		}
 	valveMessage.ValveDir = VALVE_OPEN;
 	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );
@@ -338,11 +258,11 @@ void closeFillValve(axle_ConTypeDef axle)
 	valveStartParam valveMessage;
 	if (axle == AXLE_1)
 		{
-			valveMessage.Valve = VALVE1; //this matchs the base
+			valveMessage.Valve = VALVE2; //this matchs the base
 		}
 		else
 		{
-			valveMessage.Valve = VALVE2; //this matchs the base
+			valveMessage.Valve = VALVE1; //this matchs the base
 		}
 	valveMessage.ValveDir = VALVE_CLOSED;
 	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );
@@ -353,7 +273,7 @@ void closeDumpValve(void)
 {
 	valveStartParam valveMessage;
 
-	valveMessage.Valve = VALVE3; //this matchs the base
+	valveMessage.Valve = VALVE6; //this matchs the base
 
 
 	valveMessage.ValveDir = VALVE_CLOSED;
@@ -365,7 +285,7 @@ void openDumpValve(void)
 {
 	valveStartParam valveMessage;
 
-	valveMessage.Valve = VALVE3; //this matchs the base
+	valveMessage.Valve = VALVE6; //this matchs the base
 
 	valveMessage.ValveDir = VALVE_OPEN;
 	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );

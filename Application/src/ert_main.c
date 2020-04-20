@@ -1,14 +1,11 @@
 /*
- * Trial License - for use to evaluate programs for possible purchase as
- * an end-user only.
- *
  * File: ert_main.c
  *
  * Code generated for Simulink model 'Subsystem'.
  *
- * Model version                  : 1.9
- * Simulink Coder version         : 9.2 (R2019b) 18-Jul-2019
- * C/C++ source code generated on : Tue Feb  4 05:22:35 2020
+ * Model version                  : 1.12
+ * Simulink Coder version         : 9.3 (R2020a) 18-Nov-2019
+ * C/C++ source code generated on : Mon Apr 20 13:28:10 2020
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7
@@ -52,7 +49,7 @@ void rt_OneStep(void)
   /* Re-enable timer or interrupt here */
   /* Set model inputs here */
 
-  /* Step the model for base rate */
+  /* Step the model */
   Subsystem_step();
 
   /* Get model outputs here */
@@ -81,7 +78,7 @@ int_T main(int_T argc, const char *argv[])
   Subsystem_initialize();
 
   /* Attach rt_OneStep to a timer or interrupt service routine with
-   * period 0.1 seconds (the model's base sample time) here.  The
+   * period 0.005 seconds (the model's base sample time) here.  The
    * call syntax for rt_OneStep is
    *
    *  rt_OneStep();

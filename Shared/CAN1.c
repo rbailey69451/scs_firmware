@@ -860,7 +860,7 @@ void CAN1_SendStatus(void * argument)
 			memcpy (&(epc_c02.data.data0_32bits.PROPB14.data_reg), &tempAngle1,4);
 			memcpy (&(epc_c02.data.data32_64bits.PROPB14.data_reg), &tempAngle2, 4);
 
-			uint8_t* tempTmptr = getTm();
+			uint8_t* tempTmptr = getTm_elacm();
 
 			memcpy (&(epc_tm.data), tempTmptr, 8);
 

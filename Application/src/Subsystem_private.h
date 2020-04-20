@@ -1,14 +1,11 @@
 /*
- * Trial License - for use to evaluate programs for possible purchase as
- * an end-user only.
- *
  * File: Subsystem_private.h
  *
  * Code generated for Simulink model 'Subsystem'.
  *
- * Model version                  : 1.9
- * Simulink Coder version         : 9.2 (R2019b) 18-Jul-2019
- * C/C++ source code generated on : Tue Feb  4 05:22:35 2020
+ * Model version                  : 1.12
+ * Simulink Coder version         : 9.3 (R2020a) 18-Nov-2019
+ * C/C++ source code generated on : Mon Apr 20 13:28:10 2020
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7
@@ -20,22 +17,6 @@
 #define RTW_HEADER_Subsystem_private_h_
 #include "rtwtypes.h"
 #include "zero_crossing_types.h"
-#include "Subsystem.h"
-
-extern void Subsystem_MovingAverage1_Init(DW_MovingAverage1_Subsystem_T *localDW);
-extern void Subsystem_MovingAverage1_Start(DW_MovingAverage1_Subsystem_T
-  *localDW);
-extern void Subsystem_MovingAverage1(real32_T rtu_0,
-  B_MovingAverage1_Subsystem_T *localB, DW_MovingAverage1_Subsystem_T *localDW);
-extern void Subsystem_wing1_Init(B_wing1_Subsystem_T *localB);
-extern void Subsystem_wing1(real32_T rtu_wing1positioncommand, real32_T
-  rtu_wing1position, boolean_T *rty_wing1valve1opencmd, boolean_T
-  *rty_wing1valve1isopenclosed, boolean_T *rty_wing1valve1closecmd, boolean_T
-  *rty_wing1valve2opencmd, boolean_T *rty_wing1valve2isopenclosed, boolean_T
-  *rty_wing1valve2closecmd, B_wing1_Subsystem_T *localB, DW_wing1_Subsystem_T
-  *localDW, ZCE_wing1_Subsystem_T *localZCE);
-extern void Subsystem_MovingAverage1_Term(DW_MovingAverage1_Subsystem_T *localDW);
-
 #endif                                 /* RTW_HEADER_Subsystem_private_h_ */
 
 /*

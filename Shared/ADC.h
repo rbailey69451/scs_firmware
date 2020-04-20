@@ -35,6 +35,18 @@ struct adcValues
 	uint32_t INPUT6_ADC1;
 };
 
+struct adcValues_elacm
+{
+	uint8_t INPUT1_ADC0;
+	uint8_t INPUT2_ADC0;
+	uint8_t INPUT3_ADC0;
+	uint8_t INPUT4_ADC0;
+	uint8_t INPUT5_ADC0;
+	uint8_t INPUT6_ADC0;
+};
+
+struct adcValues_elacm analogValues_elacm;
+
 typedef enum inputStateValue
 {
 	LOW,

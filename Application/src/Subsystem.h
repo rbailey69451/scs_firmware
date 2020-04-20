@@ -1,14 +1,11 @@
 /*
- * Trial License - for use to evaluate programs for possible purchase as
- * an end-user only.
- *
  * File: Subsystem.h
  *
  * Code generated for Simulink model 'Subsystem'.
  *
- * Model version                  : 1.9
- * Simulink Coder version         : 9.2 (R2019b) 18-Jul-2019
- * C/C++ source code generated on : Tue Feb  4 05:22:35 2020
+ * Model version                  : 1.12
+ * Simulink Coder version         : 9.3 (R2020a) 18-Nov-2019
+ * C/C++ source code generated on : Mon Apr 20 13:28:10 2020
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7
@@ -18,7 +15,6 @@
 
 #ifndef RTW_HEADER_Subsystem_h_
 #define RTW_HEADER_Subsystem_h_
-#include <string.h>
 #ifndef Subsystem_COMMON_INCLUDES_
 # define Subsystem_COMMON_INCLUDES_
 #include "rtwtypes.h"
@@ -36,122 +32,93 @@
 # define rtmSetErrorStatus(rtm, val)   ((rtm)->errorStatus = (val))
 #endif
 
-/* Block signals for system '<S1>/Moving Average1' */
+/* Block signals (default storage) */
 typedef struct {
-  real32_T MovingAverage1;             /* '<S1>/Moving Average1' */
-} B_MovingAverage1_Subsystem_T;
-
-/* Block states (default storage) for system '<S1>/Moving Average1' */
-typedef struct {
-  e_dsp_private_SlidingWindowAv_T gobj_0;/* '<S1>/Moving Average1' */
-  e_dsp_private_SlidingWindowAv_T gobj_1;/* '<S1>/Moving Average1' */
-  dsp_simulink_MovingAverage_Su_T obj; /* '<S1>/Moving Average1' */
-  boolean_T objisempty;                /* '<S1>/Moving Average1' */
-} DW_MovingAverage1_Subsystem_T;
-
-/* Block signals for system '<S1>/wing1' */
-typedef struct {
-  boolean_T Logic;                     /* '<S14>/Logic' */
+  boolean_T Logic;                     /* '<S25>/Logic' */
+  boolean_T Logic_j;                   /* '<S24>/Logic' */
+  boolean_T Logic_b;                   /* '<S23>/Logic' */
+  boolean_T Logic_p;                   /* '<S22>/Logic' */
+  boolean_T Logic_f;                   /* '<S14>/Logic' */
   boolean_T Logic_i;                   /* '<S13>/Logic' */
   boolean_T Logic_h;                   /* '<S12>/Logic' */
   boolean_T Logic_n;                   /* '<S11>/Logic' */
-} B_wing1_Subsystem_T;
-
-/* Block states (default storage) for system '<S1>/wing1' */
-typedef struct {
-  real32_T UD_DSTATE;                  /* '<S10>/UD' */
-  boolean_T UnitDelay3_DSTATE;         /* '<S2>/Unit Delay3' */
-  boolean_T UnitDelay1_DSTATE;         /* '<S2>/Unit Delay1' */
-  boolean_T UnitDelay5_DSTATE;         /* '<S2>/Unit Delay5' */
-  boolean_T UnitDelay2_DSTATE;         /* '<S2>/Unit Delay2' */
-  boolean_T TmpLatchAtDFlipFlopInport1_Prev;/* synthesized block */
-  boolean_T TmpLatchAtDFlipFlopInport1_Pr_m;/* synthesized block */
-  boolean_T TmpLatchAtDFlipFlopInport1_Pr_n;/* synthesized block */
-  boolean_T TmpLatchAtDFlipFlopInport1_Pr_a;/* synthesized block */
-  boolean_T DFlipFlop_MODE;            /* '<S9>/D Flip-Flop' */
-  boolean_T DFlipFlop_MODE_i;          /* '<S8>/D Flip-Flop' */
-  boolean_T DFlipFlop_MODE_m;          /* '<S7>/D Flip-Flop' */
-  boolean_T DFlipFlop_MODE_n;          /* '<S6>/D Flip-Flop' */
-} DW_wing1_Subsystem_T;
-
-/* Zero-crossing (trigger) state for system '<S1>/wing1' */
-typedef struct {
-  ZCSigState DFlipFlop_Trig_ZCE;       /* '<S9>/D Flip-Flop' */
-  ZCSigState DFlipFlop_Trig_ZCE_e;     /* '<S8>/D Flip-Flop' */
-  ZCSigState DFlipFlop_Trig_ZCE_h;     /* '<S7>/D Flip-Flop' */
-  ZCSigState DFlipFlop_Trig_ZCE_l;     /* '<S6>/D Flip-Flop' */
-} ZCE_wing1_Subsystem_T;
-
-/* Block signals (default storage) */
-typedef struct {
-  boolean_T D;                         /* '<S25>/D' */
-  boolean_T D_o;                       /* '<S24>/D' */
-  boolean_T D_a;                       /* '<S23>/D' */
-  boolean_T D_n;                       /* '<S22>/D' */
-  boolean_T D_i;                       /* '<S14>/D' */
-  boolean_T D_ih;                      /* '<S13>/D' */
-  boolean_T D_ns;                      /* '<S12>/D' */
-  boolean_T D_l;                       /* '<S11>/D' */
-  B_wing1_Subsystem_T wing2;           /* '<S1>/wing2' */
-  B_wing1_Subsystem_T wing1;           /* '<S1>/wing1' */
-  B_MovingAverage1_Subsystem_T MovingAverage;/* '<S1>/Moving Average1' */
-  B_MovingAverage1_Subsystem_T MovingAverage1;/* '<S1>/Moving Average1' */
 } B_Subsystem_T;
 
 /* Block states (default storage) for system '<Root>' */
 typedef struct {
-  DW_wing1_Subsystem_T wing2;          /* '<S1>/wing2' */
-  DW_wing1_Subsystem_T wing1;          /* '<S1>/wing1' */
-  DW_MovingAverage1_Subsystem_T MovingAverage;/* '<S1>/Moving Average1' */
-  DW_MovingAverage1_Subsystem_T MovingAverage1;/* '<S1>/Moving Average1' */
+  dsp_simulink_MovingAverage_Su_T obj; /* '<S2>/Moving Average' */
+  g_dsp_private_SlidingWindowAv_T gobj_1;/* '<S2>/Moving Average' */
+  g_dsp_private_SlidingWindowAv_T gobj_2;/* '<S2>/Moving Average' */
+  real32_T UD_DSTATE;                  /* '<S21>/UD' */
+  real32_T UD_DSTATE_g;                /* '<S10>/UD' */
+  boolean_T UnitDelay3_DSTATE;         /* '<S3>/Unit Delay3' */
+  boolean_T UnitDelay1_DSTATE;         /* '<S3>/Unit Delay1' */
+  boolean_T UnitDelay5_DSTATE;         /* '<S3>/Unit Delay5' */
+  boolean_T UnitDelay2_DSTATE;         /* '<S3>/Unit Delay2' */
+  boolean_T UnitDelay3_DSTATE_j;       /* '<S2>/Unit Delay3' */
+  boolean_T UnitDelay1_DSTATE_g;       /* '<S2>/Unit Delay1' */
+  boolean_T UnitDelay5_DSTATE_j;       /* '<S2>/Unit Delay5' */
+  boolean_T UnitDelay2_DSTATE_a;       /* '<S2>/Unit Delay2' */
+  boolean_T TmpLatchAtDFlipFlopInport1_Pr_c;/* synthesized block */
+  boolean_T TmpLatchAtDFlipFlopInport1_Pr_a;/* synthesized block */
+  boolean_T TmpLatchAtDFlipFlopInport1_P_mh;/* synthesized block */
+  boolean_T TmpLatchAtDFlipFlopInport1_P_a4;/* synthesized block */
+  boolean_T objisempty;                /* '<S2>/Moving Average' */
+  boolean_T DFlipFlop_MODE;            /* '<S20>/D Flip-Flop' */
+  boolean_T DFlipFlop_MODE_n;          /* '<S19>/D Flip-Flop' */
+  boolean_T DFlipFlop_MODE_f;          /* '<S18>/D Flip-Flop' */
+  boolean_T DFlipFlop_MODE_m;          /* '<S17>/D Flip-Flop' */
+  boolean_T DFlipFlop_MODE_a;          /* '<S9>/D Flip-Flop' */
+  boolean_T DFlipFlop_MODE_i;          /* '<S8>/D Flip-Flop' */
+  boolean_T DFlipFlop_MODE_mo;         /* '<S7>/D Flip-Flop' */
+  boolean_T DFlipFlop_MODE_nq;         /* '<S6>/D Flip-Flop' */
 } DW_Subsystem_T;
 
 /* Zero-crossing (trigger) state */
 typedef struct {
-  ZCE_wing1_Subsystem_T wing2;         /* '<S1>/wing2' */
-  ZCE_wing1_Subsystem_T wing1;         /* '<S1>/wing1' */
+  ZCSigState DFlipFlop_Trig_ZCE;       /* '<S20>/D Flip-Flop' */
+  ZCSigState DFlipFlop_Trig_ZCE_k;     /* '<S19>/D Flip-Flop' */
+  ZCSigState DFlipFlop_Trig_ZCE_o;     /* '<S18>/D Flip-Flop' */
+  ZCSigState DFlipFlop_Trig_ZCE_g;     /* '<S17>/D Flip-Flop' */
+  ZCSigState DFlipFlop_Trig_ZCE_kj;    /* '<S9>/D Flip-Flop' */
+  ZCSigState DFlipFlop_Trig_ZCE_e;     /* '<S8>/D Flip-Flop' */
+  ZCSigState DFlipFlop_Trig_ZCE_h;     /* '<S7>/D Flip-Flop' */
+  ZCSigState DFlipFlop_Trig_ZCE_l;     /* '<S6>/D Flip-Flop' */
 } PrevZCX_Subsystem_T;
 
 /* External inputs (root inport signals with default storage) */
 typedef struct {
-  real32_T wing1positioncommand;       /* '<Root>/wing1 position command' */
-  real32_T wing1position;              /* '<Root>/wing1 position' */
-  real32_T wing2positioncommand;       /* '<Root>/wing2 position command' */
-  real32_T wing2position;              /* '<Root>/wing2 position' */
+  real32_T pressure1command;           /* '<Root>/pressure1 command' */
+  real32_T pressure1;                  /* '<Root>/pressure1' */
+  real32_T pressure2command;           /* '<Root>/pressure2 command' */
+  real32_T pressure2;                  /* '<Root>/pressure2' */
 } ExtU_Subsystem_T;
 
 /* External outputs (root outports fed by signals with default storage) */
 typedef struct {
-  boolean_T wing1valve1opencmd;        /* '<Root>/wing1 valve 1 open cmd' */
-  boolean_T wing1valve1isopenclosed;/* '<Root>/wing1 valve 1 is open//closed' */
-  boolean_T wing1valve1closecmd;       /* '<Root>/wing1valve 1 close cmd' */
-  boolean_T wing1valve2opencmd;        /* '<Root>/wing1 valve 2 open cmd' */
-  boolean_T wing1valve2isopenclosed;/* '<Root>/wing1 valve 2 is open//closed' */
-  boolean_T wing1valve2closecmd;       /* '<Root>/wing1 valve 2 close cmd' */
-  boolean_T wing2valve1opencmd;        /* '<Root>/wing2 valve 1 open cmd' */
-  boolean_T wing2valve1isopenclosed;/* '<Root>/wing2 valve 1 is open//closed' */
-  boolean_T wing2valve1closecmd;       /* '<Root>/wing2 valve 1 close cmd' */
-  boolean_T wing2valve2opencmd;        /* '<Root>/wing2 valve 2 open cmd' */
-  boolean_T wing2valve2isopenclosed;/* '<Root>/wing2 valve 2 is open//closed' */
-  boolean_T wing2valve2closecmd;       /* '<Root>/wing2 valve 2 close cmd' */
-  real32_T filteredwing1;              /* '<Root>/filteredwing1' */
-  real32_T filteredwing2;              /* '<Root>/filteredwing2' */
+  boolean_T liftaxel1valve1opencmd;    /* '<Root>/liftaxel1 valve 1 open cmd' */
+  boolean_T liftaxel1valve1isopenclosed;
+                                /* '<Root>/liftaxel1 valve 1 is open//closed' */
+  boolean_T liftaxel1valve1closecmd;  /* '<Root>/liftaxel1 valve 1 close cmd' */
+  boolean_T liftaxel1valve2opencmd;    /* '<Root>/liftaxel1 valve 2 open cmd' */
+  boolean_T liftaxel1valve2isopenclosed;
+                                /* '<Root>/liftaxel1 valve 2 is open//closed' */
+  boolean_T liftaxel1valve2closecmd;  /* '<Root>/liftaxel1 valve 2 close cmd' */
+  boolean_T liftaxel2valve1opencmd;    /* '<Root>/liftaxel2 valve 1 open cmd' */
+  boolean_T liftaxel2valve1isopenclosed;
+                                /* '<Root>/liftaxel2 valve 1 is open//closed' */
+  boolean_T liftaxel2valve1closecmd;  /* '<Root>/liftaxel2 valve 1 close cmd' */
+  boolean_T liftaxel2valve2opencmd;    /* '<Root>/liftaxel2 valve 2 open cmd' */
+  boolean_T liftaxel2valve2isopenclosed;
+                                /* '<Root>/liftaxel2 valve 2 is open//closed' */
+  boolean_T liftaxel2valve2closecmd;  /* '<Root>/liftaxel2 valve 2 close cmd' */
+  real32_T filteredliftaxel1;          /* '<Root>/filteredliftaxel1' */
+  real32_T filteredliftaxel2;          /* '<Root>/filteredliftaxel2' */
 } ExtY_Subsystem_T;
 
 /* Real-time Model Data Structure */
 struct tag_RTM_Subsystem_T {
   const char_T * volatile errorStatus;
-
-  /*
-   * Timing:
-   * The following substructure contains information regarding
-   * the timing information for the model.
-   */
-  struct {
-    struct {
-      uint8_T TID[2];
-    } TaskCounters;
-  } Timing;
 };
 
 /* Block signals (default storage) */
@@ -159,6 +126,9 @@ extern B_Subsystem_T Subsystem_B;
 
 /* Block states (default storage) */
 extern DW_Subsystem_T Subsystem_DW;
+
+/* Zero-crossing (trigger) state */
+extern PrevZCX_Subsystem_T Subsystem_PrevZCX;
 
 /* External inputs (root inport signals with default storage) */
 extern ExtU_Subsystem_T Subsystem_U;
@@ -207,37 +177,37 @@ extern RT_MODEL_Subsystem_T *const Subsystem_M;
  * MATLAB hilite_system command to trace the generated code back
  * to the parent model.  For example,
  *
- * hilite_system('sms/Subsystem')    - opens subsystem sms/Subsystem
- * hilite_system('sms/Subsystem/Kp') - opens and selects block Kp
+ * hilite_system('elacm/Subsystem')    - opens subsystem elacm/Subsystem
+ * hilite_system('elacm/Subsystem/Kp') - opens and selects block Kp
  *
  * Here is the system hierarchy for this model
  *
- * '<Root>' : 'sms'
- * '<S1>'   : 'sms/Subsystem'
- * '<S2>'   : 'sms/Subsystem/wing1'
- * '<S3>'   : 'sms/Subsystem/wing2'
- * '<S4>'   : 'sms/Subsystem/wing1/Compare To Constant'
- * '<S5>'   : 'sms/Subsystem/wing1/Compare To Constant1'
- * '<S6>'   : 'sms/Subsystem/wing1/D Flip-Flop'
- * '<S7>'   : 'sms/Subsystem/wing1/D Flip-Flop1'
- * '<S8>'   : 'sms/Subsystem/wing1/D Flip-Flop2'
- * '<S9>'   : 'sms/Subsystem/wing1/D Flip-Flop3'
- * '<S10>'  : 'sms/Subsystem/wing1/Discrete Derivative'
- * '<S11>'  : 'sms/Subsystem/wing1/D Flip-Flop/D Flip-Flop'
- * '<S12>'  : 'sms/Subsystem/wing1/D Flip-Flop1/D Flip-Flop'
- * '<S13>'  : 'sms/Subsystem/wing1/D Flip-Flop2/D Flip-Flop'
- * '<S14>'  : 'sms/Subsystem/wing1/D Flip-Flop3/D Flip-Flop'
- * '<S15>'  : 'sms/Subsystem/wing2/Compare To Constant'
- * '<S16>'  : 'sms/Subsystem/wing2/Compare To Constant1'
- * '<S17>'  : 'sms/Subsystem/wing2/D Flip-Flop'
- * '<S18>'  : 'sms/Subsystem/wing2/D Flip-Flop1'
- * '<S19>'  : 'sms/Subsystem/wing2/D Flip-Flop2'
- * '<S20>'  : 'sms/Subsystem/wing2/D Flip-Flop3'
- * '<S21>'  : 'sms/Subsystem/wing2/Discrete Derivative'
- * '<S22>'  : 'sms/Subsystem/wing2/D Flip-Flop/D Flip-Flop'
- * '<S23>'  : 'sms/Subsystem/wing2/D Flip-Flop1/D Flip-Flop'
- * '<S24>'  : 'sms/Subsystem/wing2/D Flip-Flop2/D Flip-Flop'
- * '<S25>'  : 'sms/Subsystem/wing2/D Flip-Flop3/D Flip-Flop'
+ * '<Root>' : 'elacm'
+ * '<S1>'   : 'elacm/Subsystem'
+ * '<S2>'   : 'elacm/Subsystem/liftaxel1'
+ * '<S3>'   : 'elacm/Subsystem/liftaxel2'
+ * '<S4>'   : 'elacm/Subsystem/liftaxel1/Compare To Constant'
+ * '<S5>'   : 'elacm/Subsystem/liftaxel1/Compare To Constant1'
+ * '<S6>'   : 'elacm/Subsystem/liftaxel1/D Flip-Flop'
+ * '<S7>'   : 'elacm/Subsystem/liftaxel1/D Flip-Flop1'
+ * '<S8>'   : 'elacm/Subsystem/liftaxel1/D Flip-Flop2'
+ * '<S9>'   : 'elacm/Subsystem/liftaxel1/D Flip-Flop3'
+ * '<S10>'  : 'elacm/Subsystem/liftaxel1/Discrete Derivative'
+ * '<S11>'  : 'elacm/Subsystem/liftaxel1/D Flip-Flop/D Flip-Flop'
+ * '<S12>'  : 'elacm/Subsystem/liftaxel1/D Flip-Flop1/D Flip-Flop'
+ * '<S13>'  : 'elacm/Subsystem/liftaxel1/D Flip-Flop2/D Flip-Flop'
+ * '<S14>'  : 'elacm/Subsystem/liftaxel1/D Flip-Flop3/D Flip-Flop'
+ * '<S15>'  : 'elacm/Subsystem/liftaxel2/Compare To Constant'
+ * '<S16>'  : 'elacm/Subsystem/liftaxel2/Compare To Constant1'
+ * '<S17>'  : 'elacm/Subsystem/liftaxel2/D Flip-Flop'
+ * '<S18>'  : 'elacm/Subsystem/liftaxel2/D Flip-Flop1'
+ * '<S19>'  : 'elacm/Subsystem/liftaxel2/D Flip-Flop2'
+ * '<S20>'  : 'elacm/Subsystem/liftaxel2/D Flip-Flop3'
+ * '<S21>'  : 'elacm/Subsystem/liftaxel2/Discrete Derivative'
+ * '<S22>'  : 'elacm/Subsystem/liftaxel2/D Flip-Flop/D Flip-Flop'
+ * '<S23>'  : 'elacm/Subsystem/liftaxel2/D Flip-Flop1/D Flip-Flop'
+ * '<S24>'  : 'elacm/Subsystem/liftaxel2/D Flip-Flop2/D Flip-Flop'
+ * '<S25>'  : 'elacm/Subsystem/liftaxel2/D Flip-Flop3/D Flip-Flop'
  */
 #endif                                 /* RTW_HEADER_Subsystem_h_ */
 

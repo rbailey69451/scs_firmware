@@ -287,27 +287,32 @@ void read_adc_chx(void)
 	analogValues.INPUT1_ADC0 = (uint32_t)((5000*(ADC0->R[2]))/0xFFF);
 	analogValues.INPUT1_ADC1 = (uint32_t)((5000*(ADC1->R[2]))/0xFFF);
 	inputStates.input_1 = adcToDiscrete(analogValues.INPUT1_ADC0,analogValues.INPUT1_ADC1, INPUT1);
+	analogValues_elacm.INPUT1_ADC0 = (uint8_t)((ADC0->R[2]) >> 4);
 
 	analogValues.INPUT2_ADC0 = (uint32_t)((5000*(ADC0->R[3]))/0xFFF);
 	analogValues.INPUT2_ADC1 = (uint32_t)((5000*(ADC1->R[3]))/0xFFF);
 	inputStates.input_2 = adcToDiscrete(analogValues.INPUT2_ADC0,analogValues.INPUT2_ADC1, INPUT2);
+	analogValues_elacm.INPUT2_ADC0 = (uint8_t)((ADC0->R[3]) >> 4);
 
 	analogValues.INPUT3_ADC0 = (uint32_t)((5000*(ADC0->R[4]))/0xFFF);
 	analogValues.INPUT3_ADC1 = (uint32_t)((5000*(ADC1->R[4]))/0xFFF);
 	inputStates.input_3 = adcToDiscrete(analogValues.INPUT3_ADC0,analogValues.INPUT3_ADC1, INPUT3);
+	analogValues_elacm.INPUT3_ADC0 = (uint8_t)((ADC0->R[4]) >> 4);
 
 	analogValues.INPUT4_ADC0 = (uint32_t)((5000*(ADC0->R[5]))/0xFFF);
 	analogValues.INPUT4_ADC1 = (uint32_t)((5000*(ADC1->R[5]))/0xFFF);
 	inputStates.input_4 = adcToDiscrete(analogValues.INPUT4_ADC0,analogValues.INPUT4_ADC1, INPUT4);
+	analogValues_elacm.INPUT4_ADC0 = (uint8_t)((ADC0->R[5]) >> 4);
 
 	analogValues.INPUT5_ADC0 = (uint32_t)((5000*(ADC0->R[6]))/0xFFF);
 	analogValues.INPUT5_ADC1 = (uint32_t)((5000*(ADC1->R[6]))/0xFFF);
 	inputStates.input_5 = adcToDiscrete(analogValues.INPUT5_ADC0,analogValues.INPUT5_ADC1, INPUT5);
+	analogValues_elacm.INPUT5_ADC0 = (uint8_t)((ADC0->R[6]) >> 4);
 
 	analogValues.INPUT6_ADC0 = (uint32_t)((5000*(ADC0->R[7]))/0xFFF);
 	analogValues.INPUT6_ADC1 = (uint32_t)((5000*(ADC1->R[7]))/0xFFF);
 	inputStates.input_6 = adcToDiscrete(analogValues.INPUT6_ADC0,analogValues.INPUT6_ADC1, INPUT6);
-
+	analogValues_elacm.INPUT6_ADC0 = (uint8_t)((ADC0->R[7]) >> 4);
 
 }
 

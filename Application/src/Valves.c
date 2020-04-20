@@ -476,6 +476,7 @@ uint32_t valveCurrentAverage (void)
 bool valveTest(void)
 {
 	bool safeToDriveValve = true;
+	return safeToDriveValve;
 	//Set PWM to a Safely short setting
 	turnOffPWM();
 	FTM_DRV_SetChnCountVal(FTM0, 0, 500);
