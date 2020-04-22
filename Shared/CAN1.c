@@ -93,6 +93,7 @@ uint16_t	dtc_odometer;
 uint8_t		ing_switch_status, ing_switch_status_last;
 
 float highHeight1, lowHeight1, highHeight2, lowHeight2;
+float pressure1_cmd,pressure2_cmd;
 uint8_t Wing1DesiredAngle, Wing2DesiredAngle;
 
 
@@ -424,6 +425,12 @@ void CAN1_Rec_Init(void)
 			{
 					.isRemoteFrame = 0U,
 					.isExtendedFrame = true,
+					.id = ELACM_CMD
+			},
+
+			{
+					.isRemoteFrame = 0U,
+					.isExtendedFrame = true,
 					.id = NM_ECP_RX_ID
 			},
 			{
@@ -500,6 +507,14 @@ void CAN1_RecieveMessage(void * parameters)
 		memcpy (&messageStruct.data,&recievedData.data,8);
 		beenhere1++;
 		bitFieldValue = 0;
+
+
+		if(messageStruct.messageID == ELACM_CMD )
+		{
+			pressure1_cmd = (150.0/255.0)*((float)messageStruct.data.data0_32bits.elacm.values.pressure1_cmd);
+			pressure2_cmd = (150.0/255.0)*((float)messageStruct.data.data0_32bits.elacm.values.pressure2_cmd);
+			setDesiredHeight(pressure1_cmd, pressure2_cmd );
+		}
 
 
 		if(messageStruct.messageID == CCSV_ID )
@@ -755,10 +770,6 @@ void initVEPS()
 	float heightMap[HEIGHT_MAP_SIZE];
 	ConfigSettings_GetHeightMap(heightMap);
 	setHighAndLowHeights(heightMap);
-
-
-
-
 
 }
 

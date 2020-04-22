@@ -78,6 +78,7 @@
 // can stuff for legacy stuff - remove before flight
 #define SCA_C2			0x10FF0021
 #define ECP_CAL			0x18FFFF0F
+#define ELACM_CMD		0x18FFFF0E
 
 #define IMI_test_ID		0x12345678					/*Test message for sleep testing*/
 #define IMI_stest_ID	0x18FFEEDA					/*Test message for sleep testing*/

@@ -126,6 +126,30 @@ typedef union
 	uint32_t data_reg;
 } ecp_cal_message_32_64;
 
+/*
+ * define for the elacm command message
+ */
+typedef union
+{
+	struct
+	{
+		uint32_t pressure1_cmd : 8;
+		uint32_t pressure2_cmd : 8;
+		uint32_t unknown4 : 16;
+	}values;
+	uint32_t data_reg;
+}ELACM_0_32;
+typedef union
+{
+	struct
+	{
+		uint32_t unknown5 : 8;
+		uint32_t unknown6 : 8;
+		uint32_t unknown7 : 8;
+		uint32_t unknown8 : 8;
+	}values;
+	uint32_t data_reg;
+}ELACM_32_64;
 
 /*
  * define for the J1939 message CCVS
@@ -534,6 +558,7 @@ typedef struct
 		//each part of the data is a union of types, only 1 type can be stored
 		union
 		{
+			ELACM_0_32 elacm;
 			ecp_cal_message_0_32 ecp_cal;
 			sca_c2_message_0_32 sca_c2;
 			ecpcan1_message_0_32 ecpcan1;
@@ -550,6 +575,7 @@ typedef struct
 		} data0_32bits; //stores bits 0 - 32
 		union
 		{
+			ELACM_32_64 elacm;
 			ecp_cal_message_32_64 ecp_cal;
 			sca_c2_message_32_64 sca_c2;
 			ecpcan1_message_32_64 ecpcan1;

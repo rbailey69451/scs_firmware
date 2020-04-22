@@ -3,9 +3,9 @@
  *
  * Code generated for Simulink model 'Subsystem'.
  *
- * Model version                  : 1.12
+ * Model version                  : 1.15
  * Simulink Coder version         : 9.3 (R2020a) 18-Nov-2019
- * C/C++ source code generated on : Mon Apr 20 13:28:10 2020
+ * C/C++ source code generated on : Tue Apr 21 13:15:21 2020
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7
@@ -68,13 +68,10 @@ static void matlabCodegenHandle_matlabCodeg(dsp_simulink_MovingAverage_Su_T *obj
 /* Model step function */
 void Subsystem_step(void)
 {
-  real32_T cumRevIndex;
   real32_T csum;
-  real32_T csumrev[3];
-  real32_T z;
+  real32_T csumrev;
   boolean_T rtb_Compare_p;
   boolean_T rtb_LogicalOperator2_b;
-  int32_T z_tmp;
 
   /* Outputs for Atomic SubSystem: '<S1>/liftaxel1' */
   /* MATLABSystem: '<S2>/Moving Average' incorporates:
@@ -88,53 +85,33 @@ void Subsystem_step(void)
     Subsystem_DW.obj.pStatistic->isSetupComplete = false;
     Subsystem_DW.obj.pStatistic->isInitialized = 1;
     Subsystem_DW.obj.pStatistic->pCumSum = 0.0F;
+    Subsystem_DW.obj.pStatistic->pCumSumRev = 0.0F;
     Subsystem_DW.obj.pStatistic->pCumRevIndex = 1.0F;
     Subsystem_DW.obj.pStatistic->isSetupComplete = true;
     Subsystem_DW.obj.pStatistic->pCumSum = 0.0F;
-    Subsystem_DW.obj.pStatistic->pCumSumRev[0] = 0.0F;
-    Subsystem_DW.obj.pStatistic->pCumSumRev[0] = 0.0F;
-    Subsystem_DW.obj.pStatistic->pCumSumRev[1] = 0.0F;
-    Subsystem_DW.obj.pStatistic->pCumSumRev[1] = 0.0F;
-    Subsystem_DW.obj.pStatistic->pCumSumRev[2] = 0.0F;
-    Subsystem_DW.obj.pStatistic->pCumSumRev[2] = 0.0F;
+    Subsystem_DW.obj.pStatistic->pCumSumRev = 0.0F;
     Subsystem_DW.obj.pStatistic->pCumRevIndex = 1.0F;
   }
 
-  cumRevIndex = Subsystem_DW.obj.pStatistic->pCumRevIndex;
   csum = Subsystem_DW.obj.pStatistic->pCumSum;
-  csumrev[0] = Subsystem_DW.obj.pStatistic->pCumSumRev[0];
-  csumrev[1] = Subsystem_DW.obj.pStatistic->pCumSumRev[1];
-  csumrev[2] = Subsystem_DW.obj.pStatistic->pCumSumRev[2];
+  csumrev = Subsystem_DW.obj.pStatistic->pCumSumRev;
   csum += Subsystem_U.pressure1;
-  z_tmp = (int32_T)cumRevIndex - 1;
-  z = csumrev[z_tmp] + csum;
-  csumrev[z_tmp] = Subsystem_U.pressure1;
-  if (cumRevIndex != 3.0F) {
-    cumRevIndex++;
-  } else {
-    cumRevIndex = 1.0F;
-    csum = 0.0F;
-    csumrev[1] += csumrev[2];
-    csumrev[0] += csumrev[1];
-  }
+  Subsystem_DW.obj.pStatistic->pCumSum = 0.0F;
+  Subsystem_DW.obj.pStatistic->pCumSumRev = Subsystem_U.pressure1;
+  Subsystem_DW.obj.pStatistic->pCumRevIndex = 1.0F;
+  csumrev = (csum + csumrev) / 2.0F;
 
-  Subsystem_DW.obj.pStatistic->pCumSum = csum;
-  Subsystem_DW.obj.pStatistic->pCumSumRev[0] = csumrev[0];
-  Subsystem_DW.obj.pStatistic->pCumSumRev[1] = csumrev[1];
-  Subsystem_DW.obj.pStatistic->pCumSumRev[2] = csumrev[2];
-  Subsystem_DW.obj.pStatistic->pCumRevIndex = cumRevIndex;
+  /* End of MATLABSystem: '<S2>/Moving Average' */
 
-  /* SampleTimeMath: '<S10>/TSamp' incorporates:
-   *  MATLABSystem: '<S2>/Moving Average'
+  /* SampleTimeMath: '<S10>/TSamp'
    *
    * About '<S10>/TSamp':
    *  y = u * K where K = 1 / ( w * Ts )
    */
-  csum = z / 4.0F * 200.0F;
+  csum = csumrev * 100.0F;
 
   /* Sum: '<S2>/Add' incorporates:
    *  Gain: '<S2>/Gain'
-   *  Inport: '<Root>/pressure1'
    *  Inport: '<Root>/pressure1 command'
    *  Sum: '<S10>/Diff'
    *  UnitDelay: '<S10>/UD'
@@ -147,13 +124,13 @@ void Subsystem_step(void)
    *
    *  Store in Global RAM
    */
-  cumRevIndex = (Subsystem_U.pressure1command - Subsystem_U.pressure1) - (csum -
-    Subsystem_DW.UD_DSTATE_g) * 0.0F;
+  csumrev = (Subsystem_U.pressure1command - csumrev) - (csum -
+    Subsystem_DW.UD_DSTATE_g) * 0.025F;
 
   /* RelationalOperator: '<S4>/Compare' incorporates:
    *  Constant: '<S4>/Constant'
    */
-  rtb_Compare_p = (cumRevIndex > 0.5F);
+  rtb_Compare_p = (csumrev > 2.0F);
 
   /* Logic: '<S2>/Logical Operator2' */
   rtb_LogicalOperator2_b = !rtb_Compare_p;
@@ -247,7 +224,7 @@ void Subsystem_step(void)
   /* RelationalOperator: '<S5>/Compare' incorporates:
    *  Constant: '<S5>/Constant'
    */
-  rtb_Compare_p = (cumRevIndex < -0.5F);
+  rtb_Compare_p = (csumrev < -2.0F);
 
   /* Logic: '<S2>/Logical Operator4' */
   rtb_LogicalOperator2_b = !rtb_Compare_p;
@@ -373,7 +350,7 @@ void Subsystem_step(void)
    * About '<S21>/TSamp':
    *  y = u * K where K = 1 / ( w * Ts )
    */
-  csum = Subsystem_U.pressure2 * 200.0F;
+  csum = Subsystem_U.pressure2 * 100.0F;
 
   /* Sum: '<S3>/Add' incorporates:
    *  Gain: '<S3>/Gain'
@@ -390,13 +367,13 @@ void Subsystem_step(void)
    *
    *  Store in Global RAM
    */
-  cumRevIndex = (Subsystem_U.pressure2command - Subsystem_U.pressure2) - (csum -
+  csumrev = (Subsystem_U.pressure2command - Subsystem_U.pressure2) - (csum -
     Subsystem_DW.UD_DSTATE) * 0.5F;
 
   /* RelationalOperator: '<S15>/Compare' incorporates:
    *  Constant: '<S15>/Constant'
    */
-  rtb_Compare_p = (cumRevIndex > 0.25F);
+  rtb_Compare_p = (csumrev > 0.25F);
 
   /* Logic: '<S3>/Logical Operator2' */
   rtb_LogicalOperator2_b = !rtb_Compare_p;
@@ -490,7 +467,7 @@ void Subsystem_step(void)
   /* RelationalOperator: '<S16>/Compare' incorporates:
    *  Constant: '<S16>/Constant'
    */
-  rtb_Compare_p = (cumRevIndex < -0.25F);
+  rtb_Compare_p = (csumrev < -0.25F);
 
   /* Logic: '<S3>/Logical Operator4' */
   rtb_LogicalOperator2_b = !rtb_Compare_p;
@@ -670,9 +647,7 @@ void Subsystem_initialize(void)
   /* InitializeConditions for MATLABSystem: '<S2>/Moving Average' */
   if (Subsystem_DW.obj.pStatistic->isInitialized == 1) {
     Subsystem_DW.obj.pStatistic->pCumSum = 0.0F;
-    Subsystem_DW.obj.pStatistic->pCumSumRev[0] = 0.0F;
-    Subsystem_DW.obj.pStatistic->pCumSumRev[1] = 0.0F;
-    Subsystem_DW.obj.pStatistic->pCumSumRev[2] = 0.0F;
+    Subsystem_DW.obj.pStatistic->pCumSumRev = 0.0F;
     Subsystem_DW.obj.pStatistic->pCumRevIndex = 1.0F;
   }
 

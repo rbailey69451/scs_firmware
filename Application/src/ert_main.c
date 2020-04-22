@@ -3,9 +3,9 @@
  *
  * Code generated for Simulink model 'Subsystem'.
  *
- * Model version                  : 1.12
+ * Model version                  : 1.15
  * Simulink Coder version         : 9.3 (R2020a) 18-Nov-2019
- * C/C++ source code generated on : Mon Apr 20 13:28:10 2020
+ * C/C++ source code generated on : Tue Apr 21 13:15:21 2020
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7
@@ -78,7 +78,7 @@ int_T main(int_T argc, const char *argv[])
   Subsystem_initialize();
 
   /* Attach rt_OneStep to a timer or interrupt service routine with
-   * period 0.005 seconds (the model's base sample time) here.  The
+   * period 0.01 seconds (the model's base sample time) here.  The
    * call syntax for rt_OneStep is
    *
    *  rt_OneStep();

@@ -3,9 +3,9 @@
  *
  * Code generated for Simulink model 'Subsystem'.
  *
- * Model version                  : 1.12
+ * Model version                  : 1.15
  * Simulink Coder version         : 9.3 (R2020a) 18-Nov-2019
- * C/C++ source code generated on : Mon Apr 20 13:28:10 2020
+ * C/C++ source code generated on : Tue Apr 21 13:15:21 2020
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7
@@ -19,24 +19,24 @@
 #include "zero_crossing_types.h"
 
 /* Model Code Variants */
-#ifndef struct_tag_gvdADi1majFPW6mPqJrimD
-#define struct_tag_gvdADi1majFPW6mPqJrimD
+#ifndef struct_tag_8kFfRdEZA74y0eMahF5tZH
+#define struct_tag_8kFfRdEZA74y0eMahF5tZH
 
-struct tag_gvdADi1majFPW6mPqJrimD
+struct tag_8kFfRdEZA74y0eMahF5tZH
 {
   int32_T isInitialized;
   boolean_T isSetupComplete;
   real32_T pCumSum;
-  real32_T pCumSumRev[3];
+  real32_T pCumSumRev;
   real32_T pCumRevIndex;
 };
 
-#endif                                 /*struct_tag_gvdADi1majFPW6mPqJrimD*/
+#endif                                 /*struct_tag_8kFfRdEZA74y0eMahF5tZH*/
 
 #ifndef typedef_g_dsp_private_SlidingWindowAv_T
 #define typedef_g_dsp_private_SlidingWindowAv_T
 
-typedef struct tag_gvdADi1majFPW6mPqJrimD g_dsp_private_SlidingWindowAv_T;
+typedef struct tag_8kFfRdEZA74y0eMahF5tZH g_dsp_private_SlidingWindowAv_T;
 
 #endif                               /*typedef_g_dsp_private_SlidingWindowAv_T*/
 
@@ -57,10 +57,10 @@ typedef struct tag_PMfBDzoakfdM9QAdfx2o6D cell_wrap_Subsystem_T;
 
 #endif                                 /*typedef_cell_wrap_Subsystem_T*/
 
-#ifndef struct_tag_xlKoT5tgmJPIDj7wb8OPtC
-#define struct_tag_xlKoT5tgmJPIDj7wb8OPtC
+#ifndef struct_tag_rH39vDOTaEaMc4XZFhWSQF
+#define struct_tag_rH39vDOTaEaMc4XZFhWSQF
 
-struct tag_xlKoT5tgmJPIDj7wb8OPtC
+struct tag_rH39vDOTaEaMc4XZFhWSQF
 {
   boolean_T matlabCodegenIsDeleted;
   int32_T isInitialized;
@@ -71,12 +71,12 @@ struct tag_xlKoT5tgmJPIDj7wb8OPtC
   int32_T NumChannels;
 };
 
-#endif                                 /*struct_tag_xlKoT5tgmJPIDj7wb8OPtC*/
+#endif                                 /*struct_tag_rH39vDOTaEaMc4XZFhWSQF*/
 
 #ifndef typedef_dsp_simulink_MovingAverage_Su_T
 #define typedef_dsp_simulink_MovingAverage_Su_T
 
-typedef struct tag_xlKoT5tgmJPIDj7wb8OPtC dsp_simulink_MovingAverage_Su_T;
+typedef struct tag_rH39vDOTaEaMc4XZFhWSQF dsp_simulink_MovingAverage_Su_T;
 
 #endif                               /*typedef_dsp_simulink_MovingAverage_Su_T*/
 
