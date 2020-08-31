@@ -1,11 +1,11 @@
 /*
  * File: rtwtypes.h
  *
- * Code generated for Simulink model 'Subsystem'.
+ * Code generated for Simulink model 'Estimator'.
  *
- * Model version                  : 1.15
+ * Model version                  : 1.47
  * Simulink Coder version         : 9.3 (R2020a) 18-Nov-2019
- * C/C++ source code generated on : Tue Apr 21 13:15:21 2020
+ * C/C++ source code generated on : Wed Aug 19 09:56:40 2020
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7

@@ -3,6 +3,9 @@
  *
  *  Created on: Sep 11, 2019
  *      Author: jott
+ *
+ *  Edited on: Aug 18, 2020 bt rbailey
+ *  		added code for ELAM - CAN ID's
  */
 
 #ifndef SHARED_ISOTP_LINK_H_
@@ -12,6 +15,30 @@
 #include "isotp_user.h"
 #include "isotp.h"
 #include "utilities.h"
+
+/*
+ * J1939 message ID's for elam
+ */
+// receive
+#define	ASC2_BCM_ELAM	0x1CD2D821
+#define	ASC8_BCM_ELAM	0x1C55D821
+#define	DM13_SERV1		0x18DFFFF9
+#define	DM13_SERV2		0x18DFFFFA
+#define	PropA1_BCM_ELAM	0x1CEFD821
+#define	PropB1_BCM_F8_VehStat	0x18FFF821
+#define	RQST_SERV1		0x18EAFFF9
+#define	RQST_SERV2		0x18EAFFFA
+// transmit
+#define	AC_ELAM		0x18EEFFD8
+#define	ASC7_ELAM	0x1CFC51D8
+#define	CI_ELAM		0x18FEEBD8
+#define	DM01_ELAM	0x18FECAD8
+#define	DM02_ELAM	0x18FECBD8
+#define	DM03_ELAM	0x18FECCD8
+#define	DM11_ELAM	0x18FED3FE
+#define	ECUID_ELAM	0x18FDC5D8
+#define	SOFT_ELAM	0x18FEDAD8
+#define	VEP1_ELAM	0x18FEF7D8
 
 
 /*

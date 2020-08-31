@@ -1,11 +1,11 @@
 /*
  * File: ert_main.c
  *
- * Code generated for Simulink model 'Subsystem'.
+ * Code generated for Simulink model 'Estimator'.
  *
- * Model version                  : 1.15
+ * Model version                  : 1.47
  * Simulink Coder version         : 9.3 (R2020a) 18-Nov-2019
- * C/C++ source code generated on : Tue Apr 21 13:15:21 2020
+ * C/C++ source code generated on : Wed Aug 19 09:56:40 2020
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7
@@ -15,9 +15,8 @@
 
 #include <stddef.h>
 #include <stdio.h>              /* This ert_main.c example uses printf/fflush */
-#include "Subsystem.h"                 /* Model's header file */
+#include "Estimator.h"                 /* Model's header file */
 #include "rtwtypes.h"
-#include "zero_crossing_types.h"
 
 /*
  * Associating rt_OneStep with a real-time clock or interrupt service routine
@@ -39,7 +38,7 @@ void rt_OneStep(void)
 
   /* Check for overrun */
   if (OverrunFlag) {
-    rtmSetErrorStatus(Subsystem_M, "Overrun");
+    rtmSetErrorStatus(Estimator_M, "Overrun");
     return;
   }
 
@@ -49,8 +48,8 @@ void rt_OneStep(void)
   /* Re-enable timer or interrupt here */
   /* Set model inputs here */
 
-  /* Step the model */
-  Subsystem_step();
+  /* Step the model for base rate */
+  Estimator_step();
 
   /* Get model outputs here */
 
@@ -75,7 +74,7 @@ int_T main(int_T argc, const char *argv[])
   (void)(argv);
 
   /* Initialize model */
-  Subsystem_initialize();
+  Estimator_initialize();
 
   /* Attach rt_OneStep to a timer or interrupt service routine with
    * period 0.01 seconds (the model's base sample time) here.  The
@@ -87,14 +86,14 @@ int_T main(int_T argc, const char *argv[])
          "Generated ERT main won't simulate model step behavior. "
          "To change this behavior select the 'MAT-file logging' option.\n");
   fflush((NULL));
-  while (rtmGetErrorStatus(Subsystem_M) == (NULL)) {
+  while (rtmGetErrorStatus(Estimator_M) == (NULL)) {
     /*  Perform other application tasks here */
   }
 
   /* Disable rt_OneStep() here */
 
   /* Terminate model */
-  Subsystem_terminate();
+  Estimator_terminate();
   return 0;
 }
 

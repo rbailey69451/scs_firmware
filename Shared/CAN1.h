@@ -133,9 +133,11 @@ typedef union
 {
 	struct
 	{
+		uint32_t unknown4 : 8;
 		uint32_t pressure1_cmd : 8;
 		uint32_t pressure2_cmd : 8;
-		uint32_t unknown4 : 16;
+		uint32_t pressure3_cmd : 8;
+
 	}values;
 	uint32_t data_reg;
 }ELACM_0_32;
@@ -144,9 +146,9 @@ typedef union
 	struct
 	{
 		uint32_t unknown5 : 8;
-		uint32_t unknown6 : 8;
-		uint32_t unknown7 : 8;
-		uint32_t unknown8 : 8;
+		uint32_t liftAxel1PresStat : 8;
+		uint32_t liftAxel2PresStat : 8;
+		uint32_t liftAxel3PresStat : 8;
 	}values;
 	uint32_t data_reg;
 }ELACM_32_64;

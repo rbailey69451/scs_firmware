@@ -207,7 +207,7 @@ void valveTransition(void * parameters)
 					endValveTransition(false);
 
 					//a delay to help let the coil voltage drop safely
-					vTaskDelay(6);
+					vTaskDelay(5);
 
 					clearValvePins();
 					valveTest();
@@ -475,8 +475,16 @@ uint32_t valveCurrentAverage (void)
 
 bool valveTest(void)
 {
+
+/**************************************************************
+ * this code stops the valve test from happening
+ * needs to be delt with for safety reasons
+ *************************************************************/
 	bool safeToDriveValve = true;
 	return safeToDriveValve;
+/************************************************************/
+
+
 	//Set PWM to a Safely short setting
 	turnOffPWM();
 	FTM_DRV_SetChnCountVal(FTM0, 0, 500);

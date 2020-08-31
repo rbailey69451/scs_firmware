@@ -101,8 +101,8 @@ void rtos_start( void )
 	}
     pFlashStorage_init();
     CAN1_Init();
-    CAN2_Init();
-    //IMI_NM_Init();
+  CAN2_Init();
+	IMI_NM_Init();
     ADC_init();
     initVEPS();
     valveInit();
@@ -259,7 +259,7 @@ void vApplicationIdleHook( void )
 
 //		vTaskResume(can1_send);
 		vTaskResume(can1_rec);
-		vTaskResume(can2_rec);
+//		vTaskResume(can2_rec);
 
 		taskEXIT_CRITICAL();
 	}

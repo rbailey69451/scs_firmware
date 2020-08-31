@@ -33,7 +33,8 @@
 #include "UDS_DTC.h"
 #include "allInOneDefines.h"
 #include "control.h"
-
+#include "Estimator.h"
+#include "controller.h"
 
 /*--Defines--*/
 
@@ -60,10 +61,6 @@ uint32_t failAddr;
 uint32_t i,j;
 TickType_t	temp1;
 flash_callback_t pCallBack;
-
-
-
-
 
 /* Data source for program operation */
 //#define BUFFER_SIZE         0x100u          /* Size of data source */
@@ -93,7 +90,7 @@ uint16_t	dtc_odometer;
 uint8_t		ing_switch_status, ing_switch_status_last;
 
 float highHeight1, lowHeight1, highHeight2, lowHeight2;
-float pressure1_cmd,pressure2_cmd;
+float pressure1_cmd,pressure2_cmd, pressure3_cmd;
 uint8_t Wing1DesiredAngle, Wing2DesiredAngle;
 
 
@@ -144,7 +141,7 @@ static void prvOneShotTimerCallback2( TimerHandle_t xTimer )
 		vTaskSuspend(valve_tran);
 		vTaskSuspend(istopSendChildTask);
 		vTaskSuspend(can1_rec);
-		vTaskSuspend(can2_rec);
+//		vTaskSuspend(can2_rec);
 		vTaskSuspend(ECP_UDS1);
 	}
 	//xTimerStop(xOneShotTimer2,0);
@@ -169,7 +166,7 @@ static void prvOneShotTimerCallback( TimerHandle_t xTimer )
 		vTaskSuspend(valve_tran);
 		vTaskSuspend(istopSendChildTask);
 		vTaskSuspend(can1_rec);
-		vTaskSuspend(can2_rec);
+//		vTaskSuspend(can2_rec);
 		vTaskSuspend(ECP_UDS1);
 		//xTimerStop(xOneShotTimer,0);
 	}
@@ -210,14 +207,14 @@ void GoToSleep(void)
 	FLEXCAN_DRV_AbortTransfer(CAN_INST_1, STATUS5_TX_MB);
 	FLEXCAN_DRV_AbortTransfer(CAN_INST_1, STATUS1_RX_MB);
 
-	FLEXCAN_DRV_AbortTransfer(CAN_INST_2, STATUS1_TX_MB);
-	FLEXCAN_DRV_AbortTransfer(CAN_INST_2, STATUS2_TX_MB);
-	FLEXCAN_DRV_AbortTransfer(CAN_INST_2, STATUS3_TX_MB);
-	FLEXCAN_DRV_AbortTransfer(CAN_INST_2, STATUS4_TX_MB);
-	FLEXCAN_DRV_AbortTransfer(CAN_INST_2, STATUS1_RX_MB);
+//	FLEXCAN_DRV_AbortTransfer(CAN_INST_2, STATUS1_TX_MB);
+//	FLEXCAN_DRV_AbortTransfer(CAN_INST_2, STATUS2_TX_MB);
+//	FLEXCAN_DRV_AbortTransfer(CAN_INST_2, STATUS3_TX_MB);
+//	FLEXCAN_DRV_AbortTransfer(CAN_INST_2, STATUS4_TX_MB);
+//	FLEXCAN_DRV_AbortTransfer(CAN_INST_2, STATUS1_RX_MB);
 
 	MCALstatus = FLEXCAN_DRV_Deinit(CAN_INST_1);
-	MCALstatus = FLEXCAN_DRV_Deinit(CAN_INST_2);
+//	MCALstatus = FLEXCAN_DRV_Deinit(CAN_INST_2);
 
 
 
@@ -367,7 +364,7 @@ AppStatusTypeDef CAN1_Init(void)
 
 
 #ifndef FLASHLOADER
-	setDesiredHeight(lowHeight1, lowHeight2 );
+	setDesiredHeight(0.0, 0.0,0.0 );
 #endif
 	if(STATUS_SUCCESS != MCALstatus)
 	{
@@ -425,7 +422,7 @@ void CAN1_Rec_Init(void)
 			{
 					.isRemoteFrame = 0U,
 					.isExtendedFrame = true,
-					.id = ELACM_CMD
+					.id = PropA1_BCM_ELAM
 			},
 
 			{
@@ -480,6 +477,7 @@ void CAN1_RecieveMessage(void * parameters)
 	//	xTimerStart(xOneShotTimer2,1);
 	uint8_t productionTestReturn[8];
 	productionTestReturn[0] = BUILD_ID;
+	Estimator_initialize();
 
 	for( ;; )
 	{
@@ -509,11 +507,43 @@ void CAN1_RecieveMessage(void * parameters)
 		bitFieldValue = 0;
 
 
-		if(messageStruct.messageID == ELACM_CMD )
+		if(messageStruct.messageID == PropA1_BCM_ELAM )
 		{
-			pressure1_cmd = (150.0/255.0)*((float)messageStruct.data.data0_32bits.elacm.values.pressure1_cmd);
-			pressure2_cmd = (150.0/255.0)*((float)messageStruct.data.data0_32bits.elacm.values.pressure2_cmd);
-			setDesiredHeight(pressure1_cmd, pressure2_cmd );
+			pressure1_cmd = (145.038/255.0)*((float)messageStruct.data.data0_32bits.elacm.values.pressure1_cmd);
+			pressure2_cmd = (145.038/255.0)*((float)messageStruct.data.data0_32bits.elacm.values.pressure2_cmd);
+			pressure3_cmd = (145.038/255.0)*((float)messageStruct.data.data0_32bits.elacm.values.pressure3_cmd);
+
+			setDesiredHeight(pressure1_cmd, pressure2_cmd, pressure3_cmd );
+
+			/* External inputs (root inport signals with default storage)
+			typedef struct {
+			  boolean_T valve1isopenclosedsignal1;
+			                               /* '<Root>/valve 1 is open//closed (signal 1)'
+			  boolean_T valve1isopenclosedsignal2;
+			                               /* '<Root>/valve 1 is open//closed (signal 2)'
+			  boolean_T valve1isopenclosedsignal3;
+			                               /* '<Root>/valve 1 is open//closed (signal 3)'
+			  real32_T estimatedpressurein[3];     /* '<Root>/estimated pressure in'
+			  real32_T measuredpressurein[3];      /* '<Root>/measured pressure in'
+			} ExtU_Estimator_T;
+			*/
+
+			Estimator_U.valve1isopenclosedsignal1 = controller_Y.liftaxel1valve1isopenclosed;
+			Estimator_U.valve1isopenclosedsignal2 = controller_Y.liftaxel2valve1isopenclosed;
+			Estimator_U.valve1isopenclosedsignal3 = controller_Y.liftaxel3valve1isopenclosed;
+
+
+			Estimator_U.measuredpressurein[0] =  (145.038/255.0)*((float)messageStruct.data.data32_64bits.elacm.values.liftAxel1PresStat);
+			Estimator_U.measuredpressurein[1] =  (145.038/255.0)*((float)messageStruct.data.data32_64bits.elacm.values.liftAxel2PresStat);
+			Estimator_U.measuredpressurein[2] =  (145.038/255.0)*((float)messageStruct.data.data32_64bits.elacm.values.liftAxel3PresStat);
+
+			Estimator_U.estimatedpressurein[0] =  controller_Y.estimatedpressure1[0];
+			Estimator_U.estimatedpressurein[1] =  controller_Y.estimatedpressure1[1];
+			Estimator_U.estimatedpressurein[2] =  controller_Y.estimatedpressure1[2];
+
+			Estimator_step();
+
+
 		}
 
 
@@ -525,12 +555,12 @@ void CAN1_RecieveMessage(void * parameters)
 			if(currentTruckSpeed < SUSP_HIGH_SPEED)
 			{
 				isHighSetting = true;
-				setDesiredHeight(highHeight1, highHeight2 );
+//				setDesiredHeight(highHeight1, highHeight2 );
 			}
 			else if (currentTruckSpeed > SUSP_LOW_SPEED)
 			{
 				isHighSetting = false;
-				setDesiredHeight(lowHeight1, lowHeight2);
+//				setDesiredHeight(lowHeight1, lowHeight2);
 			}
 
 			CAN2_SendCCSVToChild(messageStruct.data.data0_32bits.CCVS.values.wheelspeed);
@@ -797,6 +827,7 @@ void CAN1_SendStatus(void * argument)
 			uint8_t frontAxleNominal =0;
 			uint8_t rearAxleNominal = 0;
 #ifndef FLASHLOADER
+/*
 			switch(getAxle2State())
 			{
 			case SUSP_MAINTAIN:
@@ -857,7 +888,7 @@ void CAN1_SendStatus(void * argument)
 			epc_c01.data.data0_32bits.ASC1.values.nominalLevelFrontAxle = frontAxleNominal;
 
 
-			/*send ECP_C01 message*/
+			/*send ECP_C01 message
 			FLEXCAN_DRV_Send(
 					CAN_INST_1,
 					STATUS1_TX_MB,
@@ -871,9 +902,6 @@ void CAN1_SendStatus(void * argument)
 			memcpy (&(epc_c02.data.data0_32bits.PROPB14.data_reg), &tempAngle1,4);
 			memcpy (&(epc_c02.data.data32_64bits.PROPB14.data_reg), &tempAngle2, 4);
 
-			uint8_t* tempTmptr = getTm_elacm();
-
-			memcpy (&(epc_tm.data), tempTmptr, 8);
 
 			//send ECP_C02 message
 			ii=0;
@@ -883,6 +911,10 @@ void CAN1_SendStatus(void * argument)
 				result = FLEXCAN_DRV_Send(CAN_INST_1,STATUS2_TX_MB,&statData2,PROPB_14_ID,(uint8_t*)&epc_c02.data);
 				ii=ii+1;
 			}
+*/
+			uint8_t* tempTmptr = getTm_elacm();
+
+			memcpy (&(epc_tm.data), tempTmptr, 8);
 			result = STATUS_BUSY;
 			ii=0;
 			while((result == STATUS_BUSY) && (ii < 200))
@@ -1023,7 +1055,7 @@ void setHighAndLowHeights(float *heightMap)
 	highHeight2 = heightMap[2];
 	lowHeight2 = heightMap[3];
 #ifndef	FLASHLOADER
-	setDesiredHeight(lowHeight1, lowHeight2 );
+//	setDesiredHeight(lowHeight1, lowHeight2 );
 #endif
 }
 

@@ -25,7 +25,7 @@ uint8_t* getTm_elacm(void);
 
 void stateControl(void *parameters);
 
-void setDesiredHeight(float frontHeight, float rearHeight);
+void setDesiredHeight(float frontHeight, float rearHeight, float rearHeight1);
 void openDumpValve(void);
 void closeDumpValve(void);
 
@@ -41,7 +41,8 @@ typedef enum {
 
 typedef enum {
 	AXLE_1 = 0x00,
-	AXLE_2 = 0x01
+	AXLE_2 = 0x01,
+	AXLE_3 = 0x02
 }axle_ConTypeDef;
 
 
