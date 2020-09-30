@@ -24,7 +24,7 @@ Sys_StateTypeDef rearAxleState = SUSP_MAINTAIN;
 #include "rtwtypes.h"
 #include "zero_crossing_types.h"
 #include "ADC.h"
-
+#include "CAN1.h"
 
 QueueHandle_t xQueue1;
 bool isHighSetting = true;

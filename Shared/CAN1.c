@@ -80,7 +80,7 @@ QueueHandle_t xQueue1;
 port_interrupt_config_t temp;
 pins_channel_type_t temp1;
 pins_channel_type_t temp2;
-uint8_t intcounter,beenhere1,beenhere2,beenhere3;
+uint8_t intcounter,beenhere1,beenhere2,beenhere3,Vep1Count;
 
 status_t MCALstatus;
 flexcan_data_info_t statData1, statData2, statData3, statData4, statData5;
@@ -88,6 +88,7 @@ uint8_t payload1[8], payload2[8], payload3[8];
 
 uint16_t	dtc_odometer;
 uint8_t		ing_switch_status, ing_switch_status_last;
+ElamCommandDefines		LiftAxel1Cmd, LiftAxel2Cmd, LiftAxel3Cmd;
 
 float highHeight1, lowHeight1, highHeight2, lowHeight2;
 float pressure1_cmd,pressure2_cmd, pressure3_cmd;
@@ -386,7 +387,7 @@ void CAN1_Rec_Init(void)
 			{
 					.isRemoteFrame = 0U,
 					.isExtendedFrame = true,
-					.id = CCSV_ID
+					.id = ASC2_BCM_ELAM
 			},
 			{
 					.isRemoteFrame = 0U,
@@ -401,7 +402,7 @@ void CAN1_Rec_Init(void)
 			{
 					.isRemoteFrame = 0U,
 					.isExtendedFrame = true,
-					.id = SCA_C2
+					.id = ASC8_BCM_ELAM
 			},
 			{
 					.isRemoteFrame = 0U,
@@ -479,6 +480,26 @@ void CAN1_RecieveMessage(void * parameters)
 	productionTestReturn[0] = BUILD_ID;
 	Estimator_initialize();
 
+	// address claim
+
+	payload3[0]=0;
+	payload3[1]=0;
+	payload3[2]= 96;
+	payload3[3]=5;
+	payload3[4]=8;
+	payload3[5]=23;
+	payload3[6]=0;
+	payload3[7]=0;
+
+	/*send IMI NM message*/
+	 FLEXCAN_DRV_Send(
+			CAN_INST_1,
+			STATUS4_TX_MB,
+			&statData4,
+			address_claim,
+			payload3);
+
+
 	for( ;; )
 	{
 
@@ -509,29 +530,18 @@ void CAN1_RecieveMessage(void * parameters)
 
 		if(messageStruct.messageID == PropA1_BCM_ELAM )
 		{
-			pressure1_cmd = (145.038/255.0)*((float)messageStruct.data.data0_32bits.elacm.values.pressure1_cmd);
-			pressure2_cmd = (145.038/255.0)*((float)messageStruct.data.data0_32bits.elacm.values.pressure2_cmd);
-			pressure3_cmd = (145.038/255.0)*((float)messageStruct.data.data0_32bits.elacm.values.pressure3_cmd);
+			if (LiftAxel1Cmd == Down) pressure1_cmd = (145.038/255.0)*((float)messageStruct.data.data0_32bits.elacm.values.pressure1_cmd);
+			if (LiftAxel1Cmd == Up) pressure1_cmd = 0.0;
+			if (LiftAxel2Cmd == Down) pressure2_cmd = (145.038/255.0)*((float)messageStruct.data.data0_32bits.elacm.values.pressure2_cmd);
+			if (LiftAxel2Cmd == Up) pressure2_cmd = 0.0;
+			if (LiftAxel3Cmd == Down) pressure3_cmd = (145.038/255.0)*((float)messageStruct.data.data0_32bits.elacm.values.pressure3_cmd);
+			if (LiftAxel3Cmd == Up) pressure3_cmd = 0.0;
 
 			setDesiredHeight(pressure1_cmd, pressure2_cmd, pressure3_cmd );
-
-			/* External inputs (root inport signals with default storage)
-			typedef struct {
-			  boolean_T valve1isopenclosedsignal1;
-			                               /* '<Root>/valve 1 is open//closed (signal 1)'
-			  boolean_T valve1isopenclosedsignal2;
-			                               /* '<Root>/valve 1 is open//closed (signal 2)'
-			  boolean_T valve1isopenclosedsignal3;
-			                               /* '<Root>/valve 1 is open//closed (signal 3)'
-			  real32_T estimatedpressurein[3];     /* '<Root>/estimated pressure in'
-			  real32_T measuredpressurein[3];      /* '<Root>/measured pressure in'
-			} ExtU_Estimator_T;
-			*/
 
 			Estimator_U.valve1isopenclosedsignal1 = controller_Y.liftaxel1valve1isopenclosed;
 			Estimator_U.valve1isopenclosedsignal2 = controller_Y.liftaxel2valve1isopenclosed;
 			Estimator_U.valve1isopenclosedsignal3 = controller_Y.liftaxel3valve1isopenclosed;
-
 
 			Estimator_U.measuredpressurein[0] =  (145.038/255.0)*((float)messageStruct.data.data32_64bits.elacm.values.liftAxel1PresStat);
 			Estimator_U.measuredpressurein[1] =  (145.038/255.0)*((float)messageStruct.data.data32_64bits.elacm.values.liftAxel2PresStat);
@@ -542,31 +552,19 @@ void CAN1_RecieveMessage(void * parameters)
 			Estimator_U.estimatedpressurein[2] =  controller_Y.estimatedpressure1[2];
 
 			Estimator_step();
-
-
 		}
 
 
-		if(messageStruct.messageID == CCSV_ID )
+		if(messageStruct.messageID == ASC2_BCM_ELAM )
 		{
-#ifndef FLASHLOADER
-			//we divide by 256 because this spn is 1/256 kph per bit
-			currentTruckSpeed = messageStruct.data.data0_32bits.CCVS.values.wheelspeed /256;
-			if(currentTruckSpeed < SUSP_HIGH_SPEED)
-			{
-				isHighSetting = true;
-//				setDesiredHeight(highHeight1, highHeight2 );
-			}
-			else if (currentTruckSpeed > SUSP_LOW_SPEED)
-			{
-				isHighSetting = false;
-//				setDesiredHeight(lowHeight1, lowHeight2);
-			}
-
-			CAN2_SendCCSVToChild(messageStruct.data.data0_32bits.CCVS.values.wheelspeed);
-
-#endif
+			LiftAxel1Cmd = messageStruct.data.data0_32bits.ASC2BCMELAM.values.LiftAxle1PosCmd;
+			LiftAxel2Cmd = messageStruct.data.data0_32bits.ASC2BCMELAM.values.LiftAxle2PosCmd;
 		}
+		if(messageStruct.messageID == ASC8_BCM_ELAM )
+		{
+			LiftAxel3Cmd = messageStruct.data.data0_32bits.ASC8BCMELAM.values.LiftAxle3PosCmd;
+		}
+
 
 		//We want all NM messageID's
 		else if((messageStruct.messageID & 0xffffff00) == 0x18ff8000)
@@ -614,30 +612,7 @@ void CAN1_RecieveMessage(void * parameters)
 			}
 #endif
 		}
-		else if(messageStruct.messageID == CGW_C1)
-		{
-			if (messageStruct.data.data32_64bits.cgw_c1.values.odometer == 0x00ffffff)
-			{
-				dtc_odometer = 0x0ffff;
-			}
-			else if(messageStruct.data.data32_64bits.cgw_c1.values.odometer == 0x00fffffe)
-			{
-				dtc_odometer = 0x0fffe;
-			}
-			else
-			{
-				dtc_odometer = (uint16_t) (messageStruct.data.data32_64bits.cgw_c1.values.odometer / 0x080);
-			}
-		}
-		else if(messageStruct.messageID == SCA_C2)
-		{
-			ing_switch_status = messageStruct.data.data0_32bits.sca_c2.values.ing_sw;
-			if (ing_switch_status == 2 && ing_switch_status_last != 2)
-			{
-				DTCUpdateINGCounter();
-			}
-			ing_switch_status_last = ing_switch_status;
-		}
+
 		else if(messageStruct.messageID == FunCanID)
 		{
 			isotp_on_can_message_ts(&g_funclink, (uint8_t*)&recievedData.data, 8);
@@ -814,7 +789,7 @@ void CAN1_SendStatus(void * argument)
 {
 
 	uint8_t	ii=0;
-	uint8_t payloadChild[8];
+	uint8_t payloadChild[8],payload[8];
 	status_t result= STATUS_BUSY;
 
 	//while the condition is true, perform these tasks.
@@ -824,102 +799,15 @@ void CAN1_SendStatus(void * argument)
 		//only send the status if we are fully awake, incase the task happens to run when transtioning...
 		if(AWAKE == sleep_flag)
 		{
-			uint8_t frontAxleNominal =0;
-			uint8_t rearAxleNominal = 0;
-#ifndef FLASHLOADER
-/*
-			switch(getAxle2State())
-			{
-			case SUSP_MAINTAIN:
-
-				if (isHighSetting == true)
-				{
-					rearAxleNominal = 0x01;
-				}
-				else
-				{
-					rearAxleNominal = 0x07;
-				}
-				break;
-
-
-			case SUSP_RAISING:
-
-
-				rearAxleNominal = 0x09;
-				break;
-
-			case SUSP_LOWERING:
-
-				rearAxleNominal = 0x0A;
-				break;
-			default:
-				break;
-
-			}
-			switch(getAxle1State())
-			{
-			case SUSP_MAINTAIN:
-
-				if (isHighSetting == true)
-				{
-					frontAxleNominal = 0x01;
-				}
-				else
-				{
-					frontAxleNominal = 0x07;
-				}
-				break;
-
-			case SUSP_RAISING:
-
-				frontAxleNominal = 0x09;
-				break;
-
-			case SUSP_LOWERING:
-
-				frontAxleNominal = 0x0A;
-				break;
-			default:
-				break;
-
-			}
-			epc_c01.data.data0_32bits.ASC1.values.nominalLevelRearAxle = rearAxleNominal;
-			epc_c01.data.data0_32bits.ASC1.values.nominalLevelFrontAxle = frontAxleNominal;
-
-
-			/*send ECP_C01 message
-			FLEXCAN_DRV_Send(
-					CAN_INST_1,
-					STATUS1_TX_MB,
-					&statData1,
-					ASC1_ID,
-					(uint8_t*)&epc_c01.data);
-
-
-			float tempAngle1 = Wing1CurrentAngle();
-			float tempAngle2 = Wing2CurrentAngle();
-			memcpy (&(epc_c02.data.data0_32bits.PROPB14.data_reg), &tempAngle1,4);
-			memcpy (&(epc_c02.data.data32_64bits.PROPB14.data_reg), &tempAngle2, 4);
-
-
-			//send ECP_C02 message
-			ii=0;
-			result = STATUS_BUSY;
-			while((result == STATUS_BUSY) && (ii < 200))
-			{
-				result = FLEXCAN_DRV_Send(CAN_INST_1,STATUS2_TX_MB,&statData2,PROPB_14_ID,(uint8_t*)&epc_c02.data);
-				ii=ii+1;
-			}
-*/
 			uint8_t* tempTmptr = getTm_elacm();
 
 			memcpy (&(epc_tm.data), tempTmptr, 8);
+
 			result = STATUS_BUSY;
 			ii=0;
 			while((result == STATUS_BUSY) && (ii < 200))
 			{
-				result = 			FLEXCAN_DRV_Send(
+				result = FLEXCAN_DRV_Send(
 						CAN_INST_1,
 						STATUS2_TX_MB,
 						&statData4,
@@ -928,41 +816,93 @@ void CAN1_SendStatus(void * argument)
 				ii=ii+1;
 			}
 
-#endif
-/*
-
-
-
-			ii=0;
-			i++;
-			if (i>9)
+			switch (LiftAxel1Cmd)
 			{
+			case Down:
+				ACS7ELAM.data.data0_32bits.ASC7BCMELAM.values.LiftAxle1Stat = SDown;
+				break;
+			case Up:
+				ACS7ELAM.data.data0_32bits.ASC7BCMELAM.values.LiftAxle1Stat = SUp;
+				break;
+			default:
+				break;
+			}
+			switch (LiftAxel2Cmd)
+			{
+			case Down:
+				ACS7ELAM.data.data0_32bits.ASC7BCMELAM.values.LiftAxle2Stat = SDown;
+				break;
+			case Up:
+				ACS7ELAM.data.data0_32bits.ASC7BCMELAM.values.LiftAxle2Stat = SUp;
+				break;
+			default:
+				break;
+			}
+			switch (LiftAxel3Cmd)
+			{
+			case Down:
+				ACS7ELAM.data.data0_32bits.ASC7BCMELAM.values.LiftAxle3Stat = SDown;
+				break;
+			case Up:
+				ACS7ELAM.data.data0_32bits.ASC7BCMELAM.values.LiftAxle3Stat = SUp;
+				break;
+			default:
+				break;
+			}
+			result = STATUS_BUSY;
+			ii=0;
+			while((result == STATUS_BUSY) && (ii < 200))
+			{
+				result = FLEXCAN_DRV_Send(
+						CAN_INST_1,
+						STATUS2_TX_MB,
+						&statData4,
+						ASC7_ELAM,
+						(uint8_t*)&ACS7ELAM.data);
+				ii=ii+1;
+			}
+
+			if (Vep1Count == 10)
+			{
+				VEP1.data.data32_64bits.VEP1ELAM.values.BattVoltageInput1 = analogValues.BATT_VALUE0;
+				VEP1.data.data32_64bits.VEP1ELAM.values.KeySwBattVoltage = analogValues.BATT_VALUE0;
+				Vep1Count = 1;
 				result = STATUS_BUSY;
-				i=0;
-				//send DM1 message
-				payloadChild[0] = 0;
-				payloadChild[1] = 0xff;
-				payloadChild[2] = ChronoStackRAM[i].DTCLowByte;
-				payloadChild[3] = ChronoStackRAM[i].DTCMiddleByte;
-				payloadChild[4] = ChronoStackRAM[i].DTCHighByte;
-				payloadChild[5] = ChronoStackRAM[i].FrequencyCounter;
-				payloadChild[6] = 0;
-				payloadChild[7] = 0;
+				ii=0;
 				while((result == STATUS_BUSY) && (ii < 200))
 				{
-					result = 			FLEXCAN_DRV_Send(
+					result = FLEXCAN_DRV_Send(
 							CAN_INST_1,
 							STATUS2_TX_MB,
 							&statData4,
-							DM1MSG,
-							payloadChild);
+							VEP1_ELAM,
+							(uint8_t*)&VEP1.data);
 					ii=ii+1;
 				}
-
+				payload[0] = 0xc0;
+				payload[1] = 0xc0;
+				payload[2] = 0;
+				payload[3] = 0;
+				payload[4] = 0;
+				payload[5] = 0;
+				payload[6] = 0xff;
+				payload[7] = 0xff;
+				result = STATUS_BUSY;
+				ii=0;
+				while((result == STATUS_BUSY) && (ii < 200))
+				{
+					result = FLEXCAN_DRV_Send(
+							CAN_INST_1,
+							STATUS2_TX_MB,
+							&statData4,
+							DM01_ELAM,
+							(uint8_t*)payload);
+					ii=ii+1;
+				}
+			} else {
+				Vep1Count++;
 			}
- */
 		}
-
 		//	Wait for 100ms ish to send next status messages
 		vTaskDelay(STATUS1_CYCLE_TIME);
 	}

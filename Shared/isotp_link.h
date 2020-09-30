@@ -40,6 +40,8 @@
 #define	SOFT_ELAM	0x18FEDAD8
 #define	VEP1_ELAM	0x18FEF7D8
 
+#define	address_claim	0x18EE00D8
+
 
 /*
  * J1939 message ID's

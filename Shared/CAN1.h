@@ -24,7 +24,7 @@
 
 /*--Definitions--*/
 
-#define	STATUS1_CYCLE_TIME			50			/*Cycle time in ms for the ECP status update*/
+#define	STATUS1_CYCLE_TIME			100			/*Cycle time in ms for the ECP status update*/
 
 /*Function List*/
 
@@ -57,6 +57,27 @@ void CAN1_Rec_Init(void);
 void initVEPS();
 void GoToSleep(void);
 void setHighAndLowHeights(float *heightMap);
+
+/*Value Defines*/
+typedef enum
+{
+	SDown =		0x0,
+	SUnloading = 0x1,
+	SLifting =	0x2,
+	SUp =		0x3,
+	SLowering =	0x4,
+	SLoading = 	0x5,
+	SError = 	0x6,
+	SNotAvailable = 	0x7
+} ElamStatusDefines;
+
+typedef enum
+{
+	Down =			0x0,
+	Up = 			0x1,
+	Reserved =		0x2,
+	TakeNoAction =	0x3,
+} ElamCommandDefines;
 
 /*Value Defines*/
 typedef enum
@@ -126,9 +147,9 @@ typedef union
 	uint32_t data_reg;
 } ecp_cal_message_32_64;
 
-/*
+/*************************************************************
  * define for the elacm command message
- */
+ *************************************************************/
 typedef union
 {
 	struct
@@ -152,6 +173,90 @@ typedef union
 	}values;
 	uint32_t data_reg;
 }ELACM_32_64;
+
+typedef union
+{
+	struct
+	{
+		uint32_t unknown4 : 20;
+		uint32_t LiftAxle1PosCmd : 2;
+		uint32_t LiftAxle2PosCmd : 2;
+
+	}values;
+	uint32_t data_reg;
+}ASC2_BCM_ELAM_0_32;
+
+typedef union
+{
+	struct
+	{
+		uint32_t unknown5 : 32;
+
+	}values;
+	uint32_t data_reg;
+}ASC2_BCM_ELAM_32_64;
+
+typedef union
+{
+	struct
+	{
+		uint32_t LiftAxle1Stat : 3;
+		uint32_t LiftAxle2Stat : 3;
+		uint32_t LiftAxle3Stat : 3;
+
+	}values;
+	uint32_t data_reg;
+}ASC7_BCM_ELAM_0_32;
+
+typedef union
+{
+	struct
+	{
+		uint32_t unknown5 : 32;
+
+	}values;
+	uint32_t data_reg;
+}ASC7_BCM_ELAM_32_64;
+typedef union
+{
+	struct
+	{
+		uint32_t LiftAxle3PosCmd : 2;
+
+	}values;
+	uint32_t data_reg;
+}ASC8_BCM_ELAM_0_32;
+
+typedef union
+{
+	struct
+	{
+		uint32_t unknown5 : 32;
+
+	}values;
+	uint32_t data_reg;
+}ASC8_BCM_ELAM_32_64;
+
+typedef union
+{
+	struct
+	{
+		uint32_t unknown5 : 32;
+
+	}values;
+	uint32_t data_reg;
+}VEP1_ELAM_0_32;
+
+typedef union
+{
+	struct
+	{
+		uint32_t BattVoltageInput1 : 16;
+		uint32_t KeySwBattVoltage : 16;
+	}values;
+	uint32_t data_reg;
+}VEP1_ELAM_32_64;
+
 
 /*
  * define for the J1939 message CCVS
@@ -560,6 +665,10 @@ typedef struct
 		//each part of the data is a union of types, only 1 type can be stored
 		union
 		{
+			VEP1_ELAM_0_32		VEP1ELAM;
+			ASC7_BCM_ELAM_0_32	ASC7BCMELAM;
+			ASC2_BCM_ELAM_0_32	ASC2BCMELAM;
+			ASC8_BCM_ELAM_0_32	ASC8BCMELAM;
 			ELACM_0_32 elacm;
 			ecp_cal_message_0_32 ecp_cal;
 			sca_c2_message_0_32 sca_c2;
@@ -577,6 +686,10 @@ typedef struct
 		} data0_32bits; //stores bits 0 - 32
 		union
 		{
+			VEP1_ELAM_32_64		VEP1ELAM;
+			ASC7_BCM_ELAM_32_64	ASC7BCMELAM;
+			ASC2_BCM_ELAM_32_64	ASC2BCMELAM;
+			ASC8_BCM_ELAM_32_64	ASC8BCMELAM;
 			ELACM_32_64 elacm;
 			ecp_cal_message_32_64 ecp_cal;
 			sca_c2_message_32_64 sca_c2;
@@ -595,7 +708,7 @@ typedef struct
 	} data; //stores the message data
 } canMessageType;
 
-canMessageType epc_c01,epc_c02,epc_tm,epcTrailer_tm, trailer_height;
+canMessageType epc_c01,epc_c02,epc_tm,epcTrailer_tm, trailer_height, ACS7ELAM, VEP1;
 
 typedef struct
 {

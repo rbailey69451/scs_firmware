@@ -102,7 +102,7 @@ void rtos_start( void )
     pFlashStorage_init();
     CAN1_Init();
   CAN2_Init();
-	IMI_NM_Init();
+//	IMI_NM_Init();
     ADC_init();
     initVEPS();
     valveInit();
