@@ -241,7 +241,7 @@ void setPWMModulation()
 {
 	uint32_t batt0 = analogValues.BATT_VALUE0;
 	uint32_t batt1 = analogValues.BATT_VALUE1;
-
+/*
 	if (!AdcInputGood(batt0,batt1,CURRENT_ERROR_DIF))
 	{
 		//Throw an error that the ADC values don't match
@@ -265,7 +265,8 @@ void setPWMModulation()
 	{
 		FTM_DRV_SetChnCountVal(FTM0, 0, 500);
 	}
-
+	*/
+	FTM_DRV_SetChnCountVal(FTM0, 0, 10000);
 	FTM_DRV_SetSoftwareTriggerCmd(FTM0, true);
 
 

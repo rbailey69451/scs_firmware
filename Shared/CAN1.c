@@ -434,7 +434,7 @@ void CAN1_Rec_Init(void)
 			{
 					.isRemoteFrame = 0U,
 					.isExtendedFrame = true,
-					.id = CGW_C1
+					.id = SCA_C23_AR_ID
 
 			}
 
@@ -478,8 +478,10 @@ void CAN1_RecieveMessage(void * parameters)
 	//	xTimerStart(xOneShotTimer2,1);
 	uint8_t productionTestReturn[8];
 	productionTestReturn[0] = BUILD_ID;
-	Estimator_initialize();
 
+#ifndef FLASHLOADER
+	Estimator_initialize();
+#endif
 	// address claim
 
 	payload3[0]=0;
@@ -527,7 +529,7 @@ void CAN1_RecieveMessage(void * parameters)
 		beenhere1++;
 		bitFieldValue = 0;
 
-
+#ifndef FLASHLOADER
 		if(messageStruct.messageID == PropA1_BCM_ELAM )
 		{
 			if (LiftAxel1Cmd == Down) pressure1_cmd = (145.038/255.0)*((float)messageStruct.data.data0_32bits.elacm.values.pressure1_cmd);
@@ -564,7 +566,66 @@ void CAN1_RecieveMessage(void * parameters)
 		{
 			LiftAxel3Cmd = messageStruct.data.data0_32bits.ASC8BCMELAM.values.LiftAxle3PosCmd;
 		}
+#endif
+		if(messageStruct.messageID == SCA_C23_AR_ID)
+		{
+#ifndef FLASHLOADER
+			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.CRC_SG_SCA_C23_AR_Pkt;
+			//do nothing with this for now
 
+			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.SQC_SG_SCA_C23_AR_Pkt;
+			//do nothing with this for now
+
+
+			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.SuspDmpApplySol_Cmd_SCA;
+			checkForValve(bitFieldValue, SuspDmpApplySol_Cmd_SCA);
+			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.SuspDmpRaiseSol_Cmd_SCA;
+			checkForValve(bitFieldValue, SuspDmpRaiseSol_Cmd_SCA);
+			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.SuspDmpRelsSol_Cmd_SCA;
+			checkForValve(bitFieldValue, SuspDmpRelsSol_Cmd_SCA);
+			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.PTO_3_Sol_Cmd_SCA;
+			checkForValve(bitFieldValue, PTO_3_Sol_Cmd_SCA);
+			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.PTO_2_Sol_Cmd_SCA;
+			checkForValve(bitFieldValue, PTO_2_Sol_Cmd_SCA);
+			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.PTO_1_Sol_Cmd_SCA;
+			checkForValve(bitFieldValue, PTO_1_Sol_Cmd_SCA);
+			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.KPinRelSol_Cmd_SCA;
+			checkForValve(bitFieldValue, KPinRelSol_Cmd_SCA);
+			bitFieldValue = messageStruct.data.data0_32bits.sca_c23_ar.values.DiffLkRA3_Sol_Cmd_SCA;
+			checkForValve(bitFieldValue, DiffLkRA3_Sol_Cmd_SCA);
+			//start bits 32 - 64
+			bitFieldValue = messageStruct.data.data32_64bits.sca_c23_ar.values.DiffLkRA2_Sol_Cmd_SCA;
+			checkForValve(bitFieldValue, DiffLkRA2_Sol_Cmd_SCA);
+			bitFieldValue = messageStruct.data.data32_64bits.sca_c23_ar.values.DiffLkRA1_Sol_Cmd_SCA;
+			checkForValve(bitFieldValue, DiffLkRA1_Sol_Cmd_SCA);
+			bitFieldValue = messageStruct.data.data32_64bits.sca_c23_ar.values.DiffLkIAR_Sol_Cmd_SCA;
+			checkForValve(bitFieldValue, DiffLkIAR_Sol_Cmd_SCA);
+//			bitFieldValue = messageStruct.data.data32_64bits.sca_c23_ar.values.DiffLkIAR2_Sol_Cmd_SCA;
+//			checkForValve(bitFieldValue, DiffLkIAR2_Sol_Cmd_SCA);
+			bitFieldValue = messageStruct.data.data32_64bits.sca_c23_ar.values.AirSldFthWhlSol_Cmd_SCA;
+			checkForValve(bitFieldValue, AirSldFthWhlSol_Cmd_SCA);
+			bitFieldValue = messageStruct.data.data32_64bits.sca_c23_ar.values.ActvLubMgmtSol_Cmd_SCA;
+			checkForValve(bitFieldValue, ActvLubMgmtSol_Cmd_SCA);
+			bitFieldValue = messageStruct.data.data32_64bits.sca_c23_ar.values.BrkChkSol_Dmd_SCA;
+			checkForValve(bitFieldValue,  BrkChkSol_Cmd_SCA);
+			bitFieldValue = messageStruct.data.data32_64bits.sca_c23_ar.values.PTO_1_SolOff_Cmd_SCA;
+			checkForValve(bitFieldValue, PTO_1_SolOff_Cmd_SCA);
+			bitFieldValue = messageStruct.data.data32_64bits.sca_c23_ar.values.PTO_2_SolOff_Cmd_SCA;
+			checkForValve(bitFieldValue, PTO_2_SolOff_Cmd_SCA);
+			bitFieldValue = messageStruct.data.data32_64bits.sca_c23_ar.values.PTO_3_SolOff_Cmd_SCA;
+			checkForValve(bitFieldValue, PTO_3_SolOff_Cmd_SCA);
+
+			bitFieldValue = messageStruct.data.data32_64bits.sca_c23_ar.values.OptAirSw1_Cmd_SCA;
+			checkForValve(bitFieldValue, OptAirSw1_Cmd_SCA);
+			bitFieldValue = messageStruct.data.data32_64bits.sca_c23_ar.values.OptAirSw2_Cmd_SCA;
+			checkForValve(bitFieldValue, OptAirSw2_Cmd_SCA);
+
+			bitFieldValue = messageStruct.data.data32_64bits.sca_c23_ar.values.WnchBrkSol_Cmd_SCA;
+			checkForValve(bitFieldValue, WnchBrkSol_Cmd_SCA);
+			bitFieldValue = messageStruct.data.data32_64bits.sca_c23_ar.values.TrlrHldSol_Cmd_SCA;
+			checkForValve(bitFieldValue, TrlrHldSol_Cmd_SCA);
+#endif
+		}
 
 		//We want all NM messageID's
 		else if((messageStruct.messageID & 0xffffff00) == 0x18ff8000)
@@ -796,6 +857,7 @@ void CAN1_SendStatus(void * argument)
 
 	while(1)
 	{
+#ifndef FLASHLOADER
 		//only send the status if we are fully awake, incase the task happens to run when transtioning...
 		if(AWAKE == sleep_flag)
 		{
@@ -903,6 +965,7 @@ void CAN1_SendStatus(void * argument)
 				Vep1Count++;
 			}
 		}
+#endif
 		//	Wait for 100ms ish to send next status messages
 		vTaskDelay(STATUS1_CYCLE_TIME);
 	}

@@ -580,6 +580,14 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 								PositiveResponseMessageWriteDataByIdentifier(DataIdentifier);
 								break;
 							}
+							case ECUSerialNumber:
+							{
+								uint8_t ECUSN[10];
+								memcpy (ECUSN,&data[3],(size_t)(*Msg_Size-3));
+								ConfigSettings_SetSerialNumber(ECUSN);
+								PositiveResponseMessageWriteDataByIdentifier(DataIdentifier);
+								break;
+							}
 							case VESPTable:
 							{
 								uint8_t solenoidMap[SOLENOID_MAP_SIZE];
@@ -782,20 +790,8 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 						}
 						case ECUSerialNumber:
 						{
-							//Get the lower useful half of the UUID
-							uint32_t midLowUUID = SIM->UIDML;
-							uint32_t lowUUID = SIM->UIDL;
 							uint8_t ECUSN[10];
-							ECUSN[0] = 0x00;
-							ECUSN[1] = 0x00;
-							ECUSN[2] = (midLowUUID >> 24) & 0xff;
-							ECUSN[3] = (midLowUUID >> 16) & 0xff;
-							ECUSN[4] = (midLowUUID >> 8) & 0xff;
-							ECUSN[5] = midLowUUID & 0xff;
-							ECUSN[6] = (lowUUID >> 24) & 0xff;
-							ECUSN[7] = (lowUUID >> 16) & 0xff;
-							ECUSN[8] = (lowUUID >> 8) & 0xff;
-							ECUSN[9] = lowUUID & 0xff;
+							ConfigSettings_GetSerialNumber(&ECUSN);
 							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUSN, 10);
 							break;
 						}

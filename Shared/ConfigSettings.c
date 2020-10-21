@@ -169,6 +169,30 @@ void ConfigSettings_SetExtraSeedValueForRand(int value)
 }
 
 /**
+ * get the serial number from the EEPROM
+ *
+ * @param solenoidMap this is the output value for the solenoid map.
+ */
+void ConfigSettings_GetSerialNumber(uint8_t* ECUSN)
+{
+	memcpy(ECUSN, EEPROMData.ECUSerialNumber, 10);
+}
+
+/**
+ * Set the solenoid map to EEPROM
+ *
+ * @param solenoidMap This is the input for the
+ * storing data in the EEPROM.
+ */
+void ConfigSettings_SetSerialNumber(uint8_t* ECUSN)
+{
+	memcpy(EEPROMData.ECUSerialNumber, ECUSN, 10);
+	writeEEPROM();
+}
+
+
+
+/**
  * get the Solenoid Map from the EEPROM
  *
  * @param solenoidMap this is the output value for the solenoid map.
