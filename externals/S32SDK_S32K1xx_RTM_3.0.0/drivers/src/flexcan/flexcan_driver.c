@@ -1366,61 +1366,69 @@ void FLEXCAN_DRV_ClearTDCFail(uint8_t instance)
  *END**************************************************************************/
 static inline void FLEXCAN_IRQHandlerRxFIFO(uint8_t instance, uint32_t mb_idx)
 {
-    CAN_Type * base = g_flexcanBase[instance];
-    flexcan_state_t * state = g_flexcanStatePtr[instance];
-    
-    if (mb_idx == FEATURE_CAN_RXFIFO_FRAME_AVAILABLE) 
-            {
-                if (state->mbs[FLEXCAN_MB_HANDLE_RXFIFO].state == FLEXCAN_MB_RX_BUSY)
-                {
-                    /* Get RX FIFO field values */
-                    FLEXCAN_ReadRxFifo(base, state->mbs[FLEXCAN_MB_HANDLE_RXFIFO].mb_message);
-    
-                    /* Complete receive data */
-                    FLEXCAN_CompleteRxMessageFifoData(instance);
-                    FLEXCAN_ClearMsgBuffIntStatusFlag(base, mb_idx);
-    
-                    /* Invoke callback */
-                    if (state->callback != NULL)
-                    {
-                        state->callback(instance,
-                                        FLEXCAN_EVENT_RXFIFO_COMPLETE,
-                                        FLEXCAN_MB_HANDLE_RXFIFO,
-                                        state);
-                    }
-                }
-            }
-            else if (mb_idx == FEATURE_CAN_RXFIFO_WARNING)
-            {
-                FLEXCAN_ClearMsgBuffIntStatusFlag(base, mb_idx);
-    
-                /* Invoke callback */
-                if (state->callback != NULL)
-                {
-                    state->callback(instance,
-                                    FLEXCAN_EVENT_RXFIFO_WARNING,
-                                    FLEXCAN_MB_HANDLE_RXFIFO,
-                                    state);
-                }
-            }
-            else if (mb_idx == FEATURE_CAN_RXFIFO_OVERFLOW)
-            {
-                FLEXCAN_ClearMsgBuffIntStatusFlag(base, mb_idx);
-    
-                /* Invoke callback */
-                if (state->callback != NULL)
-                {
-                    state->callback(instance,
-                                    FLEXCAN_EVENT_RXFIFO_OVERFLOW,
-                                    FLEXCAN_MB_HANDLE_RXFIFO,
-                                    state);
-                }
-            }
-            else
-            {
-                /* Do Nothing */
-            }
-            
+	CAN_Type * base = g_flexcanBase[instance];
+	flexcan_state_t * state = g_flexcanStatePtr[instance];
+
+	if (mb_idx == FEATURE_CAN_RXFIFO_FRAME_AVAILABLE)
+	{
+		if (state->mbs[FLEXCAN_MB_HANDLE_RXFIFO].state == FLEXCAN_MB_RX_BUSY)
+		{
+			/* Get RX FIFO field values */
+			FLEXCAN_ReadRxFifo(base, state->mbs[FLEXCAN_MB_HANDLE_RXFIFO].mb_message);
+
+			/* Complete receive data */
+			FLEXCAN_CompleteRxMessageFifoData(instance);
+			FLEXCAN_ClearMsgBuffIntStatusFlag(base, mb_idx);
+
+			/* Invoke callback */
+			if (state->callback != NULL)
+			{
+				state->callback(instance,
+						FLEXCAN_EVENT_RXFIFO_COMPLETE,
+						FLEXCAN_MB_HANDLE_RXFIFO,
+						state);
+			}
+		}
+		if (state->mbs[FLEXCAN_MB_HANDLE_RXFIFO].state == FLEXCAN_MB_IDLE)
+		{
+			//THIS LINE IS AN ERROR STATE!?
+			FLEXCAN_ClearMsgBuffIntStatusFlag(base, FEATURE_CAN_RXFIFO_FRAME_AVAILABLE);
+			FLEXCAN_ClearMsgBuffIntStatusFlag(base, FEATURE_CAN_RXFIFO_WARNING);
+			FLEXCAN_ClearMsgBuffIntStatusFlag(base, FEATURE_CAN_RXFIFO_OVERFLOW);
+
+		}
+	}
+	else if (mb_idx == FEATURE_CAN_RXFIFO_WARNING)
+	{
+		FLEXCAN_ClearMsgBuffIntStatusFlag(base, mb_idx);
+
+		/* Invoke callback */
+		if (state->callback != NULL)
+		{
+			state->callback(instance,
+					FLEXCAN_EVENT_RXFIFO_WARNING,
+					FLEXCAN_MB_HANDLE_RXFIFO,
+					state);
+		}
+	}
+	else if (mb_idx == FEATURE_CAN_RXFIFO_OVERFLOW)
+	{
+		FLEXCAN_ClearMsgBuffIntStatusFlag(base, mb_idx);
+
+		/* Invoke callback */
+		if (state->callback != NULL)
+		{
+			state->callback(instance,
+					FLEXCAN_EVENT_RXFIFO_OVERFLOW,
+					FLEXCAN_MB_HANDLE_RXFIFO,
+					state);
+		}
+	}
+	else
+	{
+		/* Do Nothing */
+	}
+
 }
 
 /*FUNCTION**********************************************************************
@@ -1472,79 +1480,86 @@ static inline void FLEXCAN_IRQHandlerRxMB(uint8_t instance, uint32_t mb_idx)
  *END**************************************************************************/
 void FLEXCAN_IRQHandler(uint8_t instance)
 {
-    DEV_ASSERT(instance < CAN_INSTANCE_COUNT);
+	DEV_ASSERT(instance < CAN_INSTANCE_COUNT);
 
-    uint32_t flag_reg = 0;
-    CAN_Type * base = g_flexcanBase[instance];
-    flexcan_state_t * state = g_flexcanStatePtr[instance];
+	uint32_t flag_reg = 0;
+	CAN_Type * base = g_flexcanBase[instance];
+	flexcan_state_t * state = g_flexcanStatePtr[instance];
 
-    /* Get the interrupts that are enabled and ready */
-    uint32_t mb_idx = 0;
-    flag_reg = FLEXCAN_GetMsgBuffIntStatusFlag(base, mb_idx);
+	/* Get the interrupts that are enabled and ready */
+	uint32_t mb_idx = 0;
+	flag_reg = FLEXCAN_GetMsgBuffIntStatusFlag(base, mb_idx);
 
-    while ((flag_reg & 1U) == 0U)
-    {
-        mb_idx++;
-        flag_reg = FLEXCAN_GetMsgBuffIntStatusFlag(base, mb_idx);
+	while ((flag_reg & 1U) == 0U)
+	{
+		mb_idx++;
+		flag_reg = FLEXCAN_GetMsgBuffIntStatusFlag(base, mb_idx);
 
-        if (mb_idx >= FEATURE_CAN_MAX_MB_NUM)
-        {
-            break;
-        }
-    }
+		if (mb_idx >= FEATURE_CAN_MAX_MB_NUM)
+		{
+			break;
+		}
+	}
 
-    /* Check Tx/Rx interrupt flag and clear the interrupt */
-    if(flag_reg != 0U)
-    {
+	/* Check Tx/Rx interrupt flag and clear the interrupt */
+	if(flag_reg != 0U)
+	{
 
-        if (FLEXCAN_IsRxFifoEnabled(base) && (mb_idx <= FEATURE_CAN_RXFIFO_OVERFLOW))
-        {
-            FLEXCAN_IRQHandlerRxFIFO(instance, mb_idx);
-        }
-        else
-        {
-            /* Check mailbox completed reception */
-            if (state->mbs[mb_idx].state == FLEXCAN_MB_RX_BUSY)
-            {
-            	FLEXCAN_IRQHandlerRxMB(instance, mb_idx);
-            }
-        }
+		if (FLEXCAN_IsRxFifoEnabled(base) && (mb_idx <= FEATURE_CAN_RXFIFO_OVERFLOW))
+		{
+			FLEXCAN_IRQHandlerRxFIFO(instance, mb_idx);
+		}
+		else
+		{
+			/* Check mailbox completed reception */
+			if (state->mbs[mb_idx].state == FLEXCAN_MB_RX_BUSY)
+			{
+				FLEXCAN_IRQHandlerRxMB(instance, mb_idx);
+			}
+		}
 
-        /* Check mailbox completed transmission */
-        if (state->mbs[mb_idx].state == FLEXCAN_MB_TX_BUSY)
-        {
-            /* Complete transmit data */
-            FLEXCAN_CompleteTransfer(instance, mb_idx);
+		/* Check mailbox completed transmission */
+		if (state->mbs[mb_idx].state == FLEXCAN_MB_TX_BUSY)
+		{
+			/* Complete transmit data */
+			FLEXCAN_CompleteTransfer(instance, mb_idx);
 
-            if (state->mbs[mb_idx].isRemote)
-            {
-                /* If the frame was a remote frame, clear the flag only if the response was
-                 * not received yet. If the response was received, leave the flag set in order
-                 * to be handled when the user calls FLEXCAN_DRV_RxMessageBuffer. */
-                flexcan_msgbuff_t mb;
-                FLEXCAN_LockRxMsgBuff(base, mb_idx);
-                (void) FLEXCAN_GetMsgBuff(base, mb_idx, &mb);
-                FLEXCAN_UnlockRxMsgBuff(base);
+			if (state->mbs[mb_idx].isRemote)
+			{
+				/* If the frame was a remote frame, clear the flag only if the response was
+				 * not received yet. If the response was received, leave the flag set in order
+				 * to be handled when the user calls FLEXCAN_DRV_RxMessageBuffer. */
+				flexcan_msgbuff_t mb;
+				FLEXCAN_LockRxMsgBuff(base, mb_idx);
+				(void) FLEXCAN_GetMsgBuff(base, mb_idx, &mb);
+				FLEXCAN_UnlockRxMsgBuff(base);
 
-                if (((mb.cs & CAN_CS_CODE_MASK) >> CAN_CS_CODE_SHIFT) == (uint32_t)FLEXCAN_RX_EMPTY)
-                {
-                    FLEXCAN_ClearMsgBuffIntStatusFlag(base, mb_idx);
-                }
-            }
-            else
-            {
-                FLEXCAN_ClearMsgBuffIntStatusFlag(base, mb_idx);
-            }
+				if (((mb.cs & CAN_CS_CODE_MASK) >> CAN_CS_CODE_SHIFT) == (uint32_t)FLEXCAN_RX_EMPTY)
+				{
+					FLEXCAN_ClearMsgBuffIntStatusFlag(base, mb_idx);
+				}
+			}
+			else
+			{
+				FLEXCAN_ClearMsgBuffIntStatusFlag(base, mb_idx);
+			}
 
-            /* Invoke callback */
-            if (state->callback != NULL)
-            {
-                state->callback(instance, FLEXCAN_EVENT_TX_COMPLETE, mb_idx, state);
-            }
-        }
-    }
-    else
-    {
+			/* Invoke callback */
+			if (state->callback != NULL)
+			{
+				state->callback(instance, FLEXCAN_EVENT_TX_COMPLETE, mb_idx, state);
+			}
+		}
+
+		if (FLEXCAN_GetMsgBuffIntStatusFlag(base, mb_idx) != 0U)
+		{
+			/* In case of desynchronized status of the MB to avoid trapping in ISR
+			 * clear the MB flag */
+			FLEXCAN_ClearMsgBuffIntStatusFlag(base, mb_idx);
+		}
+	}
+	else
+	{
 #if FEATURE_CAN_HAS_PRETENDED_NETWORKING
 		/* The pretending Network Feature is present on all CPUs
 		 * only on FLEXCAN Instance 0   */
@@ -1560,17 +1575,19 @@ void FLEXCAN_IRQHandler(uint8_t instance)
 			}
 		}
 #endif
-        uint32_t ecr = FLEXCAN_GetErrorCounters(base);
+		uint32_t ecr = FLEXCAN_GetErrorCounters(base);
 
-        /* Check if any error occurred */
-        if (ecr != 0U)
-        {
-            FLEXCAN_Error_IRQHandler(instance);
-        }
-    }
+		/* Check if any error occurred */
+		if (ecr != 0U)
+		{
+			FLEXCAN_Error_IRQHandler(instance);
+		}
+	}
 
-    return;
+	return;
 }
+
+
 
 /*FUNCTION**********************************************************************
  *

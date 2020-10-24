@@ -1,0 +1,144 @@
+/*@!Encoding:1252*/
+includes
+{
+  
+}
+
+variables
+{
+  message SCA_C23_AR control;
+  mstimer controlTimer;
+  msTimer cycleTimer1;
+  long messageRate = 200;
+  float currentCycle = 0;
+  double propA_timecheck = 0;
+  byte go = 0;
+  int state = 0;
+}
+
+on start
+{
+  openPanel("CyclerPanel");
+  control.byte(0) = 0x07;
+  control.byte(1) = 0;
+  control.byte(2) = 0;
+  control.byte(3) = 0;
+  control.byte(4) = 0;
+  control.byte(5) = 0;
+  control.byte(6) = 0x00;
+  control.byte(7) = 0x00;
+  
+  setTimer(controlTimer, messageRate);
+  @CycleLimit = 50000;
+  setTimer(cycleTimer1, @CycleTime); 
+
+}
+
+
+on timer controlTimer
+{
+  sendControl();
+  
+  setTimer(controlTimer, messageRate);
+}
+
+on message ECP_C02
+{
+  float temp, diff;
+  temp = timeNow();
+  diff = (temp - propA_timecheck)/100; //time in ms
+  
+  if (diff > 150)
+  {
+   write("PropA message dropped or delayed. Time difference is %fl ms, time is %fl ms", diff, temp);
+  }
+  propA_timecheck = temp;
+}
+
+sendControl()
+{
+  //this is an area to do ceck sum and counter if needed
+     
+  //output(control);
+}
+
+on timer cycleTimer1
+{
+  if ((currentCycle <= @CycleLimit) && @startstop)
+  {
+    switch(state)
+   {
+      case 0:  //turn on valve 1 and 2 on each base
+      {
+        control.byte(2) = control.byte(2) ^ 0x05;
+        control.byte(3) = control.byte(3) ^ 0x50;
+        control.byte(5) = control.byte(5) ^ 0x05;
+
+        state++;
+        break;
+      }
+      case 1:  //turn on valve 3 and 4 on each base
+      {
+        control.byte(2) = control.byte(2) ^ 0x50;
+        control.byte(4) = control.byte(4) ^ 0x05;
+        control.byte(5) = control.byte(5) ^ 0x10;
+        control.byte(6) = control.byte(6) ^ 0x10;
+
+        state++;
+        break;
+      }
+      case 2:  //turn on valve 5 and 6 on each base
+      {
+        control.byte(3) = control.byte(3) ^ 0x05;
+        control.byte(4) = control.byte(4) ^ 0x50;
+        control.byte(6) = control.byte(6) ^ 0x40;
+        control.byte(7) = control.byte(7) ^ 0x01;
+        state++;
+        break;
+      }
+            case 3:  //turn off valve 1 and 2 on each base
+      {
+        control.byte(2) = control.byte(2) ^ 0x05;
+        control.byte(3) = control.byte(3) ^ 0x50;
+        control.byte(5) = control.byte(5) ^ 0x05;
+
+        state++;
+        break;
+      }
+            case 4:  //turn off valve 3 and 4 on each base
+      {
+        control.byte(2) = control.byte(2) ^ 0x50;
+        control.byte(4) = control.byte(4) ^ 0x05;
+        control.byte(5) = control.byte(5) ^ 0x10;
+        control.byte(6) = control.byte(6) ^ 0x10;
+
+        state++;
+        break;
+      }
+            case 5:  //turn off valve 5 and 6 on each base
+      {
+        control.byte(3) = control.byte(3) ^ 0x05;
+        control.byte(4) = control.byte(4) ^ 0x50;
+        control.byte(6) = control.byte(6) ^ 0x40;
+        control.byte(7) = control.byte(7) ^ 0x01;
+        state = 0;
+        currentCycle++;
+        @cycleCount = currentCycle;
+        break;
+      }
+      
+      
+  }
+    output(control);
+  }
+ 
+    if (@CycleTime < 1600){
+    @CycleTime == 1600;
+  }
+  setTimer(cycleTimer1, (@CycleTime/6));
+
+}
+
+
+
+
