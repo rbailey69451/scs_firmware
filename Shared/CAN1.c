@@ -397,7 +397,7 @@ void CAN1_Rec_Init(void)
 			{
 					.isRemoteFrame = 0U,
 					.isExtendedFrame = true,
-					.id = PROPB_1D_ID
+					.id = PropB1_BCM_24_LiftAxleStat
 			},
 			{
 					.isRemoteFrame = 0U,
@@ -540,14 +540,16 @@ void CAN1_RecieveMessage(void * parameters)
 			if (LiftAxel3Cmd == Up) pressure3_cmd = 0.0;
 
 			setDesiredHeight(pressure1_cmd, pressure2_cmd, pressure3_cmd );
-
+		}
+		if(messageStruct.messageID == PropB1_BCM_24_LiftAxleStat )
+		{
 			Estimator_U.valve1isopenclosedsignal1 = controller_Y.liftaxel1valve1isopenclosed;
 			Estimator_U.valve1isopenclosedsignal2 = controller_Y.liftaxel2valve1isopenclosed;
 			Estimator_U.valve1isopenclosedsignal3 = controller_Y.liftaxel3valve1isopenclosed;
 
-			Estimator_U.measuredpressurein[0] =  (145.038/255.0)*((float)messageStruct.data.data32_64bits.elacm.values.liftAxel1PresStat);
-			Estimator_U.measuredpressurein[1] =  (145.038/255.0)*((float)messageStruct.data.data32_64bits.elacm.values.liftAxel2PresStat);
-			Estimator_U.measuredpressurein[2] =  (145.038/255.0)*((float)messageStruct.data.data32_64bits.elacm.values.liftAxel3PresStat);
+			Estimator_U.measuredpressurein[0] =  (295.0/255.0)*((float)messageStruct.data.data0_32bits.PropB1BCM24LiftAxleStat.values.liftAxel1PresStat);
+			Estimator_U.measuredpressurein[1] =  (295.0/255.0)*((float)messageStruct.data.data0_32bits.PropB1BCM24LiftAxleStat.values.liftAxel2PresStat);
+			Estimator_U.measuredpressurein[2] =  (295.0/255.0)*((float)messageStruct.data.data0_32bits.PropB1BCM24LiftAxleStat.values.liftAxel3PresStat);
 
 			Estimator_U.estimatedpressurein[0] =  controller_Y.estimatedpressure1[0];
 			Estimator_U.estimatedpressurein[1] =  controller_Y.estimatedpressure1[1];

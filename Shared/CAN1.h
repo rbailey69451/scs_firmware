@@ -166,13 +166,33 @@ typedef union
 {
 	struct
 	{
-		uint32_t unknown5 : 8;
+		uint32_t unknown5 : 32;
+	}values;
+	uint32_t data_reg;
+}ELACM_32_64;
+
+
+typedef union
+{
+	struct
+	{
 		uint32_t liftAxel1PresStat : 8;
 		uint32_t liftAxel2PresStat : 8;
 		uint32_t liftAxel3PresStat : 8;
 	}values;
 	uint32_t data_reg;
-}ELACM_32_64;
+}PropB1_BCM_24_LiftAxleStat_0_32;
+typedef union
+{
+	struct
+	{
+		uint32_t unknown5 : 32;
+
+	}values;
+	uint32_t data_reg;
+}PropB1_BCM_24_LiftAxleStat_32_64;
+
+
 
 typedef union
 {
@@ -670,6 +690,7 @@ typedef struct
 			ASC2_BCM_ELAM_0_32	ASC2BCMELAM;
 			ASC8_BCM_ELAM_0_32	ASC8BCMELAM;
 			ELACM_0_32 elacm;
+			PropB1_BCM_24_LiftAxleStat_0_32	PropB1BCM24LiftAxleStat;
 			ecp_cal_message_0_32 ecp_cal;
 			sca_c2_message_0_32 sca_c2;
 			ecpcan1_message_0_32 ecpcan1;
@@ -691,6 +712,7 @@ typedef struct
 			ASC2_BCM_ELAM_32_64	ASC2BCMELAM;
 			ASC8_BCM_ELAM_32_64	ASC8BCMELAM;
 			ELACM_32_64 elacm;
+			PropB1_BCM_24_LiftAxleStat_32_64 PropB1BCM24LiftAxleStat;
 			ecp_cal_message_32_64 ecp_cal;
 			sca_c2_message_32_64 sca_c2;
 			ecpcan1_message_32_64 ecpcan1;

@@ -3,9 +3,9 @@
  *
  * Code generated for Simulink model 'Estimator'.
  *
- * Model version                  : 1.47
+ * Model version                  : 1.54
  * Simulink Coder version         : 9.3 (R2020a) 18-Nov-2019
- * C/C++ source code generated on : Wed Aug 19 09:56:40 2020
+ * C/C++ source code generated on : Fri Oct 30 10:23:19 2020
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7
@@ -42,13 +42,8 @@ static void rate_scheduler(void)
    * counter is reset when it reaches its limit (zero means run).
    */
   (Estimator_M->Timing.TaskCounters.TID[1])++;
-  if ((Estimator_M->Timing.TaskCounters.TID[1]) > 1) {/* Sample time: [0.02s, 0.0s] */
+  if ((Estimator_M->Timing.TaskCounters.TID[1]) > 9) {/* Sample time: [0.05s, 0.0s] */
     Estimator_M->Timing.TaskCounters.TID[1] = 0;
-  }
-
-  (Estimator_M->Timing.TaskCounters.TID[2])++;
-  if ((Estimator_M->Timing.TaskCounters.TID[2]) > 4) {/* Sample time: [0.05s, 0.0s] */
-    Estimator_M->Timing.TaskCounters.TID[2] = 0;
   }
 }
 
@@ -61,7 +56,7 @@ void Estimator_step(void)
   real32_T rtb_Delay1;
   real32_T rtb_Delay1_idx_0;
   real32_T rtb_Delay1_idx_1;
-  if (Estimator_M->Timing.TaskCounters.TID[2] == 0) {
+  if (Estimator_M->Timing.TaskCounters.TID[1] == 0) {
     /* Outputs for Atomic SubSystem: '<Root>/Estimator' */
     /* Sum: '<S1>/Add3' incorporates:
      *  Inport: '<Root>/estimated pressure in'
@@ -74,14 +69,14 @@ void Estimator_step(void)
      *  Delay: '<S1>/Delay'
      *  Gain: '<S1>/Gain1'
      */
-    Estimator_Y.estimatedpressureerror[0] += 0.5F * rtb_Delay1;
+    Estimator_Y.estimatedpressureerror[0] += 0.2F * rtb_Delay1;
 
     /* Sum: '<S1>/Add3' incorporates:
      *  Gain: '<S1>/Gain'
      *  Inport: '<Root>/estimated pressure in'
      *  Inport: '<Root>/measured pressure in'
      */
-    rtb_Delay1_idx_0 = 3.0F * rtb_Delay1;
+    rtb_Delay1_idx_0 = 2.25F * rtb_Delay1;
     rtb_Delay1 = Estimator_U.measuredpressurein[1] -
       Estimator_U.estimatedpressurein[1];
 
@@ -89,14 +84,14 @@ void Estimator_step(void)
      *  Delay: '<S1>/Delay'
      *  Gain: '<S1>/Gain1'
      */
-    Estimator_Y.estimatedpressureerror[1] += 0.5F * rtb_Delay1;
+    Estimator_Y.estimatedpressureerror[1] += 0.2F * rtb_Delay1;
 
     /* Sum: '<S1>/Add3' incorporates:
      *  Gain: '<S1>/Gain'
      *  Inport: '<Root>/estimated pressure in'
      *  Inport: '<Root>/measured pressure in'
      */
-    rtb_Delay1_idx_1 = 3.0F * rtb_Delay1;
+    rtb_Delay1_idx_1 = 2.25F * rtb_Delay1;
     rtb_Delay1 = Estimator_U.measuredpressurein[2] -
       Estimator_U.estimatedpressurein[2];
 
@@ -104,10 +99,10 @@ void Estimator_step(void)
      *  Delay: '<S1>/Delay'
      *  Gain: '<S1>/Gain1'
      */
-    Estimator_Y.estimatedpressureerror[2] += 0.5F * rtb_Delay1;
+    Estimator_Y.estimatedpressureerror[2] += 0.2F * rtb_Delay1;
 
     /* Gain: '<S1>/Gain' */
-    rtb_Delay1 *= 3.0F;
+    rtb_Delay1 *= 2.25F;
 
     /* Sum: '<S1>/Add4' incorporates:
      *  Delay: '<S1>/Delay1'

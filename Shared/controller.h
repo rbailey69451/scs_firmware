@@ -3,9 +3,9 @@
  *
  * Code generated for Simulink model 'controller'.
  *
- * Model version                  : 1.47
+ * Model version                  : 1.54
  * Simulink Coder version         : 9.3 (R2020a) 18-Nov-2019
- * C/C++ source code generated on : Tue Aug 25 15:02:08 2020
+ * C/C++ source code generated on : Fri Oct 30 10:30:05 2020
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7
@@ -15,6 +15,7 @@
 
 #ifndef RTW_HEADER_controller_h_
 #define RTW_HEADER_controller_h_
+#include <math.h>
 #ifndef controller_COMMON_INCLUDES_
 # define controller_COMMON_INCLUDES_
 #include "rtwtypes.h"
@@ -31,30 +32,27 @@
 # define rtmSetErrorStatus(rtm, val)   ((rtm)->errorStatus = (val))
 #endif
 
-/* Block states (default storage) for system '<S1>/Switch Case Action Subsystem1' */
-typedef struct {
-  boolean_T UnitDelay2_DSTATE;         /* '<S5>/Unit Delay2' */
-  boolean_T UnitDelay5_DSTATE;         /* '<S5>/Unit Delay5' */
-  boolean_T UnitDelay1_DSTATE;         /* '<S5>/Unit Delay1' */
-  boolean_T UnitDelay3_DSTATE;         /* '<S5>/Unit Delay3' */
-  boolean_T Memory_PreviousInput;      /* '<S12>/Memory' */
-} DW_SwitchCaseActionSubsystem1_T;
-
 /* Block states (default storage) for system '<Root>' */
 typedef struct {
   real32_T DiscreteTimeIntegrator_DSTATE[3];/* '<S3>/Discrete-Time Integrator' */
   real32_T UnitDelay1_DSTATE[3];       /* '<S3>/Unit Delay1' */
   real32_T UnitDelay_DSTATE[3];        /* '<S3>/Unit Delay' */
   uint8_T Output_DSTATE;               /* '<S2>/Output' */
-  boolean_T UnitDelay2_DSTATE;         /* '<S4>/Unit Delay2' */
-  boolean_T UnitDelay5_DSTATE;         /* '<S4>/Unit Delay5' */
-  boolean_T UnitDelay1_DSTATE_g;       /* '<S4>/Unit Delay1' */
-  boolean_T UnitDelay3_DSTATE;         /* '<S4>/Unit Delay3' */
-  boolean_T Memory_PreviousInput;      /* '<S10>/Memory' */
-  DW_SwitchCaseActionSubsystem1_T SwitchCaseActionSubsystem2;
-                                      /* '<S1>/Switch Case Action Subsystem2' */
-  DW_SwitchCaseActionSubsystem1_T SwitchCaseActionSubsystem1;
-                                      /* '<S1>/Switch Case Action Subsystem1' */
+  boolean_T UnitDelay2_DSTATE;         /* '<S6>/Unit Delay2' */
+  boolean_T UnitDelay5_DSTATE;         /* '<S6>/Unit Delay5' */
+  boolean_T UnitDelay1_DSTATE_g;       /* '<S6>/Unit Delay1' */
+  boolean_T UnitDelay3_DSTATE;         /* '<S6>/Unit Delay3' */
+  boolean_T UnitDelay2_DSTATE_i;       /* '<S5>/Unit Delay2' */
+  boolean_T UnitDelay5_DSTATE_d;       /* '<S5>/Unit Delay5' */
+  boolean_T UnitDelay1_DSTATE_d;       /* '<S5>/Unit Delay1' */
+  boolean_T UnitDelay3_DSTATE_h;       /* '<S5>/Unit Delay3' */
+  boolean_T UnitDelay2_DSTATE_a;       /* '<S4>/Unit Delay2' */
+  boolean_T UnitDelay5_DSTATE_e;       /* '<S4>/Unit Delay5' */
+  boolean_T UnitDelay1_DSTATE_gn;      /* '<S4>/Unit Delay1' */
+  boolean_T UnitDelay3_DSTATE_p;       /* '<S4>/Unit Delay3' */
+  boolean_T Memory_PreviousInput;      /* '<S14>/Memory' */
+  boolean_T Memory_PreviousInput_e;    /* '<S12>/Memory' */
+  boolean_T Memory_PreviousInput_k;    /* '<S10>/Memory' */
 } DW_controller_T;
 
 /* Constant parameters (default storage) */
@@ -154,9 +152,13 @@ extern RT_MODEL_controller_T *const controller_M;
  * Block '<S1>/Scope' : Unused code path elimination
  * Block '<S4>/Display' : Unused code path elimination
  * Block '<S4>/Display1' : Unused code path elimination
+ * Block '<S4>/Display2' : Unused code path elimination
+ * Block '<S4>/Display3' : Unused code path elimination
+ * Block '<S4>/Display4' : Unused code path elimination
  * Block '<S4>/Scope' : Unused code path elimination
  * Block '<S4>/Scope3' : Unused code path elimination
  * Block '<S4>/Scope6' : Unused code path elimination
+ * Block '<S5>/Abs' : Unused code path elimination
  * Block '<S5>/Display' : Unused code path elimination
  * Block '<S5>/Display1' : Unused code path elimination
  * Block '<S5>/Scope' : Unused code path elimination
