@@ -963,6 +963,26 @@ void CAN1_SendStatus(void * argument)
 							(uint8_t*)payload);
 					ii=ii+1;
 				}
+				payload[0] = (uint8_t)(pressure1_cmd*(255.0/145.038));
+				payload[1] = (uint8_t)(pressure2_cmd*(255.0/145.038));
+				payload[2] = (uint8_t)(pressure3_cmd*(255.0/145.038));
+				payload[3] = 0;
+				payload[4] = 0;
+				payload[5] = 0;
+				payload[6] = 0;
+				payload[7] = 0;
+				result = STATUS_BUSY;
+				ii=0;
+				while((result == STATUS_BUSY) && (ii < 200))
+				{
+					result = FLEXCAN_DRV_Send(
+							CAN_INST_1,
+							STATUS2_TX_MB,
+							&statData4,
+							PropB1_ELAM_00_PressStat,
+							(uint8_t*)payload);
+					ii=ii+1;
+				}
 			} else {
 				Vep1Count++;
 			}

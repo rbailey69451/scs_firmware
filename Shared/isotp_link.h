@@ -40,6 +40,7 @@
 #define	ECUID_ELAM	0x18FDC5D8
 #define	SOFT_ELAM	0x18FEDAD8
 #define	VEP1_ELAM	0x18FEF7D8
+#define	PropB1_ELAM_00_PressStat	0x18FF00D8
 
 #define	address_claim	0x18EE00D8
 
