@@ -85,6 +85,7 @@ uint8_t intcounter,beenhere1,beenhere2,beenhere3,Vep1Count;
 status_t MCALstatus;
 flexcan_data_info_t statData1, statData2, statData3, statData4, statData5;
 uint8_t payload1[8], payload2[8], payload3[8];
+uint8_t ECUSN[10];
 
 uint16_t	dtc_odometer;
 uint8_t		ing_switch_status, ing_switch_status_last;
@@ -93,11 +94,17 @@ ElamCommandDefines		LiftAxel1Cmd, LiftAxel2Cmd, LiftAxel3Cmd;
 float highHeight1, lowHeight1, highHeight2, lowHeight2;
 float pressure1_cmd,pressure2_cmd, pressure3_cmd;
 uint8_t Wing1DesiredAngle, Wing2DesiredAngle;
+uint8_t pressure1_cmd_fb,pressure2_cmd_fb, pressure3_cmd_fb;
 
+uint32_t	PGN;
+byte_T msgComponentID[] = {"INT  *4240729C1*123456789a**"};
+byte_T msgECUID[] = {"4240729C1*123456789a*Rear Chassis*Electronic Lift Axle Module*International**"};
+byte_T msgSOFT[] = {"2*00.90*00.90*"};
+uint8_t MSGLen;
 
 /*--Prototypes--*/
 void checkForValve(uint8_t ,  controlTypeNames );
-
+void j1939Transmit(uint32_t DestinationADD , uint8_t* Message, uint8_t MSGLen, uint16_t PGN);
 /*--CODE--*/
 
 
@@ -436,6 +443,18 @@ void CAN1_Rec_Init(void)
 					.isExtendedFrame = true,
 					.id = SCA_C23_AR_ID
 
+			},
+			{
+					.isRemoteFrame = 0U,
+					.isExtendedFrame = true,
+					.id = RQST_SERV1
+
+			},
+			{
+					.isRemoteFrame = 0U,
+					.isExtendedFrame = true,
+					.id = RQST_SERV2
+
 			}
 
 	};
@@ -457,12 +476,13 @@ void CAN1_Rec_Init(void)
  */
 void CAN1_RecieveMessage(void * parameters)
 {
+	status_t result= STATUS_BUSY;
 	xQueue1 = ( QueueHandle_t) parameters;
 
 	canMessageType messageStruct;
 	flexcan_msgbuff_t recievedData;
 	const static flexcan_msgbuff_t emptyData = {0};
-	uint8_t bitFieldValue;
+	uint8_t bitFieldValue,ii;
 
 	/***************************************************
 	 *			Start CODE
@@ -540,6 +560,10 @@ void CAN1_RecieveMessage(void * parameters)
 			if (LiftAxel3Cmd == Up) pressure3_cmd = 0.0;
 
 			setDesiredHeight(pressure1_cmd, pressure2_cmd, pressure3_cmd );
+			pressure1_cmd_fb=messageStruct.data.data0_32bits.elacm.values.pressure1_cmd;
+			pressure2_cmd_fb=messageStruct.data.data0_32bits.elacm.values.pressure2_cmd;
+			pressure3_cmd_fb=messageStruct.data.data0_32bits.elacm.values.pressure3_cmd;
+
 		}
 		if(messageStruct.messageID == PropB1_BCM_24_LiftAxleStat )
 		{
@@ -568,6 +592,109 @@ void CAN1_RecieveMessage(void * parameters)
 		{
 			LiftAxel3Cmd = messageStruct.data.data0_32bits.ASC8BCMELAM.values.LiftAxle3PosCmd;
 		}
+
+		if(messageStruct.messageID == RQST_SERV1 || RQST_SERV2 )
+		{
+			PGN = ((uint32_t)messageStruct.data.data0_32bits.RQST_SERV.values.PGNMsb << 16)
+				+((uint32_t)messageStruct.data.data0_32bits.RQST_SERV.values.PGNLsb1 << 8)
+				+(uint32_t)messageStruct.data.data0_32bits.RQST_SERV.values.PGNLsb;
+/*
+ * 	ECUID =			64965,
+	CI = 			65259,
+	SOFT = 			65242
+ */
+			switch(PGN)
+			{
+			case ECUID:
+				ConfigSettings_GetNavistarELAMPartNumber(&ECUSN);
+				memcpy(msgECUID,ECUSN, 9);
+				MSGLen = strlen(msgECUID);
+				j1939Transmit(ECUID_ELAM,&msgECUID[0],MSGLen,PGN);
+				break;
+
+			case CI:
+				MSGLen = strlen(msgComponentID);
+				j1939Transmit(CI_ELAM,&msgComponentID[0],MSGLen,PGN);
+				break;
+
+			case SOFT:
+				MSGLen = strlen(msgSOFT);
+				j1939Transmit(SOFT_ELAM,&msgSOFT[0],MSGLen,PGN);
+				break;
+			case DM2:
+				payload3[0] = 0xff;
+				payload3[1] =  0xff;
+				payload3[2] =  0xff;
+				payload3[3] =  0xff;
+				payload3[4] = 0xff;
+				payload3[5] =  0xff;
+				payload3[6] =  0xff;
+				payload3[7] =  0xff;
+				result = STATUS_BUSY;
+				ii=0;
+				while((result == STATUS_BUSY) && (ii < 200))
+				{
+					result = FLEXCAN_DRV_Send(
+							CAN_INST_1,
+							STATUS4_TX_MB,
+							&statData4,
+							DM02_ELAM,
+							(uint8_t*)payload3);
+					ii=ii+1;
+				} //end while
+
+				break;
+
+			case DM3:
+				payload3[0] = 0xff;
+				payload3[1] =  0xff;
+				payload3[2] =  0xff;
+				payload3[3] =  0xff;
+				payload3[4] = 0xff;
+				payload3[5] =  0xff;
+				payload3[6] =  0xff;
+				payload3[7] =  0xff;
+				result = STATUS_BUSY;
+				ii=0;
+				while((result == STATUS_BUSY) && (ii < 200))
+				{
+					result = FLEXCAN_DRV_Send(
+							CAN_INST_1,
+							STATUS4_TX_MB,
+							&statData4,
+							DM03_ELAM,
+							(uint8_t*)payload3);
+					ii=ii+1;
+				} //end while
+
+				break;
+			case DM11:
+				payload3[0] = 0xff;
+				payload3[1] =  0xff;
+				payload3[2] =  0xff;
+				payload3[3] =  0xff;
+				payload3[4] = 0xff;
+				payload3[5] =  0xff;
+				payload3[6] =  0xff;
+				payload3[7] =  0xff;
+				result = STATUS_BUSY;
+				ii=0;
+				while((result == STATUS_BUSY) && (ii < 200))
+				{
+					result = FLEXCAN_DRV_Send(
+							CAN_INST_1,
+							STATUS4_TX_MB,
+							&statData4,
+							DM11_ELAM,
+							(uint8_t*)payload3);
+					ii=ii+1;
+				} //end while
+
+				break;
+			} //end switch
+
+
+		} // end if
 #endif
 		if(messageStruct.messageID == SCA_C23_AR_ID)
 		{
@@ -925,6 +1052,27 @@ void CAN1_SendStatus(void * argument)
 						(uint8_t*)&ACS7ELAM.data);
 				ii=ii+1;
 			}
+			payload[0] = pressure1_cmd_fb;
+			payload[1] = pressure2_cmd_fb;
+			payload[2] = pressure3_cmd_fb;
+			payload[3] = 0;
+			payload[4] = 0;
+			payload[5] = 0;
+			payload[6] = 0;
+			payload[7] = 0;
+			result = STATUS_BUSY;
+			ii=0;
+			while((result == STATUS_BUSY) && (ii < 200))
+			{
+				result = FLEXCAN_DRV_Send(
+						CAN_INST_1,
+						STATUS2_TX_MB,
+						&statData4,
+						PropB1_ELAM_00_PressStat,
+						(uint8_t*)payload);
+				ii=ii+1;
+
+			}
 
 			if (Vep1Count == 10)
 			{
@@ -963,26 +1111,7 @@ void CAN1_SendStatus(void * argument)
 							(uint8_t*)payload);
 					ii=ii+1;
 				}
-				payload[0] = (uint8_t)(pressure1_cmd*(255.0/145.038));
-				payload[1] = (uint8_t)(pressure2_cmd*(255.0/145.038));
-				payload[2] = (uint8_t)(pressure3_cmd*(255.0/145.038));
-				payload[3] = 0;
-				payload[4] = 0;
-				payload[5] = 0;
-				payload[6] = 0;
-				payload[7] = 0;
-				result = STATUS_BUSY;
-				ii=0;
-				while((result == STATUS_BUSY) && (ii < 200))
-				{
-					result = FLEXCAN_DRV_Send(
-							CAN_INST_1,
-							STATUS2_TX_MB,
-							&statData4,
-							PropB1_ELAM_00_PressStat,
-							(uint8_t*)payload);
-					ii=ii+1;
-				}
+
 			} else {
 				Vep1Count++;
 			}
@@ -1084,3 +1213,58 @@ void setHighAndLowHeights(float *heightMap)
 #endif
 }
 
+
+void j1939Transmit(uint32_t DestinationADD , uint8_t* Message, uint8_t MSGLen, uint16_t PGN)
+	{
+	uint8_T	NumMsg = MSGLen/7;
+	uint8_T	NumMsgRe = MSGLen%7;
+	uint8_T loopCtr,payload[8],ii;
+	status_t result;
+
+	if (NumMsgRe>0) NumMsg++;
+
+/*
+ *  BAM Header
+ */
+	payload[0] = 32;
+	payload[1] = MSGLen;
+	payload[2] = 0;
+	payload[3] = NumMsg;
+	payload[4] = 0xff;
+	payload[5] = (uint8_t) PGN;
+	payload[6] = (uint8_t) (PGN>>8);
+	payload[7] = 0x0;
+	result = STATUS_BUSY;
+	ii=0;
+	while((result == STATUS_BUSY) && (ii < 200))
+	{
+		result = FLEXCAN_DRV_Send(
+				CAN_INST_1,
+				STATUS4_TX_MB,
+				&statData4,
+				DestinationADD,
+				(uint8_t*)payload);
+		ii=ii+1;
+	} //end while
+
+
+	for (loopCtr = 1; loopCtr <= NumMsg; loopCtr++)
+		{
+			payload[0] = loopCtr;
+			memcpy(&payload[1], &Message[(loopCtr-1)*7], 7);
+
+			result = STATUS_BUSY;
+			ii=0;
+			while((result == STATUS_BUSY) && (ii < 200))
+			{
+				result = FLEXCAN_DRV_Send(
+						CAN_INST_1,
+						STATUS4_TX_MB,
+						&statData4,
+						DestinationADD,
+						(uint8_t*)payload);
+				ii=ii+1;
+			} //end while
+
+		} // end for
+	}

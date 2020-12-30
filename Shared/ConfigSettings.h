@@ -84,8 +84,14 @@ bool ConfigSettings_GetFalseAccessAttempt();
 void ConfigSettings_SetFalseAccessAttempt(bool input);
 int ConfigSettings_GetExtraSeedValueForRand();
 void ConfigSettings_SetExtraSeedValueForRand(int value);
+
 void ConfigSettings_GetSerialNumber(uint8_t* ECUSN);
 void ConfigSettings_SetSerialNumber(uint8_t* ECUSN);
+
+void ConfigSettings_GetNavistarELAMPartNumber(uint8_t* ECUSN);
+void ConfigSettings_SetNavistarELAMPartNumber(uint8_t* ECUSN);
+
+
 void ConfigSettings_GetSolenoidMap(uint8_t* solenoidMap);
 void ConfigSettings_SetSolenoidMap(uint8_t* solenoidMap);
 void ConfigSettings_GetDiscreteMap(uint8_t* solenoidMap);

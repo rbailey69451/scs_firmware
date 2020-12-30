@@ -53,6 +53,8 @@ typedef struct __attribute__ ((packed))
 	float heightMap[HEIGHT_MAP_SIZE];
 	uint8_t highSpeed;
 	uint8_t lowSpeed;
+	uint8_t	NavistarPartNumber[10];
+	uint8_t	extra[30];
 
 
 
@@ -190,7 +192,24 @@ void ConfigSettings_SetSerialNumber(uint8_t* ECUSN)
 	writeEEPROM();
 }
 
-
+/**
+ * Set the Navistar part number map to EEPROM
+ *
+ */
+void ConfigSettings_SetNavistarELAMPartNumber(uint8_t* ECUSN)
+{
+	memcpy(EEPROMData.NavistarPartNumber, ECUSN, 10);
+	writeEEPROM();
+}
+/**
+ * get the Navistar number from the EEPROM
+ *
+ * @param solenoidMap this is the output value for the solenoid map.
+ */
+void ConfigSettings_GetNavistarELAMPartNumber(uint8_t* ECUSN)
+{
+	memcpy(ECUSN, EEPROMData.NavistarPartNumber, 10);
+}
 
 /**
  * get the Solenoid Map from the EEPROM

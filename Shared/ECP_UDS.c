@@ -588,6 +588,14 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 								PositiveResponseMessageWriteDataByIdentifier(DataIdentifier);
 								break;
 							}
+							case NavistarELAMPartNumber:
+							{
+								uint8_t ECUSN[10];
+								memcpy (ECUSN,&data[3],(size_t)(*Msg_Size-3));
+								ConfigSettings_SetNavistarELAMPartNumber(ECUSN);
+								PositiveResponseMessageWriteDataByIdentifier(DataIdentifier);
+								break;
+							}
 							case VESPTable:
 							{
 								uint8_t solenoidMap[SOLENOID_MAP_SIZE];
@@ -792,6 +800,13 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 						{
 							uint8_t ECUSN[10];
 							ConfigSettings_GetSerialNumber(&ECUSN);
+							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUSN, 10);
+							break;
+						}
+						case NavistarELAMPartNumber:
+						{
+							uint8_t ECUSN[10];
+							ConfigSettings_GetNavistarELAMPartNumber(&ECUSN);
 							PositiveResponseMessageReadDataByIdentifier(DataIdentifier, ECUSN, 10);
 							break;
 						}

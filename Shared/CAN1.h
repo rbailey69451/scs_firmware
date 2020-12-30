@@ -98,6 +98,22 @@ typedef enum
 	SNA = 				0x3
 } twobitValueDefines;
 
+/**************************************************************/
+/*  J1939 PGN values for Navistar                             */
+/**************************************************************/
+/*PGN Defines*/
+
+typedef enum
+{
+	ECUID =			64965,
+	CI = 			65259,
+	SOFT = 			65242,
+	DM2 = 			65227,
+	DM3 = 			65228,
+	DM11 =			65235
+
+} PGNValueDefines;
+
 /*Structure Defines*/
 
 /* message name defines */
@@ -171,6 +187,30 @@ typedef union
 	uint32_t data_reg;
 }ELACM_32_64;
 
+/*************************************************************
+ * define for the RQST_SERV1/2 command message
+ *************************************************************/
+typedef union
+{
+	struct
+	{
+		uint32_t PGNLsb : 8;
+		uint32_t PGNLsb1 : 8;
+		uint32_t PGNMsb : 8;
+		uint32_t unknowen : 8;
+	}values;
+	uint32_t data_reg;
+}RQST_SERV_0_32;
+typedef union
+{
+	struct
+	{
+		uint32_t unknown5 : 32;
+	}values;
+	uint32_t data_reg;
+}RQST_SERV_32_64;
+
+
 
 typedef union
 {
@@ -222,6 +262,7 @@ typedef union
 	{
 		uint32_t LiftAxle1Stat : 3;
 		uint32_t LiftAxle2Stat : 3;
+		uint32_t unknown1 : 2;
 		uint32_t LiftAxle3Stat : 3;
 
 	}values;
@@ -685,6 +726,7 @@ typedef struct
 		//each part of the data is a union of types, only 1 type can be stored
 		union
 		{
+			RQST_SERV_0_32		RQST_SERV;
 			VEP1_ELAM_0_32		VEP1ELAM;
 			ASC7_BCM_ELAM_0_32	ASC7BCMELAM;
 			ASC2_BCM_ELAM_0_32	ASC2BCMELAM;
@@ -707,6 +749,7 @@ typedef struct
 		} data0_32bits; //stores bits 0 - 32
 		union
 		{
+			RQST_SERV_32_64		RQST_SERV;
 			VEP1_ELAM_32_64		VEP1ELAM;
 			ASC7_BCM_ELAM_32_64	ASC7BCMELAM;
 			ASC2_BCM_ELAM_32_64	ASC2BCMELAM;

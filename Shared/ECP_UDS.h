@@ -86,6 +86,7 @@ typedef enum {
 	MBTruckECUIdentificationSWPartNumber = 0xf126,			// Not certain OTP? OR define
 	FreightlinerECUIdentificationSWPartNumber = 0xf127,		// Not certain OTP? OR define
 	MFTBCECUIdentificationSWPartNumber = 0xf128,			// Not certain OTP? OR define
+	NavistarELAMPartNumber = 0xf129,				// EEPROM
 	HardwareVersionInformation = 0xf150,			// EEPROM
 	SoftwareVersionInformation = 0xf151,			// PFlash
 	BootSoftwareVersionInformation = 0xf153,		// PFlash
