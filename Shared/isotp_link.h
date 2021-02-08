@@ -27,14 +27,27 @@
 #define	PropA1_BCM_ELAM	0x18EFD821
 #define	PropB1_BCM_24_LiftAxleStat	0x18FF2421
 #define	PropB1_BCM_F8_VehStat	0x18FFF821
-#define	RQST_SERV1		0x18EAFFF9
-#define	RQST_SERV2		0x18EAFFFA
+#define	RQST_SERV1		0x18EAD8F9
+#define	RQST_SERV2		0x18EAD8FA
+#define	RQST_SERV1a		0x18EAFFF9
+#define	RQST_SERV2a		0x18EAFFFA
+#define	DM01_BCM	0x18FECA21
+#define	DM01_BCM1	0x1CFECA21
+#define	DM01_ECM	0x18FECA00
+#define DM01_ECM1	0x1CFECA00
+
+
+#define PhyCanReqID		0x18DAD8F9					/* CAN identifier for physical requests */
+#define PhyCanRspID		0x18DAF9D8					/* CAN identifier for physical response */
+
 // transmit
 #define	AC_ELAM		0x18EEFFD8
 #define	ASC7_ELAM	0x0CFC51D8
 #define	CI_ELAM		0x18FEEBD8
 #define	DM01_ELAM	0x18FECAD8
+#define	DM01_ELAM1	0x1CFECAD8
 #define	DM02_ELAM	0x18FECBD8
+#define	DM02_ELAM1	0x1CFECBD8
 #define	DM03_ELAM	0x18FECCD8
 #define	DM11_ELAM	0x18FED3FE
 #define	ECUID_ELAM	0x18FDC5D8
@@ -43,6 +56,8 @@
 #define	PropB1_ELAM_00_PressStat	0x18FF00D8
 
 #define	address_claim	0x18EE00D8
+
+
 
 
 /*
@@ -102,8 +117,11 @@
 
 /* ECP UDS CAN Identifiers */
 #define FunCanID		0x18DBFFF1					/* CAN identifier for functional requests */
-#define PhyCanReqID		0x18DADAF1					/* CAN identifier for physical requests */
-#define PhyCanRspID		0x18DAF1DA					/* CAN identifier for physical response */
+
+
+
+//#define PhyCanReqID		0x18DADAF1					/* CAN identifier for physical requests */
+//#define PhyCanRspID		0x18DAF1DA					/* CAN identifier for physical response */
 
 
 // can stuff for legacy stuff - remove before flight

@@ -85,8 +85,8 @@ void securityAccess_Init()
 	/*SA_PROTECTED_ENGINEERING_ACCESS*/
 	AccessTypes[SA_PROTECTED_ENGINEERING_ACCESS].isSupported=true;
 	AccessTypes[SA_PROTECTED_ENGINEERING_ACCESS].isAccess_EngineeringDevelopment=true;
-	AccessTypes[SA_PROTECTED_ENGINEERING_ACCESS].isAccess_ManufacturingProduction=false;
-	AccessTypes[SA_PROTECTED_ENGINEERING_ACCESS].isAccess_Service=false;
+	AccessTypes[SA_PROTECTED_ENGINEERING_ACCESS].isAccess_ManufacturingProduction=true;
+	AccessTypes[SA_PROTECTED_ENGINEERING_ACCESS].isAccess_Service=true;
 	AccessTypes[SA_PROTECTED_ENGINEERING_ACCESS].isAccess_Other=false;
 	AccessTypes[SA_PROTECTED_ENGINEERING_ACCESS].Key_a=0xA806;
 	AccessTypes[SA_PROTECTED_ENGINEERING_ACCESS].Key_b=0;
@@ -261,9 +261,18 @@ void securityAccess_ResetSecurity()
 
 int getKeyForumula1_DPRS2173(uint16_t seed, uint16_t a, uint16_t b, uint16_t c)
 {
-	uint16_t key;
-	key = ((a*seed)+c)%(0x10000);
-	return key;
+//	uint16_t key;
+//	key = ((a*seed)+c)%(0x10000);
+//	return key;
+
+    uint16_t KeyResult = 0;
+    KeyResult = (seed << 8) | (seed >> (sizeof(seed)*8 - 8));  // Left Barrel shift seed by 8 bits
+    KeyResult = ~KeyResult;                               // Complement the value
+    KeyResult = KeyResult * 0x05;                         // Multiply by 5
+    KeyResult = KeyResult & 0xa5a5;                       // AND with 0xa5a5
+    KeyResult = KeyResult & 0xFFFF;                       // 16 LSB bits
+    return KeyResult;
+
 }
 
 

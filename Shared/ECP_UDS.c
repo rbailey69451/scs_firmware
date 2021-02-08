@@ -39,7 +39,7 @@
 
 // time to wait before reset after reset request
 // Should provide enough time for messages to get sent should be less than time out P2 (10761 figure 15.3-2)
-#define RESET_WAIT pdMS_TO_TICKS(1000)
+#define RESET_WAIT pdMS_TO_TICKS(500)
 
 /* Function declarations */
 void	UDS_parse (uint8_t *, uint16_t *);
@@ -117,6 +117,8 @@ struct
 	uint8_t Child2Version[13];
 }SwPartNumberAggregator;
 
+uint8_t	MsgData[10];
+
 /*--CODE--*/
 
 
@@ -142,18 +144,12 @@ void IMI_UDS(void * argument)
 		WhoAmI = main_ecp;
 	}
 
-	switch (WhoAmI)
-	{
-	default:
-	case main_ecp:	mySendLink = &g_phylink;		break;
-	case child1:	mySendLink = &g_Can2PtoC1Link;	break;
-	case child2:	mySendLink = &g_Can2PtoC2Link;	break;
-	}
-
+mySendLink = &g_phylink;
 
 	/* Depending on what caused the processor to restart
 	 * we may need to send a positive response.
 	 */
+//	vTaskDelay ( RESET_WAIT );
 	checkAndSendRestartMessage();
 
 
@@ -167,17 +163,14 @@ void IMI_UDS(void * argument)
 		 * that relies on BOOLEANS that are set ONLY after
 		 * we receive a response from tester present.
 		 */
-		sendTesterPresentToChild(child1);
-		sendTesterPresentToChild(child2);
+//		sendTesterPresentToChild(child1);
+//		sendTesterPresentToChild(child2);
 	}
 
 
 	for( ;; )
 	{
-		switch (WhoAmI)
-		{
-		default:
-		case main_ecp:
+
 			/* Poll link to handle multiple frame transmission */
 			isotp_poll_ts(&g_phylink);
 			isotp_poll_ts(&g_funclink);
@@ -223,53 +216,6 @@ void IMI_UDS(void * argument)
 			{
 				payload_size = 0;
 			}
-			break;
-		case child1:
-			/* Poll link to handle multiple frame transmission */
-			isotp_poll_ts(&g_Can2PtoC1Link);
-
-			payload_size = UDS_GetIsotpLinkRecvBufSize(&g_Can2PtoC1Link);
-			ret = isotp_receive_ts(&g_Can2PtoC1Link, UDS_GetIsotpLinkRecvBuf(&g_Can2PtoC1Link), payload_size, &out_size);
-			if (ISOTP_RET_OK == ret) {
-				/* Messages are UDS Requests from parent */
-				UDS_parse(UDS_GetIsotpLinkRecvBuf(&g_Can2PtoC1Link),&out_size);
-				ParentPresent = true;
-			} else
-			{
-				payload_size = 8;
-			}
-
-			// Send Tester present response until we hear from parent (main_ecp)
-			if ((ParentPresent == false) && (ParentCheck-- <= 0))
-			{
-				PositiveResponseMessageSimple(0x7E, TesterPresentPPR);
-				ParentCheck = PARENTCHECK_DELAY;
-			}
-			break;
-
-		case child2:
-			/* Poll link to handle multiple frame transmission */
-			isotp_poll_ts(&g_Can2PtoC2Link);
-
-			payload_size = UDS_GetIsotpLinkRecvBufSize(&g_Can2PtoC2Link);
-			ret = isotp_receive_ts(&g_Can2PtoC2Link, UDS_GetIsotpLinkRecvBuf(&g_Can2PtoC2Link), payload_size, &out_size);
-			if (ISOTP_RET_OK == ret) {
-				/* Messages are UDS Requests from parent */
-				UDS_parse(UDS_GetIsotpLinkRecvBuf(&g_Can2PtoC2Link),&out_size);
-				ParentPresent = true;
-			} else
-			{
-				payload_size = 8;
-			}
-
-			// Send Tester present response until we hear from parent (main_ecp)
-			if ((ParentPresent == false) && (ParentCheck-- <= 0))
-			{
-				PositiveResponseMessageSimple(0x7E, TesterPresentPPR);
-				ParentCheck = PARENTCHECK_DELAY;
-			}
-			break;
-		}
 
 		//A value of zero allows another task to run, but will come back to this one the others are done.
 		vTaskDelay(1);
@@ -285,7 +231,7 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 	{
 	case DiagnosticSessionControl:
 	{
-		UDS_sendToChildren(data, *Msg_Size);
+//		UDS_sendToChildren(data, *Msg_Size);
 		bool resetRequired = false;
 		// set resetRequired to be true when reset is needed
 		// See 10761 figure 15.3-1 and 15.3-2
@@ -304,8 +250,9 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 			UDSMode = ProgrammingSession;
 			ConfigSettings_SetSessionControl(UDSMode);
 			ConfigSettings_SetReasonForRestart(RestartReason_SessionControl_DefaultSession);
-			NegativeResponseMessage(DiagnosticSessionControl, RequestCorrectRecievedResponsePending);
+//			NegativeResponseMessage(DiagnosticSessionControl, RequestCorrectRecievedResponsePending);
 			resetRequired =true;
+//			S32K144_SystemSoftwareReset();
 			break;
 		case ProgrammingSessionNPPR:
 			UDSMode = ProgrammingSession;
@@ -339,7 +286,7 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 	}
 	break;
 	case EcuReset:
-		UDS_sendToChildren(data, *Msg_Size);
+//		UDS_sendToChildren(data, *Msg_Size);
 		switch (data[1])
 		{
 		case HardResetPPR:
@@ -366,7 +313,7 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 		}
 		break;
 		case CommunicationControl:
-			UDS_sendToChildren(data, *Msg_Size);
+//			UDS_sendToChildren(data, *Msg_Size);
 			switch (data[1])
 			{
 			case EnableRxAndTxPPR:
@@ -389,7 +336,7 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 			} //End Switch data[1]
 			break;
 			case TesterPresent:
-				UDS_sendToChildren(data, *Msg_Size);
+//				UDS_sendToChildren(data, *Msg_Size);
 				switch (data[1])
 				{
 				case TesterPresentPPR:
@@ -398,6 +345,7 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 					break;
 				case TesterPresentNPPR:
 					TesterPresentStat = true;
+//					PositiveResponseMessageSimple(0x7E, TesterPresentPPR);
 					break;
 				default:
 					NegativeResponseMessage(TesterPresent, SubFunctionNotSupported);
@@ -411,7 +359,7 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 					DTC_ReadDTCInformation(data, *Msg_Size);
 					break;
 				case ControlDtcSetting:
-					UDS_sendToChildren(data, *Msg_Size);
+//					UDS_sendToChildren(data, *Msg_Size);
 					switch (data[1])
 					{
 					case ControlDTCSettingOnPPR:
@@ -493,7 +441,7 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 								tempBuf[0] = SecurityAccess;
 								tempBuf[1] = accessType-1; //Currently sending the key, so -1 is the request for seed.
 								/* Send a request for seed to the children */
-								UDS_sendToChildren(tempBuf, 2);
+//								UDS_sendToChildren(tempBuf, 2);
 							}
 
 							/* reset the securityAccessAgregator structure */
@@ -633,7 +581,7 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 								//forward this message to child1
 								if (WhoAmI == main_ecp)
 								{
-									UDS_sendToChildren(data, *Msg_Size);
+//									UDS_sendToChildren(data, *Msg_Size);
 								}
 								else
 								{
@@ -758,7 +706,7 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 								tempBuf[1] = (FreightlinerECUIdentificationSWPartNumber>>8)&0xFF;
 								tempBuf[2] = (FreightlinerECUIdentificationSWPartNumber)&0xFF;
 								/* Send a request for seed to the children */
-								UDS_sendToChildren(tempBuf, 3);
+//								UDS_sendToChildren(tempBuf, 3);
 							}
 							break;
 						}
@@ -987,6 +935,26 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 					{
 						uint16_t RoutineIdentifier;
 						RoutineIdentifier = (((uint32_t)data[2]) << 8) | ((uint32_t)data[3]);
+						if (RoutineIdentifier == RoutinecheckProgrammingPreconditions)
+						{
+							uint8_t subFunction = data[1];
+							uint16_t routineIdentifier = ((uint16_t)data[2]) << 8 | ((uint16_t)data[3]);
+							PositiveResponseMessageRoutineControl(subFunction, routineIdentifier, NULL, 0);
+							break;
+						}
+						if (RoutineIdentifier == RoutinecalculateChecksum)
+						{
+							uint8_t subFunction = data[1];
+							uint16_t routineIdentifier = ((uint16_t)data[2]) << 8 | ((uint16_t)data[3]);
+							MsgData[0]=0;
+							MsgData[1]=0x0fa;
+							MsgData[2]=0x0ce;
+							MsgData[3]=0x55;
+							MsgData[4]=0x55;
+
+							PositiveResponseMessageRoutineControl(subFunction, routineIdentifier, MsgData, 5);
+							break;
+						}
 						if(isSystemLocked())
 						{
 							NegativeResponseMessage(RoutineControl,SecurityAccessDenied);
@@ -1277,8 +1245,8 @@ bool UDS_isChild2Present( void )
 int UDS_numberOfChildrenPresent( void )
 {
 	int numPresent = 0;
-	if(Child1Present == true) numPresent++;
-	if(Child2Present == true) numPresent++;
+//	if(Child1Present == true) numPresent++;
+//	if(Child2Present == true) numPresent++;
 	return numPresent;
 }
 
@@ -1286,11 +1254,11 @@ void UDS_sendToChildren(const uint8_t payload[], uint16_t size)
 {
 	if(UDS_isChild1Present())
 	{
-		isotpSendToChild(child1, payload, size );
+//		isotpSendToChild(child1, payload, size );
 	}
 	if(UDS_isChild2Present())
 	{
-		isotpSendToChild(child2, payload, size );
+//		isotpSendToChild(child2, payload, size );
 	}
 }
 
@@ -2208,7 +2176,7 @@ void	UDS_parse_response (uint8_t * data, uint16_t *Msg_Size, WhatAmI_states chil
 		{
 			if (Child1Present == false)
 			{
-				sendTesterPresentToChild(child1);
+//				sendTesterPresentToChild(child1);
 				Child1Present = true;
 			}
 		}
@@ -2216,7 +2184,7 @@ void	UDS_parse_response (uint8_t * data, uint16_t *Msg_Size, WhatAmI_states chil
 		{
 			if (Child2Present == false)
 			{
-				sendTesterPresentToChild(child2);
+//				sendTesterPresentToChild(child2);
 				Child2Present = true;
 			}
 		}

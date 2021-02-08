@@ -113,6 +113,7 @@ isValveTransitioning valveTransitionCheck; //check for a current valve transitio
 void valveTransition(void * parameters); //rtos task to open or close a valve
 AppStatusTypeDef valveInit(void);
 void clearPWMDirections(void);
+void valveTest(void);
 
 
 

@@ -20,11 +20,13 @@
 #include "SEGGER_RTT.h"
 #include "ConfigSettings.h"
 #include "utilities.h"
-#include "UDS_DTC.h"
+#include "J1939_DTC.h"
 
 
 //How different the valve current ADC readings can be before we throw an error
 #define CURRENT_ERROR_DIF 500
+#define Open 0
+#define Shorted 1
 
 
 /*--Variables--*/
@@ -42,8 +44,11 @@ void clearValvePins(void);
 void endValveTransition(bool isEarlyEnd);
 void clearValvesPWM(void);
 bool AdcInputGood (uint32_t inputCurrent0, uint32_t inputCurrent1, uint32_t allowedError);
+bool safeToDriveValve;
 uint32_t valveCurrentAverage (void);
-bool valveTest(void);
+
+uint8_t battAvghighcounter,battAvgLowcounter;
+
 void ifChildSendState(int valveIndex);
 
 
@@ -98,9 +103,7 @@ AppStatusTypeDef valveInit(void)
 
 
 	AppStatusTypeDef AppStatus = APP_OK;
-
-
-
+	safeToDriveValve =true;
 	return AppStatus;
 }
 
@@ -166,7 +169,7 @@ void valveTransition(void * parameters)
 	for ( ;; )
 	{
 
-		if(!valveTransitionCheck.isTransitioning) //make sure a valve is not currently transitioning
+		if(!valveTransitionCheck.isTransitioning || !ValveTestInProgress) //make sure a valve is not currently transitioning
 		{
 			QueueHandle_t xQueue1;
 
@@ -189,13 +192,10 @@ void valveTransition(void * parameters)
 
 
 				//Run the valve test code
-				if(valveTest())
+				if(safeToDriveValve)
 				{
 
-
 					AppStatus = valveDirectionSet(ValveDir);
-
-
 					AppStatus = startValveTransition(Valve, ValveDir);
 
 					/*
@@ -210,8 +210,6 @@ void valveTransition(void * parameters)
 					vTaskDelay(5);
 
 					clearValvePins();
-					valveTest();
-
 				}
 				else
 				{
@@ -241,6 +239,29 @@ void setPWMModulation()
 {
 	uint32_t batt0 = analogValues.BATT_VALUE0;
 	uint32_t batt1 = analogValues.BATT_VALUE1;
+	uint32_t battAvg = ((batt0+batt1)/2);
+	if (battAvg > 2958)
+	{
+		if (battAvghighcounter < 31) battAvghighcounter++;
+		if (battAvghighcounter ==30) PowerHighsetdtc();
+	}
+	else
+	{
+		battAvghighcounter =0;
+		PowerHighcleardtc();
+	}
+
+	if (battAvg < 1672)
+	{
+		if (battAvgLowcounter < 31) battAvgLowcounter++;
+		if (battAvgLowcounter ==30) PowerLowsetdtc();
+	}
+	else
+	{
+		battAvgLowcounter =0;
+		PowerLowcleardtc();
+	}
+/*
 /*
 	if (!AdcInputGood(batt0,batt1,CURRENT_ERROR_DIF))
 	{
@@ -474,224 +495,228 @@ uint32_t valveCurrentAverage (void)
  * Notes: 	Test all the valves to see there is any open or shorts
  */
 
-bool valveTest(void)
+void	valveTest(void)
 {
 
-/**************************************************************
- * this code stops the valve test from happening
- * needs to be delt with for safety reasons
- *************************************************************/
-	bool safeToDriveValve = true;
-	return safeToDriveValve;
-/************************************************************/
-
-
-	//Set PWM to a Safely short setting
-	turnOffPWM();
-	FTM_DRV_SetChnCountVal(FTM0, 0, 500);
-	FTM_DRV_SetSoftwareTriggerCmd(FTM0, true);
-	clearValvePins();
-
-
-	if(xSemaphoreTake(xAdcMutex, pdMS_TO_TICKS(100)))
+	if(!valveTransitionCheck.isTransitioning)
 	{
-		//Used to help the field decay if a valve was switched just before this call
-		vTaskDelay(2);
-		read_adc_chx();
-
-		//open test
-		for(uint8_t v =0; v<= NUM_SOLINOIDS_CHIP; v++)
-		{
-
-
-			if(!(0==v))
-			{
-				selectGPIOValve(v-1);
-			}
-			valveDirectionSet(VALVE_OPEN);
-			setPWMModulation();
-			turnOnPWM();
-			vTaskDelay(2);
-			convertAdcChan();
-
-
-			for(uint16_t t =0; t<0xffff; t++ )
-			{
-				if(is_adc_done())
-					break;
-			}
-			read_adc_chx();
-			//test for current
-			valveIndexCurrentDef[v].open = valveCurrentAverage();
-
-		}
-		//close test
-
-		clearValvePins();
-		for(uint8_t v =0; v<= NUM_SOLINOIDS_CHIP; v++)
-		{
-
-
-			if(!(0==v))
-			{
-				selectGPIOValve(v-1);
-			}
-
-			valveDirectionSet(VALVE_CLOSED);
-			turnOnPWM();
-			vTaskDelay(2);
-			convertAdcChan();
-
-			for(uint16_t t =0; t<0xffff; t++ )
-			{
-				if(is_adc_done())
-					break;
-			}
-			read_adc_chx();
-			//test for current
-			valveIndexCurrentDef[v].close = valveCurrentAverage();
-		}
-
+		ValveTestInProgress = true;
+		//Set PWM to a Safely short setting
 		turnOffPWM();
+		FTM_DRV_SetChnCountVal(FTM0, 0, 500);
+		FTM_DRV_SetSoftwareTriggerCmd(FTM0, true);
 		clearValvePins();
 
-		//Do a bunch of math to figure what we are todo with all these values
-		//nominal values are 200counts for open and 160 for close...
-		//an empty location usually reads 0 counts.
-		if((valveIndexCurrentDef[0].open >= 30) || (valveIndexCurrentDef[0].close >= 30) )
+
+		if(xSemaphoreTake(xAdcMutex, pdMS_TO_TICKS(100)))
 		{
-			//the board has a short causing a valve to be connected.
-			boardTestStatus(false);
-			safeToDriveValve = false;
-			//Board is bad, so we need to take an average of all the present valves and see which one is the odd one out
-			uint32_t openAverage = 0;
-			uint32_t closeAverage = 0;
-			uint8_t valveCount =0;
-			bool failedDirectionIsOpen;
-			if(valveIndexCurrentDef[0].open >= 30)
+			//Used to help the field decay if a valve was switched just before this call
+			vTaskDelay(2);
+			read_adc_chx();
+
+			//open test
+			for(uint8_t v =0; v<= NUM_SOLINOIDS_CHIP; v++)
 			{
-				failedDirectionIsOpen = true;
-			}
-			else if (valveIndexCurrentDef[0].close >= 30)
-			{
-				failedDirectionIsOpen = false;
-			}
-			else
-			{
-				//A dual point failure has happened and we can't safely proceeded
-			}
-			//Find the number of valves and their average current
-			for(uint8_t v =1; v<= NUM_SOLINOIDS_CHIP; v++)
-			{
-				if((valveIndexCurrentDef[v].open >= 30)&&(valveIndexCurrentDef[v].close >= 30))
+
+
+				if(!(0==v))
 				{
-					valveIndexCurrentDef[v].present = true;
+					selectGPIOValve(v-1);
+				}
+				valveDirectionSet(VALVE_OPEN);
+//				setPWMModulation();
+				turnOnPWM();
+				vTaskDelay(1);
+				convertAdcChan();
 
-					openAverage = (openAverage + valveIndexCurrentDef[v].open);
-					closeAverage = (closeAverage + valveIndexCurrentDef[v].close);
 
-					valveCount++;
+				for(uint16_t t =0; t<0xffff; t++ )
+				{
+					if(is_adc_done())
+						break;
+				}
+				read_adc_chx();
+				//test for current
+				valveIndexCurrentDef[v].open = valveCurrentAverage();
+
+			}
+			//close test
+
+			clearValvePins();
+			for(uint8_t v =0; v<= NUM_SOLINOIDS_CHIP; v++)
+			{
+
+
+				if(!(0==v))
+				{
+					selectGPIOValve(v-1);
+				}
+
+				valveDirectionSet(VALVE_CLOSED);
+				turnOnPWM();
+				vTaskDelay(1);
+				convertAdcChan();
+
+				for(uint16_t t =0; t<0xffff; t++ )
+				{
+					if(is_adc_done())
+						break;
+				}
+				read_adc_chx();
+				//test for current
+				valveIndexCurrentDef[v].close = valveCurrentAverage();
+			}
+
+			turnOffPWM();
+			clearValvePins();
+
+			//Do a bunch of math to figure what we are todo with all these values
+			//nominal values are 200counts for open and 160 for close...
+			//an empty location usually reads 0 counts.
+			if((valveIndexCurrentDef[0].open >= 30) || (valveIndexCurrentDef[0].close >= 30) )
+			{
+				//the board has a short causing a valve to be connected.
+				//boardTestStatus(false);
+				safeToDriveValve = false;
+				//Board is bad, so we need to take an average of all the present valves and see which one is the odd one out
+				uint32_t openAverage = 0;
+				uint32_t closeAverage = 0;
+				uint8_t valveCount =0;
+				bool failedDirectionIsOpen;
+				if(valveIndexCurrentDef[0].open >= 30)
+				{
+					failedDirectionIsOpen = true;
+				}
+				else if (valveIndexCurrentDef[0].close >= 30)
+				{
+					failedDirectionIsOpen = false;
 				}
 				else
 				{
-					valveIndexCurrentDef[v].present = false;
+					//A dual point failure has happened and we can't safely proceeded
 				}
-
-			}
-			openAverage = openAverage/valveCount;
-			closeAverage = closeAverage/valveCount;
-			//now that we have the average and know what valves are in in place
-			//find out which one is the damaged channel
-			for(uint8_t v =1; v<= NUM_SOLINOIDS_CHIP; v++)
-			{
-				if (valveIndexCurrentDef[v].present == true)
+				//Find the number of valves and their average current
+				for(uint8_t v =1; v<= NUM_SOLINOIDS_CHIP; v++)
 				{
-					int32_t compareCurrent=0;
-					if(failedDirectionIsOpen == true)
+					if((valveIndexCurrentDef[v].open >= 30)&&(valveIndexCurrentDef[v].close >= 30))
 					{
-						compareCurrent= openAverage - valveIndexCurrentDef[v].open;
+						valveIndexCurrentDef[v].present = true;
+
+						openAverage = (openAverage + valveIndexCurrentDef[v].open);
+						closeAverage = (closeAverage + valveIndexCurrentDef[v].close);
+
+						valveCount++;
 					}
 					else
 					{
-						compareCurrent = closeAverage - valveIndexCurrentDef[v].close;
+						valveIndexCurrentDef[v].present = false;
 					}
-					if(compareCurrent > FAILED_VALVE_THREASHOLD)
+
+				}
+				openAverage = openAverage/valveCount;
+				closeAverage = closeAverage/valveCount;
+				//now that we have the average and know what valves are in in place
+				//find out which one is the damaged channel
+				for(uint8_t v =1; v<= NUM_SOLINOIDS_CHIP; v++)
+				{
+					if (valveIndexCurrentDef[v].present == true)
 					{
-						//found the Failed valve location! drive it to the desired state!
-						if(valveCurrentStates[v-1].valveState <= VALVE_CLOSED)
+						int32_t compareCurrent=0;
+						if(failedDirectionIsOpen == true)
 						{
-							//but only if it already has a valid state
-							valveDirectionSet(valveCurrentStates[v-1].valveState);
-							selectGPIOValve(v-1);
-							FTM_DRV_SetChnCountVal(FTM0, 0, 2500);
-							FTM_DRV_SetSoftwareTriggerCmd(FTM0, true);
-							turnOnPWM();
-							vTaskDelay(100);
-							turnOffPWM();
-							clearValvePins();
+							compareCurrent= openAverage - valveIndexCurrentDef[v].open;
 						}
 						else
 						{
-							//The valve does not have a valid state so we should not try to drive it
-							valveCurrentStates[v-1].valveState = VALVE_ERR;
-							ifChildSendState(v-1);
+							compareCurrent = closeAverage - valveIndexCurrentDef[v].close;
 						}
+						if(compareCurrent > FAILED_VALVE_THREASHOLD)
+						{
+							//found the Failed valve location! drive it to the desired state!
+							if(valveCurrentStates[v-1].valveState <= VALVE_CLOSED)
+							{
+								//but only if it already has a valid state
+								valveDirectionSet(valveCurrentStates[v-1].valveState);
+								selectGPIOValve(v-1);
+								FTM_DRV_SetChnCountVal(FTM0, 0, 2500);
+								FTM_DRV_SetSoftwareTriggerCmd(FTM0, true);
+								turnOnPWM();
+								vTaskDelay(100);
+								turnOffPWM();
+								clearValvePins();
+							}
+							else
+							{
+								//The valve does not have a valid state so we should not try to drive it
+								valveCurrentStates[v-1].valveState = VALVE_ERR;
+								ifChildSendState(v-1);
+							}
 
+						}
 					}
 				}
 			}
+			else
+			{
+				//board does not have fault
+				//boardTestStatus(true);
+				//Board is fine, so test each valve
+				for(uint8_t v =1; v<= NUM_SOLINOIDS_CHIP; v++)
+				{
+
+					bool hasValvePassed = true;
+					//check if current was to high
+					if((valveIndexCurrentDef[v].open >= 300) || (valveIndexCurrentDef[v].close >= 300) )
+						{
+							//This valve is pulling to much current
+							hasValvePassed = false;
+							valveTestStatus(hasValvePassed, v-1, Shorted);
+						}
+						//Check if current was to low
+						else
+						{
+							hasValvePassed = true;
+							valveTestStatus(hasValvePassed, v-1, Shorted);
+						}
+
+					if((valveIndexCurrentDef[v].open <= 50) || (valveIndexCurrentDef[v].close <= 50) )
+						{
+							//This valve is open/missing
+							hasValvePassed = false;
+							valveTestStatus(hasValvePassed, v-1, Open);
+						}
+						else
+						{
+							//valve is normal
+							hasValvePassed = true ;
+							valveTestStatus(hasValvePassed, v-1, Open);
+						}
+
+				}
+			}
+
+			//give the mutex back
+			xSemaphoreGive(xAdcMutex);
+
 		}
 		else
 		{
-			//board does not have fault
-			boardTestStatus(true);
-			//Board is fine, so test each valve
-			for(uint8_t v =1; v<= NUM_SOLINOIDS_CHIP; v++)
-			{
-
-				bool hasValvePassed = true;
-				//check if current was to high
-				if((valveIndexCurrentDef[v].open >= 300) || (valveIndexCurrentDef[v].close >= 300) )
-				{
-					//This valve is pulling to much current
-					hasValvePassed = false;
-				}
-				//Check if current was to low
-				else if((valveIndexCurrentDef[v].open <= 50) || (valveIndexCurrentDef[v].close <= 50) )
-				{
-					//This valve is open/missing
-					hasValvePassed = false;
-				}
-				else
-				{
-					//valve is normal
-					hasValvePassed = true ;
-				}
-				//we subtract one as the ValveId starts at 0 while the Current reading starts at 1
-				valveTestStatus(hasValvePassed, v-1);
-			}
+			//Error getting ADC Mutex
 		}
+		if(safeToDriveValve == true)
+		{
+			//Set PWM back to normal strength
+			FTM_DRV_SetChnCountVal(FTM0, 0, 2500);
+			FTM_DRV_SetSoftwareTriggerCmd(FTM0, true);
+		}
+		else
+		{
+			FTM_DRV_SetChnCountVal(FTM0, 0, 500);
+			FTM_DRV_SetSoftwareTriggerCmd(FTM0, true);
+		}
+	//	return safeToDriveValve = true;
 
-		//give the mutex back
-		xSemaphoreGive(xAdcMutex);
-
 	}
-	else
-	{
-		//Error getting ADC Mutex
-	}
-	if(safeToDriveValve == true)
-	{
-		//Set PWM back to normal strength
-		FTM_DRV_SetChnCountVal(FTM0, 0, 2500);
-		FTM_DRV_SetSoftwareTriggerCmd(FTM0, true);
-	}
-	else
-	{
-		FTM_DRV_SetChnCountVal(FTM0, 0, 500);
-		FTM_DRV_SetSoftwareTriggerCmd(FTM0, true);
-	}
-	return safeToDriveValve = true;
-//	return safeToDriveValve;
-
+	ValveTestInProgress = false;
+	setPWMModulation();
 }

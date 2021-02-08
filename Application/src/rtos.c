@@ -108,7 +108,7 @@ void rtos_start( void )
     valveInit();
     isotpInit();
     securityAccess_Init(); //Requires ConfigSettings
-    UDS_DTC_Init();
+    J1939_DTC_Init();
 //    FTM1_init();
 /*
  * set up power mode initialization

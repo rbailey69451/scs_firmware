@@ -159,7 +159,7 @@ void IMI_NM_can( canMessageType* message)
 
 // start the sleep delay timer
 			xTimerStart(xOneShotTimer2,0);
-			//send out the sleep message to the childeren!
+			//send out the sleep message to the children!
 			CAN2_SendChildNmMessage(true);
 		}
 //Wake up message if we are not already awake

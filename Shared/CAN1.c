@@ -30,11 +30,12 @@
 #include "ECP_UDS.h"
 #include "SEGGER_SYSVIEW.h"
 #include "isotp_link.h"
-#include "UDS_DTC.h"
+#include "J1939_DTC.h"
 #include "allInOneDefines.h"
 #include "control.h"
 #include "Estimator.h"
 #include "controller.h"
+#include "Valves.h"
 
 /*--Defines--*/
 
@@ -80,7 +81,7 @@ QueueHandle_t xQueue1;
 port_interrupt_config_t temp;
 pins_channel_type_t temp1;
 pins_channel_type_t temp2;
-uint8_t intcounter,beenhere1,beenhere2,beenhere3,Vep1Count;
+uint8_t intcounter,beenhere1,beenhere2,beenhere3,Vep1Count,VehSleepStat;
 
 status_t MCALstatus;
 flexcan_data_info_t statData1, statData2, statData3, statData4, statData5;
@@ -95,12 +96,18 @@ float highHeight1, lowHeight1, highHeight2, lowHeight2;
 float pressure1_cmd,pressure2_cmd, pressure3_cmd;
 uint8_t Wing1DesiredAngle, Wing2DesiredAngle;
 uint8_t pressure1_cmd_fb,pressure2_cmd_fb, pressure3_cmd_fb;
+uint8_t	BCMDM1Counter,ECMDM1Counter;
+uint8_t VehMessageCounter,VehMessageCounterLast,VehMessageCounterErrorCounter,VehMessageCounterGoodCounter;
+uint8_t VehIgnGridStatLast,VehIgnGridStat;
 
 uint32_t	PGN;
 byte_T msgComponentID[] = {"INT  *4240729C1*123456789a**"};
 byte_T msgECUID[] = {"4240729C1*123456789a*Rear Chassis*Electronic Lift Axle Module*International**"};
-byte_T msgSOFT[] = {"2*00.90*00.90*"};
-uint8_t MSGLen;
+byte_T msgSOFT[] = {"2*01.10*01.10*"};
+
+uint8_t msgDTC[100];
+
+uint8_t MSGLen,MesLen;
 
 /*--Prototypes--*/
 void checkForValve(uint8_t ,  controlTypeNames );
@@ -292,6 +299,8 @@ AppStatusTypeDef CAN1_Init(void)
 	status_t MCALstatus;
 
 	dtc_odometer = 0x0FFFF;
+	ECMDM1Counter=0;
+	BCMDM1Counter=0;
 
 	beenhere1 = 0;
 	beenhere2 = 0;
@@ -393,67 +402,103 @@ void CAN1_Rec_Init(void)
 	const flexcan_id_table_t IDTable[] = {
 			{
 					.isRemoteFrame = 0U,
-					.isExtendedFrame = true,
+					.isExtendedFrame = true,	//0
 					.id = ASC2_BCM_ELAM
 			},
 			{
 					.isRemoteFrame = 0U,
-					.isExtendedFrame = true,
+					.isExtendedFrame = true,	//1
 					.id = PhyCanReqID
 			},
 			{
 					.isRemoteFrame = 0U,
-					.isExtendedFrame = true,
+					.isExtendedFrame = true,	//2
 					.id = PropB1_BCM_24_LiftAxleStat
 			},
 			{
 					.isRemoteFrame = 0U,
-					.isExtendedFrame = true,
+					.isExtendedFrame = true,	//3
 					.id = ASC8_BCM_ELAM
 			},
 			{
 					.isRemoteFrame = 0U,
-					.isExtendedFrame = true,
-					.id = FunCanID
+					.isExtendedFrame = true,	//4
+					.id = RQST_SERV2
 			},
 			{
 					.isRemoteFrame = 0U,
-					.isExtendedFrame = true,
+					.isExtendedFrame = true,	//5
 					.id = ECP_CAL
 			},
 			{
 					.isRemoteFrame = 0U,
-					.isExtendedFrame = true,
-					.id = NM_APPL_NWT_ID
+					.isExtendedFrame = true,	//6
+					.id = RQST_SERV1a
 			},
 
 			{
 					.isRemoteFrame = 0U,
-					.isExtendedFrame = true,
+					.isExtendedFrame = true,	//7
 					.id = PropA1_BCM_ELAM
 			},
 
 			{
 					.isRemoteFrame = 0U,
-					.isExtendedFrame = true,
-					.id = NM_ECP_RX_ID
+					.isExtendedFrame = true,	//8
+					.id = RQST_SERV2a
 			},
 			{
 					.isRemoteFrame = 0U,
-					.isExtendedFrame = true,
+					.isExtendedFrame = true,	//9
 					.id = SCA_C23_AR_ID
 
 			},
 			{
 					.isRemoteFrame = 0U,
-					.isExtendedFrame = true,
+					.isExtendedFrame = true,	//10
 					.id = RQST_SERV1
 
 			},
 			{
 					.isRemoteFrame = 0U,
-					.isExtendedFrame = true,
-					.id = RQST_SERV2
+					.isExtendedFrame = true,	//11
+					.id = PropB1_BCM_F8_VehStat
+
+			},
+			{
+					.isRemoteFrame = 0U,
+					.isExtendedFrame = true,	//12
+					.id = DM01_ECM
+
+			},
+			{
+					.isRemoteFrame = 0U,
+					.isExtendedFrame = true,	//13
+					.id = DM01_BCM
+
+			},
+			{
+					.isRemoteFrame = 0U,
+					.isExtendedFrame = true,	//14
+					.id = DM01_BCM1
+
+			},
+			{
+					.isRemoteFrame = 0U,
+					.isExtendedFrame = true,	//15
+					.id = DM01_ECM1
+
+			},
+			{
+					.isRemoteFrame = 0U,
+					.isExtendedFrame = true,	//16
+					.id = DM13_SERV1
+
+			},
+			{
+					.isRemoteFrame = 0U,
+					.isExtendedFrame = true,	//17
+					.id = DM13_SERV2
 
 			}
 
@@ -464,6 +509,8 @@ void CAN1_Rec_Init(void)
 
 	FLEXCAN_DRV_SetRxMaskType(CAN_INST_1,FLEXCAN_RX_MASK_INDIVIDUAL );
 	FLEXCAN_DRV_SetRxIndividualMask(CAN_INST_1, FLEXCAN_MSG_ID_EXT , 6 , 0x1FFFFF00);
+	FLEXCAN_DRV_SetRxIndividualMask(CAN_INST_1, FLEXCAN_MSG_ID_EXT , 10 , 0x1FFF00FF);
+	FLEXCAN_DRV_SetRxIndividualMask(CAN_INST_1, FLEXCAN_MSG_ID_EXT , 12 , 0x1FFFFF00);
 	backdoor=0;
 }
 
@@ -498,10 +545,11 @@ void CAN1_RecieveMessage(void * parameters)
 	//	xTimerStart(xOneShotTimer2,1);
 	uint8_t productionTestReturn[8];
 	productionTestReturn[0] = BUILD_ID;
+	ComQuite = StartBroadcast;
 
 #ifndef FLASHLOADER
 	Estimator_initialize();
-#endif
+
 	// address claim
 
 	payload3[0]=0;
@@ -521,7 +569,7 @@ void CAN1_RecieveMessage(void * parameters)
 			address_claim,
 			payload3);
 
-
+#endif
 	for( ;; )
 	{
 
@@ -582,6 +630,70 @@ void CAN1_RecieveMessage(void * parameters)
 			Estimator_step();
 		}
 
+		if(messageStruct.messageID == PropB1_BCM_F8_VehStat )
+		{
+			VehSleepStat = messageStruct.data.data0_32bits.PropB1BCMF8VehStat.values.BCM_VehSleepStat;
+			if (VehSleepStat == 1)
+			{
+			sleep_flag=GO_TO_SLEEP;
+// start the sleep delay timer
+			xTimerStart(xOneShotTimer2,0);
+			}
+
+			if (VehSleepStat == 0 && !(sleep_flag == AWAKE))
+			{
+			// its a wake-up command. resume all scheduler tasks and set the sleep flag to awake
+				taskENTER_CRITICAL();
+				valveInit();
+				vTaskResume(can1_send);
+				vTaskResume(convert_acd);
+				vTaskResume(valve_tran);
+
+				vTaskResume(ECP_UDS1);
+				vTaskResume(istopSendChildTask);
+				sleep_flag=AWAKE;
+
+				xTimerStop(xOneShotTimer,0);
+				xTimerStop(xOneShotTimer2,0);
+				taskEXIT_CRITICAL();
+			}
+
+			VehMessageCounter = messageStruct.data.data32_64bits.PropB1BCMF8VehStat.values.BCM_VehStatMsgCnt;
+
+			VehMessageCounterLast++;
+			if(VehMessageCounterLast == 128) VehMessageCounterLast=0;
+
+			if((VehMessageCounter != VehMessageCounterLast) && (VehMessageCounterErrorCounter < 5))
+			{
+				VehMessageCounterErrorCounter++;
+				VehMessageCounterGoodCounter == 0;
+			}
+
+			if (VehMessageCounterErrorCounter == 5)
+			{
+				VSMsetdtc();
+			}
+
+			if(VehMessageCounter == VehMessageCounterLast)
+			{
+				VehMessageCounterErrorCounter=0;
+				if (VehMessageCounterGoodCounter < 11)  VehMessageCounterGoodCounter++;
+				if (VehMessageCounterGoodCounter == 10) VSMcleardtc();
+			}
+
+			VehMessageCounterLast = VehMessageCounter;
+
+			VehIgnGridStat = messageStruct.data.data32_64bits.PropB1BCMF8VehStat.values.BCM_VehIgnGridStat;
+			if (VehIgnGridStat != VehIgnGridStatLast)
+			{
+				if ((VehIgnGridStatLast == 0) && (VehIgnGridStat == 1))
+						{
+							VehicleUsageCycle();
+						}
+				VehIgnGridStatLast = VehIgnGridStat;
+			}
+
+		}
 
 		if(messageStruct.messageID == ASC2_BCM_ELAM )
 		{
@@ -593,7 +705,42 @@ void CAN1_RecieveMessage(void * parameters)
 			LiftAxel3Cmd = messageStruct.data.data0_32bits.ASC8BCMELAM.values.LiftAxle3PosCmd;
 		}
 
-		if(messageStruct.messageID == RQST_SERV1 || RQST_SERV2 )
+		if((messageStruct.messageID == DM01_BCM) || (messageStruct.messageID == DM01_BCM1))
+		{
+			BCMDM1Counter =0;
+			bcmcleardtc();
+		}
+
+		if((messageStruct.messageID == DM01_ECM) || (messageStruct.messageID == DM01_ECM1) )
+		{
+			ECMDM1Counter =0;
+			ecmcleardtc();
+		}
+
+		if((messageStruct.messageID == DM13_SERV1) || (messageStruct.messageID == DM13_SERV2) )
+		{
+			if((messageStruct.data.data0_32bits.DM13.values.DM13J1939Network1 == StopBroadcast) ||
+					(messageStruct.data.data0_32bits.DM13.values.DM13J1939Network2 == StopBroadcast) ||
+					(messageStruct.data.data0_32bits.DM13.values.DM13J1939Network3 == StopBroadcast) ||
+					(messageStruct.data.data0_32bits.DM13.values.DM13J1939Network4 == StopBroadcast) ||
+					(messageStruct.data.data0_32bits.DM13.values.DM13CurrentDataLink == StopBroadcast))
+			{
+				ComQuite = StopBroadcast;
+			}
+			else if((messageStruct.data.data0_32bits.DM13.values.DM13J1939Network1 == StartBroadcast) ||
+					(messageStruct.data.data0_32bits.DM13.values.DM13J1939Network2 == StartBroadcast) ||
+					(messageStruct.data.data0_32bits.DM13.values.DM13J1939Network3 == StartBroadcast) ||
+					(messageStruct.data.data0_32bits.DM13.values.DM13J1939Network4 == StartBroadcast) ||
+					(messageStruct.data.data0_32bits.DM13.values.DM13CurrentDataLink == StartBroadcast))
+			{
+				ComQuite = StartBroadcast;
+			}
+		}
+
+		if(messageStruct.messageID == RQST_SERV1 ||
+				messageStruct.messageID == RQST_SERV2 ||
+				messageStruct.messageID == RQST_SERV2a ||
+				messageStruct.messageID == RQST_SERV1a )
 		{
 			PGN = ((uint32_t)messageStruct.data.data0_32bits.RQST_SERV.values.PGNMsb << 16)
 				+((uint32_t)messageStruct.data.data0_32bits.RQST_SERV.values.PGNLsb1 << 8)
@@ -606,14 +753,21 @@ void CAN1_RecieveMessage(void * parameters)
 			switch(PGN)
 			{
 			case ECUID:
-				ConfigSettings_GetNavistarELAMPartNumber(&ECUSN);
-				memcpy(msgECUID,ECUSN, 9);
 				MSGLen = strlen(msgECUID);
+				ConfigSettings_GetNavistarELAMPartNumber(ECUSN);
+				memcpy(msgECUID,ECUSN, 9);
+				ConfigSettings_GetSerialNumber(ECUSN);
+				memcpy(&msgECUID[10],ECUSN, 10);
+
 				j1939Transmit(ECUID_ELAM,&msgECUID[0],MSGLen,PGN);
 				break;
 
 			case CI:
 				MSGLen = strlen(msgComponentID);
+				ConfigSettings_GetNavistarELAMPartNumber(ECUSN);
+				memcpy(&msgComponentID[7],ECUSN, 9);
+				ConfigSettings_GetSerialNumber(ECUSN);
+				memcpy(&msgComponentID[17],ECUSN, 10);
 				j1939Transmit(CI_ELAM,&msgComponentID[0],MSGLen,PGN);
 				break;
 
@@ -622,38 +776,46 @@ void CAN1_RecieveMessage(void * parameters)
 				j1939Transmit(SOFT_ELAM,&msgSOFT[0],MSGLen,PGN);
 				break;
 			case DM2:
-				payload3[0] = 0xff;
-				payload3[1] =  0xff;
-				payload3[2] =  0xff;
-				payload3[3] =  0xff;
-				payload3[4] = 0xff;
-				payload3[5] =  0xff;
-				payload3[6] =  0xff;
-				payload3[7] =  0xff;
-				result = STATUS_BUSY;
-				ii=0;
-				while((result == STATUS_BUSY) && (ii < 200))
+				GetInActiveFaults(msgDTC, &MSGLen);
+				if (MSGLen >4)
 				{
-					result = FLEXCAN_DRV_Send(
-							CAN_INST_1,
-							STATUS4_TX_MB,
-							&statData4,
-							DM02_ELAM,
-							(uint8_t*)payload3);
-					ii=ii+1;
-				} //end while
-
+					j1939Transmit(DM02_ELAM1,&msgDTC[0],MSGLen,0xFECA);
+				}
+				else
+				{
+					payload3[0] = 0xc0;
+					payload3[1] = 0xc0;
+					payload3[2] = msgDTC[0];
+					payload3[3] = msgDTC[1];
+					payload3[4] = msgDTC[2];
+					payload3[5] = msgDTC[3];
+					payload3[6] = 0xff;
+					payload3[7] = 0xff;
+					result = STATUS_BUSY;
+					ii=0;
+					while((result == STATUS_BUSY) && (ii < 200))
+					{
+						result = FLEXCAN_DRV_Send(
+								CAN_INST_1,
+								STATUS2_TX_MB,
+								&statData4,
+								DM02_ELAM,
+								(uint8_t*)payload3);
+						ii=ii+1;
+					}
+				}
 				break;
 
 			case DM3:
-				payload3[0] = 0xff;
+				ClearPreviouslyActiveDTCs();
+				payload3[0] = 0x0;
 				payload3[1] =  0xff;
 				payload3[2] =  0xff;
 				payload3[3] =  0xff;
 				payload3[4] = 0xff;
-				payload3[5] =  0xff;
-				payload3[6] =  0xff;
-				payload3[7] =  0xff;
+				payload3[5] = (uint8_t) PGN;
+				payload3[6] = (uint8_t) (PGN>>8);
+				payload3[7] = 0x0;
 				result = STATUS_BUSY;
 				ii=0;
 				while((result == STATUS_BUSY) && (ii < 200))
@@ -669,14 +831,15 @@ void CAN1_RecieveMessage(void * parameters)
 
 				break;
 			case DM11:
-				payload3[0] = 0xff;
+				ClearActiveDTCs();
+				payload3[0] = 0x0;
 				payload3[1] =  0xff;
 				payload3[2] =  0xff;
 				payload3[3] =  0xff;
 				payload3[4] = 0xff;
-				payload3[5] =  0xff;
-				payload3[6] =  0xff;
-				payload3[7] =  0xff;
+				payload3[5] = (uint8_t) PGN;
+				payload3[6] = (uint8_t) (PGN>>8);
+				payload3[7] = 0x0;
 				result = STATUS_BUSY;
 				ii=0;
 				while((result == STATUS_BUSY) && (ii < 200))
@@ -979,7 +1142,7 @@ void CAN1_SendStatus(void * argument)
 {
 
 	uint8_t	ii=0;
-	uint8_t payloadChild[8],payload[8];
+	uint8_t payloadChild[8],payload[8],MesLen;
 	status_t result= STATUS_BUSY;
 
 	//while the condition is true, perform these tasks.
@@ -990,10 +1153,9 @@ void CAN1_SendStatus(void * argument)
 		//only send the status if we are fully awake, incase the task happens to run when transtioning...
 		if(AWAKE == sleep_flag)
 		{
+/*
 			uint8_t* tempTmptr = getTm_elacm();
-
 			memcpy (&(epc_tm.data), tempTmptr, 8);
-
 			result = STATUS_BUSY;
 			ii=0;
 			while((result == STATUS_BUSY) && (ii < 200))
@@ -1006,7 +1168,7 @@ void CAN1_SendStatus(void * argument)
 						(uint8_t*)&epc_tm.data);
 				ii=ii+1;
 			}
-
+*/
 			switch (LiftAxel1Cmd)
 			{
 			case Down:
@@ -1040,45 +1202,8 @@ void CAN1_SendStatus(void * argument)
 			default:
 				break;
 			}
-			result = STATUS_BUSY;
-			ii=0;
-			while((result == STATUS_BUSY) && (ii < 200))
+			if (ComQuite != StopBroadcast)
 			{
-				result = FLEXCAN_DRV_Send(
-						CAN_INST_1,
-						STATUS2_TX_MB,
-						&statData4,
-						ASC7_ELAM,
-						(uint8_t*)&ACS7ELAM.data);
-				ii=ii+1;
-			}
-			payload[0] = pressure1_cmd_fb;
-			payload[1] = pressure2_cmd_fb;
-			payload[2] = pressure3_cmd_fb;
-			payload[3] = 0;
-			payload[4] = 0;
-			payload[5] = 0;
-			payload[6] = 0;
-			payload[7] = 0;
-			result = STATUS_BUSY;
-			ii=0;
-			while((result == STATUS_BUSY) && (ii < 200))
-			{
-				result = FLEXCAN_DRV_Send(
-						CAN_INST_1,
-						STATUS2_TX_MB,
-						&statData4,
-						PropB1_ELAM_00_PressStat,
-						(uint8_t*)payload);
-				ii=ii+1;
-
-			}
-
-			if (Vep1Count == 10)
-			{
-				VEP1.data.data32_64bits.VEP1ELAM.values.BattVoltageInput1 = analogValues.BATT_VALUE0;
-				VEP1.data.data32_64bits.VEP1ELAM.values.KeySwBattVoltage = analogValues.BATT_VALUE0;
-				Vep1Count = 1;
 				result = STATUS_BUSY;
 				ii=0;
 				while((result == STATUS_BUSY) && (ii < 200))
@@ -1087,18 +1212,18 @@ void CAN1_SendStatus(void * argument)
 							CAN_INST_1,
 							STATUS2_TX_MB,
 							&statData4,
-							VEP1_ELAM,
-							(uint8_t*)&VEP1.data);
+							ASC7_ELAM,
+							(uint8_t*)&ACS7ELAM.data);
 					ii=ii+1;
 				}
-				payload[0] = 0xc0;
-				payload[1] = 0xc0;
-				payload[2] = 0;
+				payload[0] = pressure1_cmd_fb;
+				payload[1] = pressure2_cmd_fb;
+				payload[2] = pressure3_cmd_fb;
 				payload[3] = 0;
 				payload[4] = 0;
 				payload[5] = 0;
-				payload[6] = 0xff;
-				payload[7] = 0xff;
+				payload[6] = 0;
+				payload[7] = 0;
 				result = STATUS_BUSY;
 				ii=0;
 				while((result == STATUS_BUSY) && (ii < 200))
@@ -1107,10 +1232,89 @@ void CAN1_SendStatus(void * argument)
 							CAN_INST_1,
 							STATUS2_TX_MB,
 							&statData4,
-							DM01_ELAM,
+							PropB1_ELAM_00_PressStat,
 							(uint8_t*)payload);
 					ii=ii+1;
+
 				}
+			}
+			if (Vep1Count == 10)
+			{
+				Vep1Count = 1;
+				if (ComQuite != StopBroadcast)
+				{
+					VEP1.data.data32_64bits.VEP1ELAM.values.BattVoltageInput1 = (uint16_t)(analogValues.BATT_VALUE0 * 0.1077);
+					VEP1.data.data32_64bits.VEP1ELAM.values.KeySwBattVoltage = (uint16_t)(analogValues.BATT_VALUE0 * 0.1077);
+					result = STATUS_BUSY;
+					ii=0;
+					while((result == STATUS_BUSY) && (ii < 200))
+					{
+						result = FLEXCAN_DRV_Send(
+								CAN_INST_1,
+								STATUS2_TX_MB,
+								&statData4,
+								VEP1_ELAM,
+								(uint8_t*)&VEP1.data);
+						ii=ii+1;
+					}
+				}
+
+/*
+ * DM1 message generation
+ */
+
+				GetActiveFaults(msgDTC, &MesLen);
+				if (MesLen >4)
+				{
+					j1939Transmit(DM01_ELAM1,&msgDTC[0],MesLen,0xFECA);
+				}
+				else
+				{
+					payload[0] = 0xc0;
+					payload[1] = 0xc0;
+					payload[2] = msgDTC[0];
+					payload[3] = msgDTC[1];
+					payload[4] = msgDTC[2];
+					payload[5] = msgDTC[3];
+					payload[6] = 0xff;
+					payload[7] = 0xff;
+					result = STATUS_BUSY;
+					ii=0;
+					while((result == STATUS_BUSY) && (ii < 200))
+					{
+						result = FLEXCAN_DRV_Send(
+								CAN_INST_1,
+								STATUS2_TX_MB,
+								&statData4,
+								DM01_ELAM,
+								(uint8_t*)payload);
+						ii=ii+1;
+					}
+				}
+				if (BCMDM1Counter<5)
+					{
+					BCMDM1Counter++;
+					}
+				else if (BCMDM1Counter == 5)
+					{
+						BCMDM1Counter++;
+						bcmsetdtc();
+					}
+
+				if (ECMDM1Counter<5)
+					{
+					ECMDM1Counter++;
+					}
+				else if (ECMDM1Counter == 5)
+					{
+						ECMDM1Counter++;
+						ecmsetdtc();
+					}
+
+//***********************************************************
+//		Run Valve test Once a second for now
+//***********************************************************
+				valveTest();
 
 			} else {
 				Vep1Count++;

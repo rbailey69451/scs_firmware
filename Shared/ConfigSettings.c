@@ -8,6 +8,8 @@
 
 #include <stdbool.h>
 #include <string.h>
+#include "string.h"
+#include "rtwtypes.h"
 #include "ConfigSettings.h"
 #include "flashAccess.h"
 #include "flash1.h"
@@ -194,7 +196,9 @@ void ConfigSettings_SetSerialNumber(uint8_t* ECUSN)
 
 /**
  * Set the Navistar part number map to EEPROM
- *
+ * 4240729C1 single  axle v1-sol	v2-sol v3-xxx v4-xxx v5-xxx v6-xxx
+ * 4240730C1 dual    axle v1-sol	v2-sol v3-sol v4-sol v5-xxx v6-xxx
+ * 4240731C1 tripple axle v1-sol	v2-sol v3-sol v4-sol v5-sol v6-sol
  */
 void ConfigSettings_SetNavistarELAMPartNumber(uint8_t* ECUSN)
 {
@@ -529,6 +533,10 @@ void writeEEPROM()
 
 void setDefaults()
 {
+	byte_T msgPartNumber[] = {"4240729C1"};
+	byte_T msgSerailNumber[] = {"123456789a"};
+
+
 	EEPROMData.EEPromVersion = 0;
 	EEPROMData.EEPromSize = 0;
 	memset(EEPROMData.solenoidMap, 0, SOLENOID_MAP_SIZE);
@@ -550,7 +558,9 @@ void setDefaults()
 	EEPROMData.ActiveDiagnosticInformation =0;
 	EEPROMData.ECUConfiguration =0;
 	EEPROMData.DiagnosticSpecificationInformation =0;
-	memset(EEPROMData.ECUSerialNumber,0, SERIAL_NUMBER_SIZE);
+	memcpy(EEPROMData.ECUSerialNumber,msgSerailNumber, 10);
+	memcpy(EEPROMData.NavistarPartNumber,msgPartNumber, 9);
+
 	memset(EEPROMData.VINCurrent,0x41, VIN_SIZE);
 	memset(EEPROMData.VINOriginal,0x41, VIN_SIZE);
 }

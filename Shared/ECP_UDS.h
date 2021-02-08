@@ -243,6 +243,8 @@ typedef enum {
 	RoutineControlLimpHome = 0x022B,
 	RoutineReloadOriginalSupplierConfiguration = 0x0223,
 	RoutineReloadSupplierDeliveryState = 0x0224,
+	RoutinecheckProgrammingPreconditions = 0x0201,
+	RoutinecalculateChecksum = 0x0200,
 }UdsRoutineIdentifier;
 
 typedef enum {

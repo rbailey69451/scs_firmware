@@ -43,6 +43,7 @@
 TimerHandle_t  xOneShotTimer, xOneShotTimer2,mstimer;
 BaseType_t xTimer1Started;
 status_t MCALstatus,retV;
+uint8_t	ComQuite;
 
 //status_t ret;        /* Store the driver APIs return code */
 uint32_t address;
@@ -78,6 +79,14 @@ typedef enum
 	Reserved =		0x2,
 	TakeNoAction =	0x3,
 } ElamCommandDefines;
+
+typedef enum
+{
+	StopBroadcast =		0x0,
+	StartBroadcast =	0x1,
+	Reserved1 =			0x2,
+	D13TakeNoAction =	0x3,
+} DN13CommandDefines;
 
 /*Value Defines*/
 typedef enum
@@ -210,6 +219,28 @@ typedef union
 	uint32_t data_reg;
 }RQST_SERV_32_64;
 
+typedef union
+{
+	struct
+	{
+		uint32_t BCM_VehSleepStat : 2;
+		uint32_t unknown1 : 30;
+	}values;
+	uint32_t data_reg;
+}PropB1_BCM_F8_VehStat_0_32;
+typedef union
+{
+	struct
+	{
+		uint32_t unknown7 : 2;
+		uint32_t BCM_VehIgnGridStat : 2;
+		uint32_t unknown5 : 21;
+		uint32_t BCM_VehStatMsgCnt : 7;
+	}values;
+	uint32_t data_reg;
+}PropB1_BCM_F8_VehStat_32_64;
+
+
 
 
 typedef union
@@ -278,6 +309,43 @@ typedef union
 	}values;
 	uint32_t data_reg;
 }ASC7_BCM_ELAM_32_64;
+
+// Dm13
+typedef union
+{
+	struct
+	{
+		uint32_t DM13J1939Network1 : 2;
+		uint32_t DM13SAEJ1922 : 2;
+		uint32_t DM13SAEJ1587 : 2;
+		uint32_t DM13CurrentDataLink : 2;
+		uint32_t DM13MfgrSpecPort : 2;
+		uint32_t DM13SAEJ1850 : 2;
+		uint32_t DM13ISO9141 : 2;
+		uint32_t DM13J1939Network2 : 2;
+		uint32_t DM13J1939Network4 : 2;
+		uint32_t DM13ProprietaryNet2 : 2;
+		uint32_t DM13ProprietaryNet1 : 2;
+		uint32_t DM13J1939Network3 : 2;
+		uint32_t DM13SuspendSignal : 4;
+		uint32_t DM13HoldSignal : 4;
+
+	}values;
+	uint32_t data_reg;
+}DM13_0_32;
+
+typedef union
+{
+	struct
+	{
+		uint32_t DM13SuspendTime : 16;
+		uint32_t unknown5 : 16;
+
+	}values;
+	uint32_t data_reg;
+}DM13_32_64;
+
+
 typedef union
 {
 	struct
@@ -726,6 +794,7 @@ typedef struct
 		//each part of the data is a union of types, only 1 type can be stored
 		union
 		{
+			DM13_0_32			DM13;
 			RQST_SERV_0_32		RQST_SERV;
 			VEP1_ELAM_0_32		VEP1ELAM;
 			ASC7_BCM_ELAM_0_32	ASC7BCMELAM;
@@ -733,6 +802,7 @@ typedef struct
 			ASC8_BCM_ELAM_0_32	ASC8BCMELAM;
 			ELACM_0_32 elacm;
 			PropB1_BCM_24_LiftAxleStat_0_32	PropB1BCM24LiftAxleStat;
+			PropB1_BCM_F8_VehStat_0_32 PropB1BCMF8VehStat;
 			ecp_cal_message_0_32 ecp_cal;
 			sca_c2_message_0_32 sca_c2;
 			ecpcan1_message_0_32 ecpcan1;
@@ -749,6 +819,7 @@ typedef struct
 		} data0_32bits; //stores bits 0 - 32
 		union
 		{
+			DM13_32_64			DM13;
 			RQST_SERV_32_64		RQST_SERV;
 			VEP1_ELAM_32_64		VEP1ELAM;
 			ASC7_BCM_ELAM_32_64	ASC7BCMELAM;
@@ -756,6 +827,7 @@ typedef struct
 			ASC8_BCM_ELAM_32_64	ASC8BCMELAM;
 			ELACM_32_64 elacm;
 			PropB1_BCM_24_LiftAxleStat_32_64 PropB1BCM24LiftAxleStat;
+			PropB1_BCM_F8_VehStat_32_64 PropB1BCMF8VehStat;
 			ecp_cal_message_32_64 ecp_cal;
 			sca_c2_message_32_64 sca_c2;
 			ecpcan1_message_32_64 ecpcan1;

@@ -368,11 +368,11 @@ void CAN2_RecieveMessage(void * parameters)
 		}
 		else if(messageStruct.messageID == IMI_ID_20 && WhoAmI == main_ecp)
 		{
-			boardTestStatusChild(child1, recievedData.data[0]);
+//			boardTestStatusChild(child1, recievedData.data[0]);
 		}
 		else if(messageStruct.messageID == IMI_ID_21 && WhoAmI == main_ecp)
 		{
-			boardTestStatusChild(child2, recievedData.data[0]);
+//			boardTestStatusChild(child2, recievedData.data[0]);
 		}
 		else if(WhoAmI != main_ecp && ((messageStruct.messageID & 0xffffff00) == 0x18ff8000) )
 		{

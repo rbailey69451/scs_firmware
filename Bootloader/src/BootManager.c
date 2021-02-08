@@ -47,15 +47,15 @@ int BootManager_main()
 
 	if(false == isProgrammingRequestSet())
 	{
-		if(true == isApplicationValid())
-		{
+//		if(true == isApplicationValid())
+//		{
 			JumpToApplication(*((uint32_t*)APP_START_ADDRESS), *((uint32_t*)(APP_START_ADDRESS + 4)));
 			while(1)
 			{
 				//Should never get here, the bootmanager
 				//should have jumped to the application
 			}
-		}
+//		}
 	}
 
 	return STATUS_SUCCESS;

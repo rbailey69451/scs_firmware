@@ -78,7 +78,8 @@ SET(SRC
     ${SHRD}/securityAccess.c
     ${SHRD}/isotp_link.c
     ${SHRD}/ADC.c
-    ${SHRD}/UDS_DTC.c
+
+    ${SHRD}/J1939_DTC.c
 	)
 
 include_directories(

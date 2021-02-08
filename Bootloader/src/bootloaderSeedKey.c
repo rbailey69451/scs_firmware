@@ -116,6 +116,11 @@ SecurityAccessResponse_t BootloaderSeedKey_SendKey(uint32_t givenKey)
  */
 bool BootloaderSeedKey_isLocked()
 {
+	if (!securityAccess_isLocked(SA_LEVEL_ENGINEERING_DEVELOPMENT))
+	{
+		return false;
+	}
+
 	if (securityAccess_StateMachine(SA_IS_LOCKED, 0) == SA_ACCESS_ALLOWED)
 	{
 		return false;
