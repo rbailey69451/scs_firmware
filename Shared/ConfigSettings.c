@@ -179,7 +179,13 @@ void ConfigSettings_SetExtraSeedValueForRand(int value)
  */
 void ConfigSettings_GetSerialNumber(uint8_t* ECUSN)
 {
+//	byte_T msgECUID1[] = {"123456789a"};
+	byte_T msgECUID1[] = {"noserialpg"};
 	memcpy(ECUSN, EEPROMData.ECUSerialNumber, 10);
+	if (ECUSN[0] == 0)
+	{
+		memcpy(ECUSN, msgECUID1, 10);;
+	}
 }
 
 /**

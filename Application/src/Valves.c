@@ -577,7 +577,7 @@ void	valveTest(void)
 			{
 				//the board has a short causing a valve to be connected.
 				//boardTestStatus(false);
-				safeToDriveValve = false;
+				//safeToDriveValve = false;
 				//Board is bad, so we need to take an average of all the present valves and see which one is the odd one out
 				uint32_t openAverage = 0;
 				uint32_t closeAverage = 0;

@@ -103,11 +103,11 @@ uint8_t VehIgnGridStatLast,VehIgnGridStat;
 uint32_t	PGN;
 byte_T msgComponentID[] = {"INT  *4240729C1*123456789a**"};
 byte_T msgECUID[] = {"4240729C1*123456789a*Rear Chassis*Electronic Lift Axle Module*International**"};
-byte_T msgSOFT[] = {"2*01.10*01.10*"};
+byte_T msgSOFT[] = {"2*01.27*01.27*"};
 
 uint8_t msgDTC[100];
 
-uint8_t MSGLen,MesLen;
+uint8_t MSGLen,MesLen, j1939TransmitBusy;
 
 /*--Prototypes--*/
 void checkForValve(uint8_t ,  controlTypeNames );
@@ -539,6 +539,7 @@ void CAN1_RecieveMessage(void * parameters)
 	 **************************************************/
 
 	CAN1_Rec_Init();
+	valveTest();
 
 	//Setup the on boot sleep time out
 	//	sleep_flag=GO_TO_SLEEP;
@@ -765,9 +766,9 @@ void CAN1_RecieveMessage(void * parameters)
 			case CI:
 				MSGLen = strlen(msgComponentID);
 				ConfigSettings_GetNavistarELAMPartNumber(ECUSN);
-				memcpy(&msgComponentID[7],ECUSN, 9);
+				memcpy(&msgComponentID[6],ECUSN, 9);
 				ConfigSettings_GetSerialNumber(ECUSN);
-				memcpy(&msgComponentID[17],ECUSN, 10);
+				memcpy(&msgComponentID[16],ECUSN, 10);
 				j1939Transmit(CI_ELAM,&msgComponentID[0],MSGLen,PGN);
 				break;
 
@@ -1266,16 +1267,17 @@ void CAN1_SendStatus(void * argument)
 				GetActiveFaults(msgDTC, &MesLen);
 				if (MesLen >4)
 				{
-					j1939Transmit(DM01_ELAM1,&msgDTC[0],MesLen,0xFECA);
+					if (j1939TransmitBusy == 0)
+						j1939Transmit(DM01_ELAM1,&msgDTC[0],MesLen,0xFECA);
 				}
 				else
 				{
-					payload[0] = 0xc0;
-					payload[1] = 0xc0;
-					payload[2] = msgDTC[0];
-					payload[3] = msgDTC[1];
-					payload[4] = msgDTC[2];
-					payload[5] = msgDTC[3];
+					payload[0] = msgDTC[0];;
+					payload[1] = msgDTC[1];;
+					payload[2] = msgDTC[2];
+					payload[3] = msgDTC[3];
+					payload[4] = msgDTC[4];
+					payload[5] = msgDTC[5];
 					payload[6] = 0xff;
 					payload[7] = 0xff;
 					result = STATUS_BUSY;
@@ -1310,11 +1312,6 @@ void CAN1_SendStatus(void * argument)
 						ECMDM1Counter++;
 						ecmsetdtc();
 					}
-
-//***********************************************************
-//		Run Valve test Once a second for now
-//***********************************************************
-				valveTest();
 
 			} else {
 				Vep1Count++;
@@ -1424,6 +1421,7 @@ void j1939Transmit(uint32_t DestinationADD , uint8_t* Message, uint8_t MSGLen, u
 	uint8_T	NumMsgRe = MSGLen%7;
 	uint8_T loopCtr,payload[8],ii;
 	status_t result;
+	j1939TransmitBusy = 1;
 
 	if (NumMsgRe>0) NumMsg++;
 
@@ -1446,7 +1444,7 @@ void j1939Transmit(uint32_t DestinationADD , uint8_t* Message, uint8_t MSGLen, u
 				CAN_INST_1,
 				STATUS4_TX_MB,
 				&statData4,
-				DestinationADD,
+				BAM1,
 				(uint8_t*)payload);
 		ii=ii+1;
 	} //end while
@@ -1457,6 +1455,7 @@ void j1939Transmit(uint32_t DestinationADD , uint8_t* Message, uint8_t MSGLen, u
 			payload[0] = loopCtr;
 			memcpy(&payload[1], &Message[(loopCtr-1)*7], 7);
 
+			vTaskDelay(50);
 			result = STATUS_BUSY;
 			ii=0;
 			while((result == STATUS_BUSY) && (ii < 200))
@@ -1465,10 +1464,11 @@ void j1939Transmit(uint32_t DestinationADD , uint8_t* Message, uint8_t MSGLen, u
 						CAN_INST_1,
 						STATUS4_TX_MB,
 						&statData4,
-						DestinationADD,
+						BAM2,
 						(uint8_t*)payload);
 				ii=ii+1;
 			} //end while
 
 		} // end for
+	j1939TransmitBusy = 0;
 	}

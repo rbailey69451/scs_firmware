@@ -266,6 +266,8 @@ void	GetActiveFaults(uint8_t* msgDTC, uint8_t *MesLen)
 	msgDTC[1] = 0xc0;
 	msgDTC[2] = 0x0;
 	msgDTC[3] = 0x0;
+	msgDTC[4] = 0x0;
+	msgDTC[5] = 0x0;
 	for (i=0; i<DTC_RECORD_COUNT; i++)
 	{
 		if (DTCRAMRecordj1939[i].j1939DTCStatus.values.TestFailed == 1)

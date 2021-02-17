@@ -38,6 +38,8 @@ float desiredHeight1 = 0.0;
 //volatile float Height2;
 uint8_t tm[8];
 
+uint8_t 	LiftAxel1Valve2OpenCounter,LiftAxel2Valve2OpenCounter,LiftAxel3Valve2OpenCounter;
+
 void openBleedValve(axle_ConTypeDef axle);
 void closeBleedValve(axle_ConTypeDef axle);
 void openFillValve(axle_ConTypeDef axle);
@@ -117,6 +119,10 @@ void stateControl(void *parameters)
 	closeFillValve(AXLE_3);
 	closeBleedValve(AXLE_3);
 
+	LiftAxel1Valve2OpenCounter=0;
+	LiftAxel2Valve2OpenCounter=0;
+	LiftAxel3Valve2OpenCounter=0;
+
 
 	for( ;; )
 	{
@@ -149,6 +155,31 @@ void stateControl(void *parameters)
 
 
 
+		if ((controller_Y.liftaxel1valve2isopenclosed) && (LiftAxel1Valve2OpenCounter < 100))
+		{
+			LiftAxel1Valve2OpenCounter++;
+		} else
+		{
+			LiftAxel1Valve2OpenCounter=0;
+		}
+
+		if ((controller_Y.liftaxel2valve2isopenclosed) && (LiftAxel2Valve2OpenCounter < 100))
+		{
+			LiftAxel2Valve2OpenCounter++;
+		} else
+		{
+			LiftAxel2Valve2OpenCounter=0;
+		}
+
+		if ((controller_Y.liftaxel3valve2isopenclosed) && (LiftAxel3Valve2OpenCounter < 100))
+		{
+			LiftAxel3Valve2OpenCounter++;
+		} else
+		{
+			LiftAxel3Valve2OpenCounter=0;
+		}
+
+
 		//This is for "filling" to INCREASE  the sensor value
 		if (controller_Y.liftaxel1valve1opencmd == true && wing1valve1opencmdLast == false)
 		{
@@ -161,7 +192,8 @@ void stateControl(void *parameters)
 			closeFillValve(AXLE_1);
 		}
 
-		if (controller_Y.liftaxel1valve2opencmd == true && wing1valve2opencmdLast == false)
+		if ((controller_Y.liftaxel1valve2opencmd == true && wing1valve2opencmdLast == false) ||
+				LiftAxel1Valve2OpenCounter == 100)
 		{
 			openBleedValve(AXLE_1);
 			closeFillValve(AXLE_1);
@@ -181,7 +213,8 @@ void stateControl(void *parameters)
 		{
 			closeFillValve(AXLE_2);
 		}
-		if (controller_Y.liftaxel2valve2opencmd == true && wing2valve2opencmdLast == false)
+		if ((controller_Y.liftaxel2valve2opencmd == true && wing2valve2opencmdLast == false) ||
+				LiftAxel2Valve2OpenCounter == 100)
 		{
 			openBleedValve(AXLE_2);
 			closeFillValve(AXLE_2);
@@ -201,7 +234,8 @@ void stateControl(void *parameters)
 		{
 			closeFillValve(AXLE_3);
 		}
-		if (controller_Y.liftaxel3valve2opencmd == true && wing3valve2opencmdLast == false)
+		if ((controller_Y.liftaxel3valve2opencmd == true && wing3valve2opencmdLast == false) ||
+				LiftAxel3Valve2OpenCounter == 100)
 		{
 			openBleedValve(AXLE_3);
 			closeFillValve(AXLE_3);
