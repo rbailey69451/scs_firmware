@@ -25,6 +25,7 @@ Sys_StateTypeDef rearAxleState = SUSP_MAINTAIN;
 #include "zero_crossing_types.h"
 #include "ADC.h"
 #include "CAN1.h"
+#include "ConfigSettings.h"
 
 QueueHandle_t xQueue1;
 bool isHighSetting = true;
@@ -154,29 +155,32 @@ void stateControl(void *parameters)
 		controller_step();
 
 
+		if (backdoor==0)
+		{
+			if ((controller_Y.liftaxel1valve2isopenclosed) && (LiftAxel1Valve2OpenCounter < 100))
+			{
+				LiftAxel1Valve2OpenCounter++;
+			} else
+			{
+				LiftAxel1Valve2OpenCounter=0;
+			}
 
-		if ((controller_Y.liftaxel1valve2isopenclosed) && (LiftAxel1Valve2OpenCounter < 100))
-		{
-			LiftAxel1Valve2OpenCounter++;
-		} else
-		{
-			LiftAxel1Valve2OpenCounter=0;
-		}
+			if ((controller_Y.liftaxel2valve2isopenclosed) && (LiftAxel2Valve2OpenCounter < 100))
+			{
+				LiftAxel2Valve2OpenCounter++;
+			} else
+			{
+				LiftAxel2Valve2OpenCounter=0;
+			}
 
-		if ((controller_Y.liftaxel2valve2isopenclosed) && (LiftAxel2Valve2OpenCounter < 100))
-		{
-			LiftAxel2Valve2OpenCounter++;
-		} else
-		{
-			LiftAxel2Valve2OpenCounter=0;
-		}
+			if ((controller_Y.liftaxel3valve2isopenclosed) && (LiftAxel3Valve2OpenCounter < 100))
+			{
+				LiftAxel3Valve2OpenCounter++;
+			} else
+			{
+				LiftAxel3Valve2OpenCounter=0;
+			}
 
-		if ((controller_Y.liftaxel3valve2isopenclosed) && (LiftAxel3Valve2OpenCounter < 100))
-		{
-			LiftAxel3Valve2OpenCounter++;
-		} else
-		{
-			LiftAxel3Valve2OpenCounter=0;
 		}
 
 

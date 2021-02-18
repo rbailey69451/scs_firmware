@@ -103,7 +103,7 @@ uint8_t VehIgnGridStatLast,VehIgnGridStat;
 uint32_t	PGN;
 byte_T msgComponentID[] = {"INT  *4240729C1*123456789a**"};
 byte_T msgECUID[] = {"4240729C1*123456789a*Rear Chassis*Electronic Lift Axle Module*International**"};
-byte_T msgSOFT[] = {"2*01.27*01.27*"};
+byte_T msgSOFT[] = {"2*01.28*01.28*"};
 
 uint8_t msgDTC[100];
 
@@ -500,6 +500,18 @@ void CAN1_Rec_Init(void)
 					.isExtendedFrame = true,	//17
 					.id = DM13_SERV2
 
+			},
+			{
+					.isRemoteFrame = 0U,
+					.isExtendedFrame = true,	//17
+					.id = BAM1_BCM
+
+			},
+			{
+					.isRemoteFrame = 0U,
+					.isExtendedFrame = true,	//17
+					.id = BAM1_ECM
+
 			}
 
 	};
@@ -558,7 +570,7 @@ void CAN1_RecieveMessage(void * parameters)
 	payload3[2]= 96;
 	payload3[3]=5;
 	payload3[4]=8;
-	payload3[5]=23;
+	payload3[5]=35;
 	payload3[6]=0;
 	payload3[7]=0;
 
@@ -706,13 +718,17 @@ void CAN1_RecieveMessage(void * parameters)
 			LiftAxel3Cmd = messageStruct.data.data0_32bits.ASC8BCMELAM.values.LiftAxle3PosCmd;
 		}
 
-		if((messageStruct.messageID == DM01_BCM) || (messageStruct.messageID == DM01_BCM1))
+		if((messageStruct.messageID == DM01_BCM) ||
+				(messageStruct.messageID == DM01_BCM1) ||
+				(messageStruct.messageID == BAM1_BCM))
 		{
 			BCMDM1Counter =0;
 			bcmcleardtc();
 		}
 
-		if((messageStruct.messageID == DM01_ECM) || (messageStruct.messageID == DM01_ECM1) )
+		if((messageStruct.messageID == DM01_ECM) ||
+				(messageStruct.messageID == DM01_ECM1) ||
+				(messageStruct.messageID == BAM1_ECM))
 		{
 			ECMDM1Counter =0;
 			ecmcleardtc();
@@ -777,6 +793,7 @@ void CAN1_RecieveMessage(void * parameters)
 				j1939Transmit(SOFT_ELAM,&msgSOFT[0],MSGLen,PGN);
 				break;
 			case DM2:
+				memset(msgDTC,0xff,100);
 				GetInActiveFaults(msgDTC, &MSGLen);
 				if (MSGLen >4)
 				{
@@ -833,6 +850,8 @@ void CAN1_RecieveMessage(void * parameters)
 				break;
 			case DM11:
 				ClearActiveDTCs();
+				BCMDM1Counter =0;
+				ECMDM1Counter =0;
 				payload3[0] = 0x0;
 				payload3[1] =  0xff;
 				payload3[2] =  0xff;
@@ -1170,6 +1189,7 @@ void CAN1_SendStatus(void * argument)
 				ii=ii+1;
 			}
 */
+			ACS7ELAM.data.data0_32bits.ASC7BCMELAM.data_reg=0xffffffff;
 			switch (LiftAxel1Cmd)
 			{
 			case Down:
@@ -1220,11 +1240,11 @@ void CAN1_SendStatus(void * argument)
 				payload[0] = pressure1_cmd_fb;
 				payload[1] = pressure2_cmd_fb;
 				payload[2] = pressure3_cmd_fb;
-				payload[3] = 0;
-				payload[4] = 0;
-				payload[5] = 0;
-				payload[6] = 0;
-				payload[7] = 0;
+				payload[3] = 0xff;
+				payload[4] = 0xff;
+				payload[5] = 0xff;
+				payload[6] = 0xff;
+				payload[7] = 0xff;
 				result = STATUS_BUSY;
 				ii=0;
 				while((result == STATUS_BUSY) && (ii < 200))
@@ -1244,6 +1264,7 @@ void CAN1_SendStatus(void * argument)
 				Vep1Count = 1;
 				if (ComQuite != StopBroadcast)
 				{
+					VEP1.data.data32_64bits.VEP1ELAM.data_reg = 0xffffffff;
 					VEP1.data.data32_64bits.VEP1ELAM.values.BattVoltageInput1 = (uint16_t)(analogValues.BATT_VALUE0 * 0.1077);
 					VEP1.data.data32_64bits.VEP1ELAM.values.KeySwBattVoltage = (uint16_t)(analogValues.BATT_VALUE0 * 0.1077);
 					result = STATUS_BUSY;
@@ -1263,10 +1284,11 @@ void CAN1_SendStatus(void * argument)
 /*
  * DM1 message generation
  */
-
+				memset(msgDTC,0xff,100);
 				GetActiveFaults(msgDTC, &MesLen);
 				if (MesLen >4)
 				{
+
 					if (j1939TransmitBusy == 0)
 						j1939Transmit(DM01_ELAM1,&msgDTC[0],MesLen,0xFECA);
 				}

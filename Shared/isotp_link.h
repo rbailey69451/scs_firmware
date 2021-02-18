@@ -36,6 +36,8 @@
 #define	DM01_ECM	0x18FECA00
 #define DM01_ECM1	0x1CFECA00
 
+#define BAM1_BCM		0x1CECFF21
+#define BAM1_ECM		0x1CECFF00
 
 #define PhyCanReqID		0x18DAD8F9					/* CAN identifier for physical requests */
 #define PhyCanRspID		0x18DAF9D8					/* CAN identifier for physical response */
@@ -57,7 +59,8 @@
 #define BAM1		0x1CECFFD8
 #define BAM2		0x1CEBFFD8
 
-#define	address_claim	0x18EE00D8
+
+#define	address_claim	0x18EEFFD8
 
 
 

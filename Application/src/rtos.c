@@ -39,13 +39,15 @@
 #include "FlashAccess.h"
 #include "pFlashStorage.h"
 #include "securityAccess.h"
-#include "UDS_DTC.h"
+//#include "UDS_DTC.h"
 #include "flexcan_hw_access.h"
 #include "height.h"
 #include "pwm_input.h"
 
 #include "SEGGER_SYSVIEW.h"
 #include "SEGGER_RTT.h"
+
+#include "J1939_DTC.h"
 
 
 // The number of items the queue can hold.
@@ -101,7 +103,7 @@ void rtos_start( void )
 	}
     pFlashStorage_init();
     CAN1_Init();
-  CAN2_Init();
+//  CAN2_Init();
 //	IMI_NM_Init();
     ADC_init();
     initVEPS();
@@ -127,7 +129,7 @@ void rtos_start( void )
 
 	xTaskCreate(CAN1_RecieveMessage, "CAN1 receive", 256, ( void * ) xQueue1, 1, &can1_rec);
 
-	xTaskCreate(CAN2_RecieveMessage, "CAN2 receive", 256, ( void * ) xQueue1, 1, &can2_rec);
+//	xTaskCreate(CAN2_RecieveMessage, "CAN2 receive", 256, ( void * ) xQueue1, 1, &can2_rec);
 
 	xTaskCreate(valveTransition, "valve control", 256, ( void * ) xQueue1, 4, &valve_tran);
 
@@ -250,8 +252,8 @@ void vApplicationIdleHook( void )
 		MCALstatus = FLEXCAN_DRV_Init(CAN_INST_1, &canCom1_State, &canCom1_InitConfig0);
 		CAN1_Rec_Init();
 
-		MCALstatus = FLEXCAN_DRV_Init(CAN_INST_2, &canCom2_State, &canCom2_InitConfig0);
-		CAN2_Rec_Init();
+//		MCALstatus = FLEXCAN_DRV_Init(CAN_INST_2, &canCom2_State, &canCom2_InitConfig0);
+//		CAN2_Rec_Init();
 
 
 // and finally resume the receive CAN task

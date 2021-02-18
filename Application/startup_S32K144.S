@@ -311,7 +311,7 @@ __isr_vector:
     .weak    Reset_Handler
     .type    Reset_Handler, %function
 Reset_Handler:
-    cpsid   i               /* Mask interrupts */
+cpsid   i               /* Mask interrupts */
 
     /* Init the rest of the registers */
     ldr     r1,=0

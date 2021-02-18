@@ -221,7 +221,7 @@ set(SRC
 	${RTOS_PATH}/stream_buffer.c
 	${RTOS_PATH}/tasks.c
 	${RTOS_PATH}/timers.c
-	${RTOS_PATH}/portable/MemMang/heap_1.c
+	${RTOS_PATH}/portable/MemMang/heap_2.c
 	${RTOS_PATH}/portable/GCC/ARM_CM4F/port.c
 )
 
