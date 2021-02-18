@@ -551,7 +551,6 @@ void CAN1_RecieveMessage(void * parameters)
 	 **************************************************/
 
 	CAN1_Rec_Init();
-	valveTest();
 
 	//Setup the on boot sleep time out
 	//	sleep_flag=GO_TO_SLEEP;
@@ -561,6 +560,7 @@ void CAN1_RecieveMessage(void * parameters)
 	ComQuite = StartBroadcast;
 
 #ifndef FLASHLOADER
+	valveTest();
 	Estimator_initialize();
 
 	// address claim
