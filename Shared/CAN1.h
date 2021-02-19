@@ -119,8 +119,8 @@ typedef enum
 	SOFT = 			65242,
 	DM2 = 			65227,
 	DM3 = 			65228,
-	DM11 =			65235
-
+	DM11 =			65235,
+	AddressClaimRequest = 60928
 } PGNValueDefines;
 
 /*Structure Defines*/

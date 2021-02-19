@@ -112,6 +112,9 @@ uint8_t MSGLen,MesLen, j1939TransmitBusy;
 /*--Prototypes--*/
 void checkForValve(uint8_t ,  controlTypeNames );
 void j1939Transmit(uint32_t DestinationADD , uint8_t* Message, uint8_t MSGLen, uint16_t PGN);
+void AddressClaimReq(void);
+
+
 /*--CODE--*/
 
 
@@ -564,23 +567,7 @@ void CAN1_RecieveMessage(void * parameters)
 	Estimator_initialize();
 
 	// address claim
-
-	payload3[0]=0;
-	payload3[1]=0;
-	payload3[2]= 96;
-	payload3[3]=5;
-	payload3[4]=8;
-	payload3[5]=35;
-	payload3[6]=0;
-	payload3[7]=0;
-
-	/*send IMI NM message*/
-	 FLEXCAN_DRV_Send(
-			CAN_INST_1,
-			STATUS4_TX_MB,
-			&statData4,
-			address_claim,
-			payload3);
+	AddressClaimReq();
 
 #endif
 	for( ;; )
@@ -669,6 +656,8 @@ void CAN1_RecieveMessage(void * parameters)
 				xTimerStop(xOneShotTimer,0);
 				xTimerStop(xOneShotTimer2,0);
 				taskEXIT_CRITICAL();
+				// address claim
+				AddressClaimReq();
 			}
 
 			VehMessageCounter = messageStruct.data.data32_64bits.PropB1BCMF8VehStat.values.BCM_VehStatMsgCnt;
@@ -874,6 +863,11 @@ void CAN1_RecieveMessage(void * parameters)
 				} //end while
 
 				break;
+
+			case AddressClaimRequest:
+				AddressClaimReq();
+				break;
+
 			} //end switch
 
 
@@ -1494,3 +1488,33 @@ void j1939Transmit(uint32_t DestinationADD , uint8_t* Message, uint8_t MSGLen, u
 		} // end for
 	j1939TransmitBusy = 0;
 	}
+
+void 	AddressClaimReq()
+{
+	uint8_T loopCtr,payload3[8],ii;
+	status_t result;
+
+	payload3[0]=0;
+	payload3[1]=0;
+	payload3[2]= 96;
+	payload3[3]=5;
+	payload3[4]=8;
+	payload3[5]=35;
+	payload3[6]=0;
+	payload3[7]=0;
+
+	/*send IMI NM message*/
+	result = STATUS_BUSY;
+	ii=0;
+	while((result == STATUS_BUSY) && (ii < 200))
+	{
+	 FLEXCAN_DRV_Send(
+			CAN_INST_1,
+			STATUS4_TX_MB,
+			&statData4,
+			address_claim,
+			payload3);
+		ii=ii+1;
+	} //end while
+}
+
