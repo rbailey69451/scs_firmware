@@ -47,7 +47,7 @@ bool AdcInputGood (uint32_t inputCurrent0, uint32_t inputCurrent1, uint32_t allo
 bool safeToDriveValve;
 uint32_t valveCurrentAverage (void);
 
-uint8_t battAvghighcounter,battAvgLowcounter;
+
 
 void ifChildSendState(int valveIndex);
 
@@ -240,27 +240,6 @@ void setPWMModulation()
 	uint32_t batt0 = analogValues.BATT_VALUE0;
 	uint32_t batt1 = analogValues.BATT_VALUE1;
 	uint32_t battAvg = ((batt0+batt1)/2);
-	if (battAvg > 2958)
-	{
-		if (battAvghighcounter < 31) battAvghighcounter++;
-		if (battAvghighcounter ==30) PowerHighsetdtc();
-	}
-	else
-	{
-		battAvghighcounter =0;
-		PowerHighcleardtc();
-	}
-
-	if (battAvg < 1672)
-	{
-		if (battAvgLowcounter < 31) battAvgLowcounter++;
-		if (battAvgLowcounter ==30) PowerLowsetdtc();
-	}
-	else
-	{
-		battAvgLowcounter =0;
-		PowerLowcleardtc();
-	}
 /*
 /*
 	if (!AdcInputGood(batt0,batt1,CURRENT_ERROR_DIF))
@@ -289,8 +268,6 @@ void setPWMModulation()
 	*/
 	FTM_DRV_SetChnCountVal(FTM0, 0, 10000);
 	FTM_DRV_SetSoftwareTriggerCmd(FTM0, true);
-
-
 }
 
 /*

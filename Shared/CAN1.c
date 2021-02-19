@@ -99,11 +99,12 @@ uint8_t pressure1_cmd_fb,pressure2_cmd_fb, pressure3_cmd_fb;
 uint8_t	BCMDM1Counter,ECMDM1Counter;
 uint8_t VehMessageCounter,VehMessageCounterLast,VehMessageCounterErrorCounter,VehMessageCounterGoodCounter;
 uint8_t VehIgnGridStatLast,VehIgnGridStat;
+uint8_t battAvghighcounter,battAvgLowcounter,StopBroadcastCounter;
 
 uint32_t	PGN;
 byte_T msgComponentID[] = {"INT  *4240729C1*123456789a**"};
 byte_T msgECUID[] = {"4240729C1*123456789a*Rear Chassis*Electronic Lift Axle Module*International**"};
-byte_T msgSOFT[] = {"2*01.28*01.28*"};
+byte_T msgSOFT[] = {"201.31*01.31*"};
 
 uint8_t msgDTC[100];
 
@@ -515,7 +516,20 @@ void CAN1_Rec_Init(void)
 					.isExtendedFrame = true,	//17
 					.id = BAM1_ECM
 
+			},
+			{
+					.isRemoteFrame = 0U,
+					.isExtendedFrame = true,	//17
+					.id = DM13_SERV1a
+
+			},
+			{
+					.isRemoteFrame = 0U,
+					.isExtendedFrame = true,	//17
+					.id = DM13_SERV2a
+
 			}
+
 
 	};
 
@@ -562,6 +576,7 @@ void CAN1_RecieveMessage(void * parameters)
 	uint8_t productionTestReturn[8];
 	productionTestReturn[0] = BUILD_ID;
 	ComQuite = StartBroadcast;
+	StopBroadcastCounter =0;
 
 #ifndef FLASHLOADER
 	Estimator_initialize();
@@ -723,7 +738,14 @@ void CAN1_RecieveMessage(void * parameters)
 			ecmcleardtc();
 		}
 
-		if((messageStruct.messageID == DM13_SERV1) || (messageStruct.messageID == DM13_SERV2) )
+		if (ComQuite == StopBroadcast)
+		{
+			ECMDM1Counter =0;
+			BCMDM1Counter =0;
+		}
+
+		if((messageStruct.messageID == DM13_SERV1) || (messageStruct.messageID == DM13_SERV2) ||
+				(messageStruct.messageID == DM13_SERV1a) || (messageStruct.messageID == DM13_SERV2a))
 		{
 			if((messageStruct.data.data0_32bits.DM13.values.DM13J1939Network1 == StopBroadcast) ||
 					(messageStruct.data.data0_32bits.DM13.values.DM13J1939Network2 == StopBroadcast) ||
@@ -732,6 +754,7 @@ void CAN1_RecieveMessage(void * parameters)
 					(messageStruct.data.data0_32bits.DM13.values.DM13CurrentDataLink == StopBroadcast))
 			{
 				ComQuite = StopBroadcast;
+				StopBroadcastCounter =0;
 			}
 			else if((messageStruct.data.data0_32bits.DM13.values.DM13J1939Network1 == StartBroadcast) ||
 					(messageStruct.data.data0_32bits.DM13.values.DM13J1939Network2 == StartBroadcast) ||
@@ -740,6 +763,7 @@ void CAN1_RecieveMessage(void * parameters)
 					(messageStruct.data.data0_32bits.DM13.values.DM13CurrentDataLink == StartBroadcast))
 			{
 				ComQuite = StartBroadcast;
+				StopBroadcastCounter =0;
 			}
 		}
 
@@ -779,6 +803,7 @@ void CAN1_RecieveMessage(void * parameters)
 
 			case SOFT:
 				MSGLen = strlen(msgSOFT);
+				msgSOFT[0] = 2;
 				j1939Transmit(SOFT_ELAM,&msgSOFT[0],MSGLen,PGN);
 				break;
 			case DM2:
@@ -786,16 +811,16 @@ void CAN1_RecieveMessage(void * parameters)
 				GetInActiveFaults(msgDTC, &MSGLen);
 				if (MSGLen >4)
 				{
-					j1939Transmit(DM02_ELAM1,&msgDTC[0],MSGLen,0xFECA);
+					j1939Transmit(DM02_ELAM1,&msgDTC[0],MSGLen,0xFECB);
 				}
 				else
 				{
-					payload3[0] = 0xc0;
-					payload3[1] = 0xc0;
-					payload3[2] = msgDTC[0];
-					payload3[3] = msgDTC[1];
-					payload3[4] = msgDTC[2];
-					payload3[5] = msgDTC[3];
+					payload3[0] = msgDTC[0];;
+					payload3[1] = msgDTC[1];;
+					payload3[2] = msgDTC[2];
+					payload3[3] = msgDTC[3];
+					payload3[4] = msgDTC[4];
+					payload3[5] = msgDTC[5];
 					payload3[6] = 0xff;
 					payload3[7] = 0xff;
 					result = STATUS_BUSY;
@@ -831,7 +856,7 @@ void CAN1_RecieveMessage(void * parameters)
 							CAN_INST_1,
 							STATUS4_TX_MB,
 							&statData4,
-							DM03_ELAM,
+							AckNack,
 							(uint8_t*)payload3);
 					ii=ii+1;
 				} //end while
@@ -857,7 +882,7 @@ void CAN1_RecieveMessage(void * parameters)
 							CAN_INST_1,
 							STATUS4_TX_MB,
 							&statData4,
-							DM11_ELAM,
+							AckNack,
 							(uint8_t*)payload3);
 					ii=ii+1;
 				} //end while
@@ -868,8 +893,33 @@ void CAN1_RecieveMessage(void * parameters)
 				AddressClaimReq();
 				break;
 
-			} //end switch
+			default:
+				if(messageStruct.messageID == RQST_SERV1 ||
+				   messageStruct.messageID == RQST_SERV2 )
+				{
+					payload3[0] = 0x1;
+					payload3[1] =  0xff;
+					payload3[2] =  0xff;
+					payload3[3] =  0xff;
+					payload3[4] = 0xff;
+					payload3[5] = (uint8_t) PGN;
+					payload3[6] = (uint8_t) (PGN>>8);
+					payload3[7] = 0x0;
+					result = STATUS_BUSY;
+					ii=0;
+					while((result == STATUS_BUSY) && (ii < 200))
+					{
+						result = FLEXCAN_DRV_Send(
+								CAN_INST_1,
+								STATUS4_TX_MB,
+								&statData4,
+								AckNack,
+								(uint8_t*)payload3);
+						ii=ii+1;
+					} //end while
+				}
 
+			} //end switch
 
 		} // end if
 #endif
@@ -1184,6 +1234,7 @@ void CAN1_SendStatus(void * argument)
 			}
 */
 			ACS7ELAM.data.data0_32bits.ASC7BCMELAM.data_reg=0xffffffff;
+			ACS7ELAM.data.data32_64bits.ASC7BCMELAM.data_reg=0xffffffff;
 			switch (LiftAxel1Cmd)
 			{
 			case Down:
@@ -1255,9 +1306,48 @@ void CAN1_SendStatus(void * argument)
 			}
 			if (Vep1Count == 10)
 			{
+				uint32_t batt0 = analogValues.BATT_VALUE0;
+				uint32_t batt1 = analogValues.BATT_VALUE1;
+				uint32_t battAvg = ((batt0+batt1)/2);
+				if (battAvg > 2958)
+				{
+					if (battAvghighcounter < 31) battAvghighcounter++;
+					if (battAvghighcounter ==30) PowerHighsetdtc();
+				}
+				else
+				{
+					battAvghighcounter =0;
+					PowerHighcleardtc();
+				}
+
+				if (battAvg < 1672)
+				{
+					if (battAvgLowcounter < 31) battAvgLowcounter++;
+					if (battAvgLowcounter ==30) PowerLowsetdtc();
+				}
+				else
+				{
+					battAvgLowcounter =0;
+					PowerLowcleardtc();
+				}
+
 				Vep1Count = 1;
+				if (ComQuite == StopBroadcast)
+				{
+					StopBroadcastCounter++;
+					if (StopBroadcastCounter == 5)
+					{
+						StopBroadcastCounter = 0;
+						ComQuite = StartBroadcast;
+					}
+				}
+
+
+
+
 				if (ComQuite != StopBroadcast)
 				{
+					VEP1.data.data0_32bits.VEP1ELAM.data_reg = 0xffffffff;
 					VEP1.data.data32_64bits.VEP1ELAM.data_reg = 0xffffffff;
 					VEP1.data.data32_64bits.VEP1ELAM.values.BattVoltageInput1 = (uint16_t)(analogValues.BATT_VALUE0 * 0.1077);
 					VEP1.data.data32_64bits.VEP1ELAM.values.KeySwBattVoltage = (uint16_t)(analogValues.BATT_VALUE0 * 0.1077);
@@ -1280,7 +1370,7 @@ void CAN1_SendStatus(void * argument)
  */
 				memset(msgDTC,0xff,100);
 				GetActiveFaults(msgDTC, &MesLen);
-				if (MesLen >4)
+				if (MesLen >6)
 				{
 
 					if (j1939TransmitBusy == 0)
@@ -1308,6 +1398,11 @@ void CAN1_SendStatus(void * argument)
 								(uint8_t*)payload);
 						ii=ii+1;
 					}
+				}
+				if (ComQuite == StopBroadcast)
+				{
+					ECMDM1Counter =0;
+					BCMDM1Counter =0;
 				}
 				if (BCMDM1Counter<5)
 					{

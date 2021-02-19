@@ -22,6 +22,8 @@
 // receive
 #define	ASC2_BCM_ELAM	0x0CD2D821
 #define	ASC8_BCM_ELAM	0x0C55D821
+#define	DM13_SERV1a		0x18DFD8F9
+#define	DM13_SERV2a		0x18DFD8FA
 #define	DM13_SERV1		0x18DFFFF9
 #define	DM13_SERV2		0x18DFFFFA
 #define	PropA1_BCM_ELAM	0x18EFD821
@@ -59,6 +61,7 @@
 #define BAM1		0x1CECFFD8
 #define BAM2		0x1CEBFFD8
 
+#define AckNack		0x18E8FFD8
 
 #define	address_claim	0x18EEFFD8
 

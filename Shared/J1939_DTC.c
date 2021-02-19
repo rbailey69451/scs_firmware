@@ -276,7 +276,7 @@ void	GetActiveFaults(uint8_t* msgDTC, uint8_t *MesLen)
 			msgDTC[*MesLen +1] = DTCRAMRecordj1939[i].j1939DTCRecord.values.SPNMID;
 			msgDTC[*MesLen +2] = ((DTCRAMRecordj1939[i].j1939DTCRecord.values.SPNMSB << 0x05) & 0x0E0) |
 					(DTCRAMRecordj1939[i].j1939DTCRecord.values.FMI) & 0x1f;
-			msgDTC[*MesLen +3] = DTCRAMRecordj1939[i].j1939DTCRecord.values.OccurrenceCount | 0x80 ;
+			msgDTC[*MesLen +3] = DTCRAMRecordj1939[i].j1939DTCRecord.values.OccurrenceCount & 0x7f;
 			*MesLen=*MesLen+4;
 		}
 	}
@@ -290,6 +290,8 @@ void	GetInActiveFaults(uint8_t* msgDTC, uint8_t *MesLen)
 	msgDTC[1] = 0xc0;
 	msgDTC[2] = 0x0;
 	msgDTC[3] = 0x0;
+	msgDTC[4] = 0x0;
+	msgDTC[5] = 0x0;
 	for (i=0; i<DTC_RECORD_COUNT; i++)
 	{
 		if (DTCRAMRecordj1939[i].j1939DTCStatus.values.TestHasFailed == 1)
@@ -298,7 +300,7 @@ void	GetInActiveFaults(uint8_t* msgDTC, uint8_t *MesLen)
 			msgDTC[*MesLen +1] = DTCRAMRecordj1939[i].j1939DTCRecord.values.SPNMID;
 			msgDTC[*MesLen +2] = ((DTCRAMRecordj1939[i].j1939DTCRecord.values.SPNMSB << 0x05) & 0x0E0) |
 					(DTCRAMRecordj1939[i].j1939DTCRecord.values.FMI) & 0x1f;
-			msgDTC[*MesLen +3] = DTCRAMRecordj1939[i].j1939DTCRecord.values.OccurrenceCount | 0x80 ;
+			msgDTC[*MesLen +3] = DTCRAMRecordj1939[i].j1939DTCRecord.values.OccurrenceCount & 0x7f ;
 			*MesLen=*MesLen+4;
 		}
 	}
