@@ -104,7 +104,7 @@ uint8_t battAvghighcounter,battAvgLowcounter,StopBroadcastCounter;
 uint32_t	PGN;
 byte_T msgComponentID[] = {"INT  *4240729C1*123456789a**"};
 byte_T msgECUID[] = {"4240729C1*123456789a*Rear Chassis*Electronic Lift Axle Module*International**"};
-byte_T msgSOFT[] = {"201.31*01.31*"};
+byte_T msgSOFT[] = {"201.32*01.32*"};
 
 uint8_t msgDTC[100];
 
@@ -751,7 +751,8 @@ void CAN1_RecieveMessage(void * parameters)
 					(messageStruct.data.data0_32bits.DM13.values.DM13J1939Network2 == StopBroadcast) ||
 					(messageStruct.data.data0_32bits.DM13.values.DM13J1939Network3 == StopBroadcast) ||
 					(messageStruct.data.data0_32bits.DM13.values.DM13J1939Network4 == StopBroadcast) ||
-					(messageStruct.data.data0_32bits.DM13.values.DM13CurrentDataLink == StopBroadcast))
+					(messageStruct.data.data0_32bits.DM13.values.DM13CurrentDataLink == StopBroadcast) ||
+					(messageStruct.data.data0_32bits.DM13.values.DM13HoldSignal > 0))
 			{
 				ComQuite = StopBroadcast;
 				StopBroadcastCounter =0;
@@ -815,8 +816,8 @@ void CAN1_RecieveMessage(void * parameters)
 				}
 				else
 				{
-					payload3[0] = msgDTC[0];;
-					payload3[1] = msgDTC[1];;
+					payload3[0] = msgDTC[0];
+					payload3[1] = msgDTC[1];
 					payload3[2] = msgDTC[2];
 					payload3[3] = msgDTC[3];
 					payload3[4] = msgDTC[4];
@@ -1335,15 +1336,12 @@ void CAN1_SendStatus(void * argument)
 				if (ComQuite == StopBroadcast)
 				{
 					StopBroadcastCounter++;
-					if (StopBroadcastCounter == 5)
+					if (StopBroadcastCounter > 5)
 					{
 						StopBroadcastCounter = 0;
 						ComQuite = StartBroadcast;
 					}
 				}
-
-
-
 
 				if (ComQuite != StopBroadcast)
 				{

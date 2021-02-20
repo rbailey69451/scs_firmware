@@ -311,7 +311,12 @@ void ClearPreviouslyActiveDTCs()
 	uint8_t	i;
 	for (i=0; i<DTC_RECORD_COUNT; i++)
 	{
-		DTCRAMRecordj1939[i].j1939DTCStatus.values.TestHasFailed = 0;
+		if (DTCRAMRecordj1939[i].j1939DTCStatus.values.TestHasFailed == 1)
+		{
+			 DTCRAMRecordj1939[i].j1939DTCStatus.values.TestHasFailed = 0;
+			 DTCRAMRecordj1939[i].j1939DTCRecord.values.OccurrenceCount =0;
+		}
+
 	}
 }
 
@@ -321,7 +326,12 @@ void ClearActiveDTCs()
 	uint8_t	i;
 	for (i=0; i<DTC_RECORD_COUNT; i++)
 	{
-		DTCRAMRecordj1939[i].j1939DTCStatus.values.TestFailed = 0;
+		if (DTCRAMRecordj1939[i].j1939DTCStatus.values.TestFailed == 1)
+		{
+			DTCRAMRecordj1939[i].j1939DTCStatus.values.TestFailed = 0;
+			DTCRAMRecordj1939[i].j1939DTCRecord.values.OccurrenceCount =0;
+		}
+
 	}
 }
 
