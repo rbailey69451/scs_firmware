@@ -752,7 +752,8 @@ void CAN1_RecieveMessage(void * parameters)
 					(messageStruct.data.data0_32bits.DM13.values.DM13J1939Network3 == StopBroadcast) ||
 					(messageStruct.data.data0_32bits.DM13.values.DM13J1939Network4 == StopBroadcast) ||
 					(messageStruct.data.data0_32bits.DM13.values.DM13CurrentDataLink == StopBroadcast) ||
-					(messageStruct.data.data0_32bits.DM13.values.DM13HoldSignal > 0))
+					(messageStruct.data.data0_32bits.DM13.values.DM13HoldSignal == 0) ||
+					(messageStruct.data.data0_32bits.DM13.values.DM13HoldSignal == 1))
 			{
 				ComQuite = StopBroadcast;
 				StopBroadcastCounter =0;

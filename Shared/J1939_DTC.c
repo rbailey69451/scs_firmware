@@ -76,8 +76,6 @@ void DTC_ReadDTCInformation(const uint8_t data[], uint16_t size)
 }
 
 
-
-
 /*
 void boardTestStatus(bool pass)
 {
@@ -120,16 +118,17 @@ void valveTestStatus(bool pass, uint8_t valve, uint8_t TestType)
 		{
 			if (DTCRAMRecordj1939[record].j1939DTCStatus.values.TestFailed == 0 && ((uint8_t) !pass) == 1)
 			{
+				DTCRAMRecordj1939[record].j1939DTCStatus.values.TestFailed = 1;
 				DTCRAMRecordj1939[record].j1939DTCRecord.values.OccurrenceCount++;
+				DTCRAMRecordj1939[record].j1939DTCStatus.values.IgnCount =0;
+				DTCRAMRecordj1939[record].j1939DTCStatus.values.TestHasFailed =0;
 			}
 
-			if (DTCRAMRecordj1939[record].j1939DTCStatus.values.TestFailed != !pass)
+			if (DTCRAMRecordj1939[record].j1939DTCStatus.values.TestFailed == pass)  //not failed
 			{
-				DTCRAMRecordj1939[record].j1939DTCStatus.values.TestFailed = (uint8_t) !pass;
-			}
-			if (pass == 0)
-			{
-				DTCRAMRecordj1939[record].j1939DTCStatus.values.TestHasFailed = (uint8_t) !pass;
+				DTCRAMRecordj1939[record].j1939DTCStatus.values.TestFailed = 0;
+				DTCRAMRecordj1939[record].j1939DTCStatus.values.IgnCount =0;
+				DTCRAMRecordj1939[record].j1939DTCStatus.values.TestHasFailed = 1;
 			}
 		}
 	}
@@ -143,17 +142,25 @@ void PowerLowsetdtc()
 	if (DTCRAMRecordj1939[2].j1939DTCStatus.values.TestFailed == 0)
 	{
 		DTCRAMRecordj1939[2].j1939DTCRecord.values.OccurrenceCount++;
+		DTCRAMRecordj1939[2].j1939DTCStatus.values.IgnCount =0;
 	}
 
 	DTCRAMRecordj1939[2].j1939DTCStatus.values.TestFailed =1;
-	DTCRAMRecordj1939[0].j1939DTCStatus.values.TestHasFailed = 1;
+	DTCRAMRecordj1939[2].j1939DTCStatus.values.IgnCount =0;
+	DTCRAMRecordj1939[2].j1939DTCStatus.values.TestHasFailed = 0;
 }
 
 void PowerLowcleardtc()
 {
 	uint8_t	record;
 
-	DTCRAMRecordj1939[2].j1939DTCStatus.values.TestFailed =0;
+	if (DTCRAMRecordj1939[2].j1939DTCStatus.values.TestFailed ==1)
+	{
+		DTCRAMRecordj1939[2].j1939DTCStatus.values.TestFailed =0;
+		DTCRAMRecordj1939[2].j1939DTCStatus.values.TestHasFailed = 1;
+	}
+
+
 }
 
 void PowerHighsetdtc()
@@ -163,17 +170,24 @@ void PowerHighsetdtc()
 	if (DTCRAMRecordj1939[1].j1939DTCStatus.values.TestFailed == 0)
 	{
 		DTCRAMRecordj1939[1].j1939DTCRecord.values.OccurrenceCount++;
+		DTCRAMRecordj1939[1].j1939DTCStatus.values.IgnCount =0;
 	}
 
 	DTCRAMRecordj1939[1].j1939DTCStatus.values.TestFailed =1;
-	DTCRAMRecordj1939[1].j1939DTCStatus.values.TestHasFailed = 1;
+	DTCRAMRecordj1939[1].j1939DTCStatus.values.TestHasFailed = 0;
+	DTCRAMRecordj1939[1].j1939DTCStatus.values.IgnCount =0;
 }
 
 void PowerHighcleardtc()
 {
 	uint8_t	record;
 
-	DTCRAMRecordj1939[1].j1939DTCStatus.values.TestFailed =0;
+	if (DTCRAMRecordj1939[1].j1939DTCStatus.values.TestFailed == 1)
+	{
+		DTCRAMRecordj1939[1].j1939DTCStatus.values.TestFailed =0;
+		DTCRAMRecordj1939[1].j1939DTCStatus.values.TestHasFailed = 1;
+	}
+
 }
 
 void VSMsetdtc()
@@ -186,14 +200,20 @@ void VSMsetdtc()
 	}
 
 	DTCRAMRecordj1939[0].j1939DTCStatus.values.TestFailed =1;
-	DTCRAMRecordj1939[0].j1939DTCStatus.values.TestHasFailed = 1;
+	DTCRAMRecordj1939[0].j1939DTCStatus.values.TestHasFailed = 0;
+	DTCRAMRecordj1939[0].j1939DTCStatus.values.IgnCount =0;
 }
 
 void VSMcleardtc()
 {
 	uint8_t	record;
 
-	DTCRAMRecordj1939[0].j1939DTCStatus.values.TestFailed =0;
+	if (DTCRAMRecordj1939[0].j1939DTCStatus.values.TestFailed == 1)
+	{
+		DTCRAMRecordj1939[0].j1939DTCStatus.values.TestFailed =0;
+		DTCRAMRecordj1939[0].j1939DTCStatus.values.TestHasFailed = 1;
+	}
+
 }
 
 void bcmsetdtc()
@@ -206,14 +226,20 @@ void bcmsetdtc()
 	}
 
 	DTCRAMRecordj1939[5].j1939DTCStatus.values.TestFailed =1;
-	DTCRAMRecordj1939[5].j1939DTCStatus.values.TestHasFailed = 1;
+	DTCRAMRecordj1939[5].j1939DTCStatus.values.TestHasFailed = 0;
+	DTCRAMRecordj1939[5].j1939DTCStatus.values.IgnCount =0;
 }
 
 void bcmcleardtc()
 {
 	uint8_t	record;
 
-	DTCRAMRecordj1939[5].j1939DTCStatus.values.TestFailed =0;
+	if (DTCRAMRecordj1939[5].j1939DTCStatus.values.TestFailed == 1)
+	{
+		DTCRAMRecordj1939[5].j1939DTCStatus.values.TestFailed =0;
+		DTCRAMRecordj1939[5].j1939DTCStatus.values.TestHasFailed = 1;
+	}
+
 }
 
 void ecmsetdtc()
@@ -226,13 +252,18 @@ void ecmsetdtc()
 	}
 
 	DTCRAMRecordj1939[4].j1939DTCStatus.values.TestFailed =1;
-	DTCRAMRecordj1939[4].j1939DTCStatus.values.TestHasFailed = 1;
+	DTCRAMRecordj1939[4].j1939DTCStatus.values.TestHasFailed = 0;
+	DTCRAMRecordj1939[4].j1939DTCStatus.values.IgnCount =0;
 }
 
 void ecmcleardtc()
 {
 	uint8_t	record;
-	DTCRAMRecordj1939[4].j1939DTCStatus.values.TestFailed =0;
+	if (DTCRAMRecordj1939[4].j1939DTCStatus.values.TestFailed == 1)
+	{
+		DTCRAMRecordj1939[4].j1939DTCStatus.values.TestFailed =0;
+		DTCRAMRecordj1939[4].j1939DTCStatus.values.TestHasFailed = 1;
+	}
 }
 
 void VehicleUsageCycle()
@@ -315,6 +346,8 @@ void ClearPreviouslyActiveDTCs()
 		{
 			 DTCRAMRecordj1939[i].j1939DTCStatus.values.TestHasFailed = 0;
 			 DTCRAMRecordj1939[i].j1939DTCRecord.values.OccurrenceCount =0;
+			 DTCRAMRecordj1939[i].j1939DTCStatus.values.IgnCount =0;
+
 		}
 
 	}
@@ -330,8 +363,8 @@ void ClearActiveDTCs()
 		{
 			DTCRAMRecordj1939[i].j1939DTCStatus.values.TestFailed = 0;
 			DTCRAMRecordj1939[i].j1939DTCRecord.values.OccurrenceCount =0;
+			DTCRAMRecordj1939[i].j1939DTCStatus.values.IgnCount =0;
 		}
-
 	}
 }
 
