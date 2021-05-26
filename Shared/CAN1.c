@@ -57,6 +57,8 @@
 
 #define STATUS1_RX_MB 0	/*Status 1  Message Buffer*/
 
+#define SEND_RETRY_COUNTER 200
+
 #define mainONE_SHOT_TIMER_PERIOD pdMS_TO_TICKS( 5000 )
 #define mainONE_SHOT_TIMER_PERIOD2 pdMS_TO_TICKS( 2000 )
 /*
