@@ -59,6 +59,9 @@ void initVEPS();
 void GoToSleep(void);
 void setHighAndLowHeights(float *heightMap);
 
+status_t sendCan1Message(uint8_t instance, uint8_t mailBoxId, const flexcan_data_info_t *txInfo, uint32_t canMsgId, const uint8_t *messageData);
+
+
 /*Value Defines*/
 typedef enum
 {
