@@ -1460,7 +1460,7 @@ twobitValueDefines	get_status(controlTypeNames controlName)
 }
 
 
-/*
+
 int SendNmMessage(uint8_t MmMode , uint8_t DestinationID, uint8_t OpCodePt2)
 {
 	payload3[0]=MmMode;
@@ -1489,7 +1489,7 @@ int SendUdsMessageCAN1(const uint32_t arbitration_id,
 			arbitration_id,
 			data);
 }
-*/
+
 void setHighAndLowHeights(float *heightMap)
 {
 	highHeight1 = heightMap[0];
