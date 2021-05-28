@@ -50,10 +50,10 @@
 #define STATUS2_TX_MB 13 /*Status 2 Message Buffer*/
 //Status3 is used for PROPB1_ELAM_00_PressStat
 #define STATUS3_TX_MB 14 /*Status 2 Message Buffer*/
-//STATUS4 is used for DM01_ELAM (but not those sent in BAM message)
+//STATUS4 is used for DM01_ELAM and J1939 BAM1 and BAM2 message and header
 #define STATUS4_TX_MB 15 /*Status 2 Message Buffer*/
-//STATUS5 is used for the J1939 BAM1 and BAM2 message and header
-#define STATUS5_TX_MB 16 /*Status 2 Message Buffer*/
+//STATUS5 is used for the
+//#define STATUS5_TX_MB 16 /*Status 2 Message Buffer*/
 
 #define STATUS1_RX_MB 0	/*Status 1  Message Buffer*/
 
@@ -233,8 +233,8 @@ void GoToSleep(void)
 	FLEXCAN_DRV_AbortTransfer(CAN_INST_1, STATUS2_TX_MB);
 	FLEXCAN_DRV_AbortTransfer(CAN_INST_1, STATUS3_TX_MB);
 	FLEXCAN_DRV_AbortTransfer(CAN_INST_1, STATUS4_TX_MB);
-	FLEXCAN_DRV_AbortTransfer(CAN_INST_1, STATUS5_TX_MB);
-	FLEXCAN_DRV_AbortTransfer(CAN_INST_1, STATUS1_RX_MB);
+//	FLEXCAN_DRV_AbortTransfer(CAN_INST_1, STATUS5_TX_MB);
+//	FLEXCAN_DRV_AbortTransfer(CAN_INST_1, STATUS1_RX_MB);
 
 	//	FLEXCAN_DRV_AbortTransfer(CAN_INST_2, STATUS1_TX_MB);
 	//	FLEXCAN_DRV_AbortTransfer(CAN_INST_2, STATUS2_TX_MB);
@@ -359,6 +359,7 @@ AppStatusTypeDef CAN1_Init(void)
 	MCALstatus = FLEXCAN_DRV_ConfigTxMb(CAN_INST_1, STATUS2_TX_MB, &statData2, ECP_C02_ID);
 	MCALstatus = FLEXCAN_DRV_ConfigTxMb(CAN_INST_1, STATUS3_TX_MB, &statData3, PhyCanRspID);
 	MCALstatus = FLEXCAN_DRV_ConfigTxMb(CAN_INST_1, STATUS4_TX_MB, &statData4, IMI_stest_ID);
+//	MCALstatus = FLEXCAN_DRV_ConfigTxMb(CAN_INST_1, STATUS5_TX_MB, &statData5, BAM2);
 
 	/*init using NXP libraries*/
 	MCALstatus = FLEXCAN_DRV_Init(CAN_INST_1, &canCom1_State, &canCom1_InitConfig0);
@@ -1526,8 +1527,8 @@ void j1939Transmit(uint32_t DestinationADD , uint8_t* Message, uint8_t MSGLen, u
 
 	result = sendCan1Message(
 			CAN_INST_1,
-			STATUS5_TX_MB,
-			&statData5,
+			STATUS4_TX_MB,
+			&statData4,
 			BAM1,
 			(uint8_t*)payload);
 
@@ -1541,8 +1542,8 @@ void j1939Transmit(uint32_t DestinationADD , uint8_t* Message, uint8_t MSGLen, u
 		vTaskDelay(50);
 		result = sendCan1Message(
 				CAN_INST_1,
-				STATUS5_TX_MB,
-				&statData5,
+				STATUS4_TX_MB,
+				&statData4,
 				BAM2,
 				(uint8_t*)payload);
 
