@@ -157,7 +157,7 @@ void stateControl(void *parameters)
 
 		if (backdoor==0)
 		{
-			if ((controller_Y.liftaxel1valve2isopenclosed) && (LiftAxel1Valve2OpenCounter < 100))
+			if ((controller_Y.liftaxel1valve2isopenclosed) && (LiftAxel1Valve2OpenCounter < 200))
 			{
 				LiftAxel1Valve2OpenCounter++;
 			} else
@@ -165,7 +165,7 @@ void stateControl(void *parameters)
 				LiftAxel1Valve2OpenCounter=0;
 			}
 
-			if ((controller_Y.liftaxel2valve2isopenclosed) && (LiftAxel2Valve2OpenCounter < 100))
+			if ((controller_Y.liftaxel2valve2isopenclosed) && (LiftAxel2Valve2OpenCounter < 200))
 			{
 				LiftAxel2Valve2OpenCounter++;
 			} else
@@ -173,7 +173,7 @@ void stateControl(void *parameters)
 				LiftAxel2Valve2OpenCounter=0;
 			}
 
-			if ((controller_Y.liftaxel3valve2isopenclosed) && (LiftAxel3Valve2OpenCounter < 100))
+			if ((controller_Y.liftaxel3valve2isopenclosed) && (LiftAxel3Valve2OpenCounter < 200))
 			{
 				LiftAxel3Valve2OpenCounter++;
 			} else
@@ -197,7 +197,7 @@ void stateControl(void *parameters)
 		}
 
 		if ((controller_Y.liftaxel1valve2opencmd == true && wing1valve2opencmdLast == false) ||
-				LiftAxel1Valve2OpenCounter == 100)
+				LiftAxel1Valve2OpenCounter == 200)
 		{
 			openBleedValve(AXLE_1);
 			closeFillValve(AXLE_1);
@@ -218,7 +218,7 @@ void stateControl(void *parameters)
 			closeFillValve(AXLE_2);
 		}
 		if ((controller_Y.liftaxel2valve2opencmd == true && wing2valve2opencmdLast == false) ||
-				LiftAxel2Valve2OpenCounter == 100)
+				LiftAxel2Valve2OpenCounter == 200)
 		{
 			openBleedValve(AXLE_2);
 			closeFillValve(AXLE_2);
@@ -239,7 +239,7 @@ void stateControl(void *parameters)
 			closeFillValve(AXLE_3);
 		}
 		if ((controller_Y.liftaxel3valve2opencmd == true && wing3valve2opencmdLast == false) ||
-				LiftAxel3Valve2OpenCounter == 100)
+				LiftAxel3Valve2OpenCounter == 200)
 		{
 			openBleedValve(AXLE_3);
 			closeFillValve(AXLE_3);
@@ -261,8 +261,7 @@ void stateControl(void *parameters)
 		wing2valve2opencmdLast = controller_Y.liftaxel2valve2opencmd;
 		wing3valve1opencmdLast = controller_Y.liftaxel3valve1opencmd;
 		wing3valve2opencmdLast = controller_Y.liftaxel3valve2opencmd;
-		vTaskDelay(10);
-
+		vTaskDelay(5);
 
 	}
 

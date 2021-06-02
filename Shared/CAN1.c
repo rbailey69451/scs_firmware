@@ -91,7 +91,7 @@ QueueHandle_t xQueue1;
 port_interrupt_config_t temp;
 pins_channel_type_t temp1;
 pins_channel_type_t temp2;
-uint8_t intcounter,beenhere1,beenhere2,beenhere3,Vep1Count,VehSleepStat;
+uint8_t intcounter,beenhere1,beenhere2,beenhere3,Vep1Count,VehSleepStat,VehIgnStat;
 
 status_t MCALstatus;
 flexcan_data_info_t statData1, statData2, statData3, statData4, statData5;
@@ -106,7 +106,7 @@ float highHeight1, lowHeight1, highHeight2, lowHeight2;
 float pressure1_cmd,pressure2_cmd, pressure3_cmd;
 uint8_t Wing1DesiredAngle, Wing2DesiredAngle;
 uint8_t pressure1_cmd_fb,pressure2_cmd_fb, pressure3_cmd_fb;
-uint8_t	BCMDM1Counter,ECMDM1Counter;
+uint16_t	BCMDM1Counter,ECMDM1Counter,VehStatCounter;
 uint8_t VehMessageCounter,VehMessageCounterLast,VehMessageCounterErrorCounter,VehMessageCounterGoodCounter;
 uint8_t VehIgnGridStatLast,VehIgnGridStat;
 uint8_t battAvghighcounter,battAvgLowcounter,StopBroadcastCounter;
@@ -114,7 +114,7 @@ uint8_t battAvghighcounter,battAvgLowcounter,StopBroadcastCounter;
 uint32_t	PGN;
 byte_T msgComponentID[] = {"INT  *4240729C1*123456789a**"};
 byte_T msgECUID[] = {"4240729C1*123456789a*Rear Chassis*Electronic Lift Axle Module*International**"};
-byte_T msgSOFT[] = {"201.32*01.32*"};
+byte_T msgSOFT[] = {"201.32*01.35*"};
 
 uint8_t msgDTC[100];
 
@@ -659,6 +659,9 @@ void CAN1_RecieveMessage(void * parameters)
 		if(messageStruct.messageID == PropB1_BCM_F8_VehStat )
 		{
 			VehSleepStat = messageStruct.data.data0_32bits.PropB1BCMF8VehStat.values.BCM_VehSleepStat;
+			VehIgnStat = messageStruct.data.data32_64bits.PropB1BCMF8VehStat.values.BCM_VehIgnGridStat;
+			VehStatCounter = 0;
+
 			if (VehSleepStat == 1)
 			{
 				sleep_flag=GO_TO_SLEEP;
@@ -822,7 +825,7 @@ void CAN1_RecieveMessage(void * parameters)
 			case DM2:
 				memset(msgDTC,0xff,100);
 				GetInActiveFaults(msgDTC, &MSGLen);
-				if (MSGLen >4)
+				if (MSGLen >6)
 				{
 					j1939Transmit(DM02_ELAM1,&msgDTC[0],MSGLen,0xFECB);
 				}
@@ -1359,8 +1362,8 @@ void CAN1_SendStatus(void * argument)
 				}
 				else
 				{
-					payload[0] = msgDTC[0];;
-					payload[1] = msgDTC[1];;
+					payload[0] = msgDTC[0];
+					payload[1] = msgDTC[1];
 					payload[2] = msgDTC[2];
 					payload[3] = msgDTC[3];
 					payload[4] = msgDTC[4];
@@ -1380,7 +1383,22 @@ void CAN1_SendStatus(void * argument)
 				{
 					ECMDM1Counter =0;
 					BCMDM1Counter =0;
+					VehStatCounter = 0;
 				}
+
+				if (VehStatCounter < 4)
+				{
+					VehStatCounter++;
+				}
+				else if (VehStatCounter == 4)
+				{
+					VehStatCounter++;
+					sleep_flag=GO_TO_SLEEP;
+					// start the sleep delay timer
+					xTimerStart(xOneShotTimer2,0);
+				}
+
+
 				if (BCMDM1Counter<5)
 				{
 					BCMDM1Counter++;
@@ -1398,7 +1416,10 @@ void CAN1_SendStatus(void * argument)
 				else if (ECMDM1Counter == 5)
 				{
 					ECMDM1Counter++;
-					ecmsetdtc();
+					if (VehIgnStat == 1)
+					{
+						ecmsetdtc();
+					}
 				}
 
 			} else {
