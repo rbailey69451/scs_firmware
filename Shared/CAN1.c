@@ -91,7 +91,7 @@ QueueHandle_t xQueue1;
 port_interrupt_config_t temp;
 pins_channel_type_t temp1;
 pins_channel_type_t temp2;
-uint8_t intcounter,beenhere1,beenhere2,beenhere3,Vep1Count,VehSleepStat,VehIgnStat;
+uint8_t intcounter,beenhere1,beenhere2,beenhere3,Vep1Count,VehSleepStat,VehIgnStat,VehAccStat;
 
 status_t MCALstatus;
 flexcan_data_info_t statData1, statData2, statData3, statData4, statData5;
@@ -114,7 +114,7 @@ uint8_t battAvghighcounter,battAvgLowcounter,StopBroadcastCounter;
 uint32_t	PGN;
 byte_T msgComponentID[] = {"INT  *4240729C1*123456789a**"};
 byte_T msgECUID[] = {"4240729C1*123456789a*Rear Chassis*Electronic Lift Axle Module*International**"};
-byte_T msgSOFT[] = {"201.32*01.35*"};
+byte_T msgSOFT[] = {"201.32*01.36*"};
 
 uint8_t msgDTC[100];
 
@@ -315,6 +315,7 @@ AppStatusTypeDef CAN1_Init(void)
 	dtc_odometer = 0x0FFFF;
 	ECMDM1Counter=0;
 	BCMDM1Counter=0;
+	VehStatCounter = 0;
 
 	beenhere1 = 0;
 	beenhere2 = 0;
@@ -552,6 +553,9 @@ void CAN1_Rec_Init(void)
 	FLEXCAN_DRV_SetRxIndividualMask(CAN_INST_1, FLEXCAN_MSG_ID_EXT , 10 , 0x1FFF00FF);
 	FLEXCAN_DRV_SetRxIndividualMask(CAN_INST_1, FLEXCAN_MSG_ID_EXT , 12 , 0x1FFFFF00);
 	backdoor=0;
+	ECMDM1Counter=0;
+	BCMDM1Counter=0;
+	VehStatCounter = 0;
 }
 
 /*
@@ -570,6 +574,11 @@ void CAN1_RecieveMessage(void * parameters)
 	flexcan_msgbuff_t recievedData;
 	const static flexcan_msgbuff_t emptyData = {0};
 	uint8_t bitFieldValue,ii;
+
+	ECMDM1Counter=0;
+	BCMDM1Counter=0;
+	VehStatCounter = 0;
+
 
 	/***************************************************
 	 *			Start CODE
@@ -660,6 +669,7 @@ void CAN1_RecieveMessage(void * parameters)
 		{
 			VehSleepStat = messageStruct.data.data0_32bits.PropB1BCMF8VehStat.values.BCM_VehSleepStat;
 			VehIgnStat = messageStruct.data.data32_64bits.PropB1BCMF8VehStat.values.BCM_VehIgnGridStat;
+			VehAccStat = messageStruct.data.data32_64bits.PropB1BCMF8VehStat.values.BCM_VehAccGridStat;
 			VehStatCounter = 0;
 
 			if (VehSleepStat == 1)
@@ -793,8 +803,8 @@ void CAN1_RecieveMessage(void * parameters)
 						+(uint32_t)messageStruct.data.data0_32bits.RQST_SERV.values.PGNLsb;
 			/*
 			 * 	ECUID =			64965,
-	CI = 			65259,
-	SOFT = 			65242
+				CI = 			65259,
+				SOFT = 			65242
 			 */
 			switch(PGN)
 			{
@@ -905,7 +915,7 @@ void CAN1_RecieveMessage(void * parameters)
 					payload3[1] =  0xff;
 					payload3[2] =  0xff;
 					payload3[3] =  0xff;
-					payload3[4] = 0xff;
+					payload3[4] = (uint8_t) messageStruct.messageID;
 					payload3[5] = (uint8_t) PGN;
 					payload3[6] = (uint8_t) (PGN>>8);
 					payload3[7] = 0x0;
@@ -1406,7 +1416,10 @@ void CAN1_SendStatus(void * argument)
 				else if (BCMDM1Counter == 5)
 				{
 					BCMDM1Counter++;
+					if (VehIgnStat == 1 || VehAccStat == 1)
+					{
 					bcmsetdtc();
+					}
 				}
 
 				if (ECMDM1Counter<5)
@@ -1416,7 +1429,7 @@ void CAN1_SendStatus(void * argument)
 				else if (ECMDM1Counter == 5)
 				{
 					ECMDM1Counter++;
-					if (VehIgnStat == 1)
+					if (VehIgnStat == 1 || VehAccStat == 1)
 					{
 						ecmsetdtc();
 					}

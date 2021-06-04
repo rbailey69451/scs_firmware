@@ -237,7 +237,8 @@ typedef union
 	{
 		uint32_t unknown7 : 2;
 		uint32_t BCM_VehIgnGridStat : 2;
-		uint32_t unknown5 : 21;
+		uint32_t BCM_VehAccGridStat : 2;
+		uint32_t unknown5 : 19;
 		uint32_t BCM_VehStatMsgCnt : 7;
 	}values;
 	uint32_t data_reg;
