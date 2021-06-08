@@ -112,13 +112,13 @@ void stateControl(void *parameters)
 	/* Initialize model */
 	controller_initialize();
 
-	closeDumpValve();
-	closeFillValve(AXLE_1);
-	closeBleedValve(AXLE_1);
-	closeFillValve(AXLE_2);
-	closeBleedValve(AXLE_2);
-	closeFillValve(AXLE_3);
-	closeBleedValve(AXLE_3);
+//	closeDumpValve();
+//	closeFillValve(AXLE_1);
+//	closeBleedValve(AXLE_1);
+//	closeFillValve(AXLE_2);
+//	closeBleedValve(AXLE_2);
+//	closeFillValve(AXLE_3);
+//	closeBleedValve(AXLE_3);
 
 	LiftAxel1Valve2OpenCounter=0;
 	LiftAxel2Valve2OpenCounter=0;

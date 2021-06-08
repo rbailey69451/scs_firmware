@@ -114,7 +114,7 @@ uint8_t battAvghighcounter,battAvgLowcounter,StopBroadcastCounter;
 uint32_t	PGN;
 byte_T msgComponentID[] = {"INT  *4240729C1*123456789a**"};
 byte_T msgECUID[] = {"4240729C1*123456789a*Rear Chassis*Electronic Lift Axle Module*International**"};
-byte_T msgSOFT[] = {"201.32*01.36*"};
+byte_T msgSOFT[] = {"201.32*01.37*"};
 
 uint8_t msgDTC[100];
 
@@ -540,8 +540,13 @@ void CAN1_Rec_Init(void)
 					.isExtendedFrame = true,	//21
 					.id = DM13_SERV2a
 
-			}
+			},
+			{
+					.isRemoteFrame = 0U,
+					.isExtendedFrame = true,	//22
+					.id = RQST_TOOL
 
+			}
 
 	};
 
@@ -796,7 +801,8 @@ void CAN1_RecieveMessage(void * parameters)
 		if(messageStruct.messageID == RQST_SERV1 ||
 				messageStruct.messageID == RQST_SERV2 ||
 				messageStruct.messageID == RQST_SERV2a ||
-				messageStruct.messageID == RQST_SERV1a )
+				messageStruct.messageID == RQST_SERV1a ||
+				messageStruct.messageID == RQST_TOOL)
 		{
 			PGN = ((uint32_t)messageStruct.data.data0_32bits.RQST_SERV.values.PGNMsb << 16)
 						+((uint32_t)messageStruct.data.data0_32bits.RQST_SERV.values.PGNLsb1 << 8)
@@ -909,13 +915,14 @@ void CAN1_RecieveMessage(void * parameters)
 
 			default:
 				if(messageStruct.messageID == RQST_SERV1 ||
-						messageStruct.messageID == RQST_SERV2 )
+						messageStruct.messageID == RQST_SERV2 ||
+						messageStruct.messageID == RQST_TOOL)
 				{
 					payload3[0] = 0x1;
 					payload3[1] =  0xff;
 					payload3[2] =  0xff;
 					payload3[3] =  0xff;
-					payload3[4] = (uint8_t) messageStruct.messageID;
+					payload3[4] =  0xff;	//(uint8_t) messageStruct.messageID;
 					payload3[5] = (uint8_t) PGN;
 					payload3[6] = (uint8_t) (PGN>>8);
 					payload3[7] = 0x0;
@@ -1396,11 +1403,11 @@ void CAN1_SendStatus(void * argument)
 					VehStatCounter = 0;
 				}
 
-				if (VehStatCounter < 4)
+				if (VehStatCounter < 6)
 				{
 					VehStatCounter++;
 				}
-				else if (VehStatCounter == 4)
+				else if (VehStatCounter == 6)
 				{
 					VehStatCounter++;
 					sleep_flag=GO_TO_SLEEP;
@@ -1409,11 +1416,11 @@ void CAN1_SendStatus(void * argument)
 				}
 
 
-				if (BCMDM1Counter<5)
+				if (BCMDM1Counter<4)
 				{
 					BCMDM1Counter++;
 				}
-				else if (BCMDM1Counter == 5)
+				else if (BCMDM1Counter == 4)
 				{
 					BCMDM1Counter++;
 					if (VehIgnStat == 1 || VehAccStat == 1)
@@ -1422,11 +1429,11 @@ void CAN1_SendStatus(void * argument)
 					}
 				}
 
-				if (ECMDM1Counter<5)
+				if (ECMDM1Counter<4)
 				{
 					ECMDM1Counter++;
 				}
-				else if (ECMDM1Counter == 5)
+				else if (ECMDM1Counter == 4)
 				{
 					ECMDM1Counter++;
 					if (VehIgnStat == 1 || VehAccStat == 1)

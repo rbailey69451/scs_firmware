@@ -43,6 +43,7 @@
 #include "flexcan_hw_access.h"
 #include "height.h"
 #include "pwm_input.h"
+#include "control.h"
 
 #include "SEGGER_SYSVIEW.h"
 #include "SEGGER_RTT.h"
@@ -147,7 +148,11 @@ void rtos_start( void )
 	valveStartParam testMessage;
 	testMessage.Valve= VALVE_NONE;
 	testMessage.ValveDir = VALVE_UNKNOWN;
-	xQueueSend( xQueue1, &testMessage, 0 );
+//	xQueueSend( xQueue1, &testMessage, 0 );
+
+// Clear desired pressure to zero on reset.  This is to fix axle deploymennt after programming
+
+	setDesiredHeight(0.0, 0.0, 0.0 );
 
 
 	/* Start the tasks and timer running. */
