@@ -114,7 +114,7 @@ uint8_t battAvghighcounter,battAvgLowcounter,StopBroadcastCounter;
 uint32_t	PGN;
 byte_T msgComponentID[] = {"INT  *4240729C1*123456789a**"};
 byte_T msgECUID[] = {"4240729C1*123456789a*Rear Chassis*Electronic Lift Axle Module*International**"};
-byte_T msgSOFT[] = {"201.32*01.37*"};
+byte_T msgSOFT[] = {"201.32*01.38*"};
 
 uint8_t msgDTC[100];
 
@@ -1396,7 +1396,7 @@ void CAN1_SendStatus(void * argument)
 							(uint8_t*)payload);
 
 				}
-				if (ComQuite == StopBroadcast)
+				if (ComQuite == StopBroadcast || backdoor==1 )
 				{
 					ECMDM1Counter =0;
 					BCMDM1Counter =0;

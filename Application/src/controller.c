@@ -3,9 +3,9 @@
  *
  * Code generated for Simulink model 'controller'.
  *
- * Model version                  : 1.56
+ * Model version                  : 1.57
  * Simulink Coder version         : 9.3 (R2020a) 18-Nov-2019
- * C/C++ source code generated on : Tue Jun  1 17:29:31 2021
+ * C/C++ source code generated on : Wed Jun  9 14:42:32 2021
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7
@@ -50,11 +50,13 @@ static void rate_scheduler(void)
 /* Model step function */
 void controller_step(void)
 {
-  real32_T rtb_IndexVector_m;
-  boolean_T rtb_LogicalOperator2_b;
-  boolean_T rtb_LogicalOperator4_pk;
+  int32_T rowIdx;
+  real32_T rtb_Add_b;
+  real32_T rtb_IndexVector1_m;
+  boolean_T rtb_LogicalOperator11_i;
+  boolean_T rtb_Memory_c;
+  boolean_T rtb_UnitDelay3_i0;
   real32_T tmp;
-  real32_T tmp_0;
 
   /* Outputs for Atomic SubSystem: '<Root>/controller' */
   /* Sum: '<S3>/Add' incorporates:
@@ -79,27 +81,96 @@ void controller_step(void)
     /* Outputs for IfAction SubSystem: '<S1>/Switch Case Action Subsystem' incorporates:
      *  ActionPort: '<S4>/Action Port'
      */
+    /* Sum: '<S4>/Add' incorporates:
+     *  Inport: '<Root>/pressure1 command'
+     */
+    rtb_Add_b = controller_U.pressure1command - controller_Y.estimatedpressure1
+      [0];
+
+    /* Abs: '<S4>/Abs' */
+    rtb_IndexVector1_m = fabsf(rtb_Add_b);
+
+    /* RelationalOperator: '<S4>/Relational Operator1' incorporates:
+     *  Constant: '<S4>/Constant1'
+     */
+    rtb_LogicalOperator11_i = (rtb_IndexVector1_m > 4.0F);
+
+    /* RelationalOperator: '<S4>/Relational Operator2' incorporates:
+     *  Constant: '<S4>/Constant4'
+     */
+    rtb_Memory_c = (rtb_IndexVector1_m > 2.6F);
+
+    /* Logic: '<S4>/Logical Operator' */
+    rtb_UnitDelay3_i0 = (rtb_LogicalOperator11_i && rtb_Memory_c);
+
+    /* Logic: '<S4>/Logical Operator11' */
+    rtb_LogicalOperator11_i = ((!rtb_LogicalOperator11_i) && (!rtb_Memory_c));
+
+    /* CombinatorialLogic: '<S10>/Logic' incorporates:
+     *  Memory: '<S10>/Memory'
+     */
+    rowIdx = (int32_T)(((((uint32_T)rtb_UnitDelay3_i0 << 1) +
+                         rtb_LogicalOperator11_i) << 1) +
+                       controller_DW.Memory_PreviousInput_m);
+
+    /* MultiPortSwitch: '<S4>/Index Vector1' incorporates:
+     *  CombinatorialLogic: '<S10>/Logic'
+     *  Constant: '<S4>/Constant1'
+     *  Constant: '<S4>/Constant4'
+     */
+    if (!controller_ConstP.pooled8[(uint32_T)rowIdx]) {
+      rtb_IndexVector1_m = 4.0F;
+    } else {
+      rtb_IndexVector1_m = 2.6F;
+    }
+
+    /* End of MultiPortSwitch: '<S4>/Index Vector1' */
+
     /* MultiPortSwitch: '<S4>/Index Vector' incorporates:
      *  Constant: '<S4>/Constant'
      *  Constant: '<S9>/Constant'
      *  Inport: '<Root>/pressure1 command'
      *  RelationalOperator: '<S9>/Compare'
-     *  Sum: '<S4>/Add'
      */
-    if (!(controller_U.pressure1command <= 6.0F)) {
-      rtb_IndexVector_m = controller_U.pressure1command -
-        controller_Y.estimatedpressure1[0];
-    } else {
-      rtb_IndexVector_m = -6.0F;
+    if (controller_U.pressure1command <= 6.0F) {
+      rtb_Add_b = -6.0F;
     }
 
     /* End of MultiPortSwitch: '<S4>/Index Vector' */
 
+    /* Outport: '<Root>/liftaxel1 valve 2 is open//closed' incorporates:
+     *  Gain: '<S4>/Gain'
+     *  RelationalOperator: '<S4>/Relational Operator3'
+     */
+    controller_Y.liftaxel1valve2isopenclosed = (rtb_Add_b < -rtb_IndexVector1_m);
+
+    /* Outport: '<Root>/liftaxel1 valve 2 open cmd' incorporates:
+     *  Logic: '<S4>/Logical Operator3'
+     *  Logic: '<S4>/Logical Operator8'
+     *  Outport: '<Root>/liftaxel1 valve 2 is open//closed'
+     *  UnitDelay: '<S4>/Unit Delay2'
+     */
+    controller_Y.liftaxel1valve2opencmd =
+      (controller_Y.liftaxel1valve2isopenclosed &&
+       (!controller_DW.UnitDelay2_DSTATE_a));
+
+    /* Logic: '<S4>/Logical Operator4' incorporates:
+     *  Outport: '<Root>/liftaxel1 valve 2 is open//closed'
+     */
+    rtb_LogicalOperator11_i = !controller_Y.liftaxel1valve2isopenclosed;
+
+    /* Outport: '<Root>/liftaxel1 valve 2 close cmd' incorporates:
+     *  Logic: '<S4>/Logical Operator10'
+     *  Logic: '<S4>/Logical Operator9'
+     *  UnitDelay: '<S4>/Unit Delay5'
+     */
+    controller_Y.liftaxel1valve2closecmd = (rtb_LogicalOperator11_i &&
+      (!controller_DW.UnitDelay5_DSTATE_e));
+
     /* Outport: '<Root>/liftaxel1 valve 1 is open//closed' incorporates:
-     *  Constant: '<S4>/Constant3'
      *  RelationalOperator: '<S4>/Relational Operator'
      */
-    controller_Y.liftaxel1valve1isopenclosed = (rtb_IndexVector_m > 2.6F);
+    controller_Y.liftaxel1valve1isopenclosed = (rtb_Add_b > rtb_IndexVector1_m);
 
     /* Outport: '<Root>/liftaxel1 valve 1 open cmd' incorporates:
      *  Logic: '<S4>/Logical Operator1'
@@ -114,59 +185,29 @@ void controller_step(void)
     /* Logic: '<S4>/Logical Operator2' incorporates:
      *  Outport: '<Root>/liftaxel1 valve 1 is open//closed'
      */
-    rtb_LogicalOperator2_b = !controller_Y.liftaxel1valve1isopenclosed;
-
-    /* UnitDelay: '<S4>/Unit Delay3' incorporates:
-     *  UnitDelay: '<S4>/Unit Delay1'
-     */
-    controller_DW.UnitDelay1_DSTATE_gn = controller_DW.UnitDelay3_DSTATE_p;
+    rtb_Memory_c = !controller_Y.liftaxel1valve1isopenclosed;
 
     /* Outport: '<Root>/liftaxel1 valve 1 close cmd' incorporates:
      *  Logic: '<S4>/Logical Operator5'
      *  Logic: '<S4>/Logical Operator7'
-     *  UnitDelay: '<S4>/Unit Delay1'
+     *  UnitDelay: '<S4>/Unit Delay3'
      */
-    controller_Y.liftaxel1valve1closecmd = (rtb_LogicalOperator2_b &&
-      (!controller_DW.UnitDelay1_DSTATE_gn));
+    controller_Y.liftaxel1valve1closecmd = (rtb_Memory_c &&
+      (!controller_DW.UnitDelay3_DSTATE_p));
 
-    /* Outport: '<Root>/liftaxel1 valve 2 is open//closed' incorporates:
-     *  RelationalOperator: '<S4>/Relational Operator3'
+    /* Update for Memory: '<S10>/Memory' incorporates:
+     *  CombinatorialLogic: '<S10>/Logic'
      */
-    controller_Y.liftaxel1valve2isopenclosed = (rtb_IndexVector_m <
-      controller_ConstB.Gain_m);
+    controller_DW.Memory_PreviousInput_m = controller_ConstP.pooled8[(uint32_T)
+      rowIdx];
 
-    /* UnitDelay: '<S4>/Unit Delay2' incorporates:
-     *  UnitDelay: '<S4>/Unit Delay1'
-     */
-    controller_DW.UnitDelay1_DSTATE_gn = controller_DW.UnitDelay2_DSTATE_a;
-
-    /* Outport: '<Root>/liftaxel1 valve 2 open cmd' incorporates:
-     *  Logic: '<S4>/Logical Operator3'
-     *  Logic: '<S4>/Logical Operator8'
-     *  Outport: '<Root>/liftaxel1 valve 2 is open//closed'
-     *  UnitDelay: '<S4>/Unit Delay1'
-     */
-    controller_Y.liftaxel1valve2opencmd =
-      (controller_Y.liftaxel1valve2isopenclosed &&
-       (!controller_DW.UnitDelay1_DSTATE_gn));
-
-    /* Logic: '<S4>/Logical Operator4' incorporates:
+    /* Update for UnitDelay: '<S4>/Unit Delay2' incorporates:
      *  Outport: '<Root>/liftaxel1 valve 2 is open//closed'
      */
-    rtb_LogicalOperator4_pk = !controller_Y.liftaxel1valve2isopenclosed;
+    controller_DW.UnitDelay2_DSTATE_a = controller_Y.liftaxel1valve2isopenclosed;
 
-    /* UnitDelay: '<S4>/Unit Delay5' incorporates:
-     *  UnitDelay: '<S4>/Unit Delay1'
-     */
-    controller_DW.UnitDelay1_DSTATE_gn = controller_DW.UnitDelay5_DSTATE_e;
-
-    /* Outport: '<Root>/liftaxel1 valve 2 close cmd' incorporates:
-     *  Logic: '<S4>/Logical Operator10'
-     *  Logic: '<S4>/Logical Operator9'
-     *  UnitDelay: '<S4>/Unit Delay1'
-     */
-    controller_Y.liftaxel1valve2closecmd = (rtb_LogicalOperator4_pk &&
-      (!controller_DW.UnitDelay1_DSTATE_gn));
+    /* Update for UnitDelay: '<S4>/Unit Delay5' */
+    controller_DW.UnitDelay5_DSTATE_e = rtb_LogicalOperator11_i;
 
     /* Update for UnitDelay: '<S4>/Unit Delay1' incorporates:
      *  Outport: '<Root>/liftaxel1 valve 1 is open//closed'
@@ -175,15 +216,7 @@ void controller_step(void)
       controller_Y.liftaxel1valve1isopenclosed;
 
     /* Update for UnitDelay: '<S4>/Unit Delay3' */
-    controller_DW.UnitDelay3_DSTATE_p = rtb_LogicalOperator2_b;
-
-    /* Update for UnitDelay: '<S4>/Unit Delay2' incorporates:
-     *  Outport: '<Root>/liftaxel1 valve 2 is open//closed'
-     */
-    controller_DW.UnitDelay2_DSTATE_a = controller_Y.liftaxel1valve2isopenclosed;
-
-    /* Update for UnitDelay: '<S4>/Unit Delay5' */
-    controller_DW.UnitDelay5_DSTATE_e = rtb_LogicalOperator4_pk;
+    controller_DW.UnitDelay3_DSTATE_p = rtb_Memory_c;
 
     /* End of Outputs for SubSystem: '<S1>/Switch Case Action Subsystem' */
     break;
@@ -192,27 +225,96 @@ void controller_step(void)
     /* Outputs for IfAction SubSystem: '<S1>/Switch Case Action Subsystem1' incorporates:
      *  ActionPort: '<S5>/Action Port'
      */
+    /* Sum: '<S5>/Add' incorporates:
+     *  Inport: '<Root>/pressure2 command'
+     */
+    rtb_Add_b = controller_U.pressure2command - controller_Y.estimatedpressure1
+      [1];
+
+    /* Abs: '<S5>/Abs1' */
+    rtb_IndexVector1_m = fabsf(rtb_Add_b);
+
+    /* RelationalOperator: '<S5>/Relational Operator1' incorporates:
+     *  Constant: '<S5>/Constant1'
+     */
+    rtb_LogicalOperator11_i = (rtb_IndexVector1_m > 4.0F);
+
+    /* RelationalOperator: '<S5>/Relational Operator2' incorporates:
+     *  Constant: '<S5>/Constant4'
+     */
+    rtb_Memory_c = (rtb_IndexVector1_m > 2.6F);
+
+    /* Logic: '<S5>/Logical Operator' */
+    rtb_UnitDelay3_i0 = (rtb_LogicalOperator11_i && rtb_Memory_c);
+
+    /* Logic: '<S5>/Logical Operator11' */
+    rtb_LogicalOperator11_i = ((!rtb_LogicalOperator11_i) && (!rtb_Memory_c));
+
+    /* CombinatorialLogic: '<S12>/Logic' incorporates:
+     *  Memory: '<S12>/Memory'
+     */
+    rowIdx = (int32_T)(((((uint32_T)rtb_UnitDelay3_i0 << 1) +
+                         rtb_LogicalOperator11_i) << 1) +
+                       controller_DW.Memory_PreviousInput_j);
+
+    /* MultiPortSwitch: '<S5>/Index Vector1' incorporates:
+     *  CombinatorialLogic: '<S12>/Logic'
+     *  Constant: '<S5>/Constant1'
+     *  Constant: '<S5>/Constant4'
+     */
+    if (!controller_ConstP.pooled8[(uint32_T)rowIdx]) {
+      rtb_IndexVector1_m = 4.0F;
+    } else {
+      rtb_IndexVector1_m = 2.6F;
+    }
+
+    /* End of MultiPortSwitch: '<S5>/Index Vector1' */
+
     /* MultiPortSwitch: '<S5>/Index Vector' incorporates:
-     *  Constant: '<S10>/Constant'
+     *  Constant: '<S11>/Constant'
      *  Constant: '<S5>/Constant'
      *  Inport: '<Root>/pressure2 command'
-     *  RelationalOperator: '<S10>/Compare'
-     *  Sum: '<S5>/Add'
+     *  RelationalOperator: '<S11>/Compare'
      */
-    if (!(controller_U.pressure2command <= 6.0F)) {
-      rtb_IndexVector_m = controller_U.pressure2command -
-        controller_Y.estimatedpressure1[1];
-    } else {
-      rtb_IndexVector_m = -6.0F;
+    if (controller_U.pressure2command <= 6.0F) {
+      rtb_Add_b = -6.0F;
     }
 
     /* End of MultiPortSwitch: '<S5>/Index Vector' */
 
+    /* Outport: '<Root>/liftaxel2 valve 2 is open//closed' incorporates:
+     *  Gain: '<S5>/Gain'
+     *  RelationalOperator: '<S5>/Relational Operator3'
+     */
+    controller_Y.liftaxel2valve2isopenclosed = (rtb_Add_b < -rtb_IndexVector1_m);
+
+    /* Outport: '<Root>/liftaxel2 valve 2 open cmd' incorporates:
+     *  Logic: '<S5>/Logical Operator3'
+     *  Logic: '<S5>/Logical Operator8'
+     *  Outport: '<Root>/liftaxel2 valve 2 is open//closed'
+     *  UnitDelay: '<S5>/Unit Delay2'
+     */
+    controller_Y.liftaxel2valve2opencmd =
+      (controller_Y.liftaxel2valve2isopenclosed &&
+       (!controller_DW.UnitDelay2_DSTATE_i));
+
+    /* Logic: '<S5>/Logical Operator4' incorporates:
+     *  Outport: '<Root>/liftaxel2 valve 2 is open//closed'
+     */
+    rtb_LogicalOperator11_i = !controller_Y.liftaxel2valve2isopenclosed;
+
+    /* Outport: '<Root>/liftaxel2 valve 2 close cmd' incorporates:
+     *  Logic: '<S5>/Logical Operator10'
+     *  Logic: '<S5>/Logical Operator9'
+     *  UnitDelay: '<S5>/Unit Delay5'
+     */
+    controller_Y.liftaxel2valve2closecmd = (rtb_LogicalOperator11_i &&
+      (!controller_DW.UnitDelay5_DSTATE_d));
+
     /* Outport: '<Root>/liftaxel2 valve 1 is open//closed' incorporates:
-     *  Constant: '<S5>/Constant3'
      *  RelationalOperator: '<S5>/Relational Operator'
      */
-    controller_Y.liftaxel2valve1isopenclosed = (rtb_IndexVector_m > 2.6F);
+    controller_Y.liftaxel2valve1isopenclosed = (rtb_Add_b > rtb_IndexVector1_m);
 
     /* Outport: '<Root>/liftaxel2 valve 1 open cmd' incorporates:
      *  Logic: '<S5>/Logical Operator1'
@@ -227,67 +329,21 @@ void controller_step(void)
     /* Logic: '<S5>/Logical Operator2' incorporates:
      *  Outport: '<Root>/liftaxel2 valve 1 is open//closed'
      */
-    rtb_LogicalOperator2_b = !controller_Y.liftaxel2valve1isopenclosed;
-
-    /* UnitDelay: '<S5>/Unit Delay3' incorporates:
-     *  UnitDelay: '<S5>/Unit Delay1'
-     */
-    controller_DW.UnitDelay1_DSTATE_d = controller_DW.UnitDelay3_DSTATE_h;
+    rtb_Memory_c = !controller_Y.liftaxel2valve1isopenclosed;
 
     /* Outport: '<Root>/liftaxel2 valve 1 close cmd' incorporates:
      *  Logic: '<S5>/Logical Operator5'
      *  Logic: '<S5>/Logical Operator7'
-     *  UnitDelay: '<S5>/Unit Delay1'
+     *  UnitDelay: '<S5>/Unit Delay3'
      */
-    controller_Y.liftaxel2valve1closecmd = (rtb_LogicalOperator2_b &&
-      (!controller_DW.UnitDelay1_DSTATE_d));
+    controller_Y.liftaxel2valve1closecmd = (rtb_Memory_c &&
+      (!controller_DW.UnitDelay3_DSTATE_h));
 
-    /* Outport: '<Root>/liftaxel2 valve 2 is open//closed' incorporates:
-     *  RelationalOperator: '<S5>/Relational Operator3'
+    /* Update for Memory: '<S12>/Memory' incorporates:
+     *  CombinatorialLogic: '<S12>/Logic'
      */
-    controller_Y.liftaxel2valve2isopenclosed = (rtb_IndexVector_m <
-      controller_ConstB.Gain_o);
-
-    /* UnitDelay: '<S5>/Unit Delay2' incorporates:
-     *  UnitDelay: '<S5>/Unit Delay1'
-     */
-    controller_DW.UnitDelay1_DSTATE_d = controller_DW.UnitDelay2_DSTATE_i;
-
-    /* Outport: '<Root>/liftaxel2 valve 2 open cmd' incorporates:
-     *  Logic: '<S5>/Logical Operator3'
-     *  Logic: '<S5>/Logical Operator8'
-     *  Outport: '<Root>/liftaxel2 valve 2 is open//closed'
-     *  UnitDelay: '<S5>/Unit Delay1'
-     */
-    controller_Y.liftaxel2valve2opencmd =
-      (controller_Y.liftaxel2valve2isopenclosed &&
-       (!controller_DW.UnitDelay1_DSTATE_d));
-
-    /* Logic: '<S5>/Logical Operator4' incorporates:
-     *  Outport: '<Root>/liftaxel2 valve 2 is open//closed'
-     */
-    rtb_LogicalOperator4_pk = !controller_Y.liftaxel2valve2isopenclosed;
-
-    /* UnitDelay: '<S5>/Unit Delay5' incorporates:
-     *  UnitDelay: '<S5>/Unit Delay1'
-     */
-    controller_DW.UnitDelay1_DSTATE_d = controller_DW.UnitDelay5_DSTATE_d;
-
-    /* Outport: '<Root>/liftaxel2 valve 2 close cmd' incorporates:
-     *  Logic: '<S5>/Logical Operator10'
-     *  Logic: '<S5>/Logical Operator9'
-     *  UnitDelay: '<S5>/Unit Delay1'
-     */
-    controller_Y.liftaxel2valve2closecmd = (rtb_LogicalOperator4_pk &&
-      (!controller_DW.UnitDelay1_DSTATE_d));
-
-    /* Update for UnitDelay: '<S5>/Unit Delay1' incorporates:
-     *  Outport: '<Root>/liftaxel2 valve 1 is open//closed'
-     */
-    controller_DW.UnitDelay1_DSTATE_d = controller_Y.liftaxel2valve1isopenclosed;
-
-    /* Update for UnitDelay: '<S5>/Unit Delay3' */
-    controller_DW.UnitDelay3_DSTATE_h = rtb_LogicalOperator2_b;
+    controller_DW.Memory_PreviousInput_j = controller_ConstP.pooled8[(uint32_T)
+      rowIdx];
 
     /* Update for UnitDelay: '<S5>/Unit Delay2' incorporates:
      *  Outport: '<Root>/liftaxel2 valve 2 is open//closed'
@@ -295,7 +351,15 @@ void controller_step(void)
     controller_DW.UnitDelay2_DSTATE_i = controller_Y.liftaxel2valve2isopenclosed;
 
     /* Update for UnitDelay: '<S5>/Unit Delay5' */
-    controller_DW.UnitDelay5_DSTATE_d = rtb_LogicalOperator4_pk;
+    controller_DW.UnitDelay5_DSTATE_d = rtb_LogicalOperator11_i;
+
+    /* Update for UnitDelay: '<S5>/Unit Delay1' incorporates:
+     *  Outport: '<Root>/liftaxel2 valve 1 is open//closed'
+     */
+    controller_DW.UnitDelay1_DSTATE_d = controller_Y.liftaxel2valve1isopenclosed;
+
+    /* Update for UnitDelay: '<S5>/Unit Delay3' */
+    controller_DW.UnitDelay3_DSTATE_h = rtb_Memory_c;
 
     /* End of Outputs for SubSystem: '<S1>/Switch Case Action Subsystem1' */
     break;
@@ -304,27 +368,96 @@ void controller_step(void)
     /* Outputs for IfAction SubSystem: '<S1>/Switch Case Action Subsystem2' incorporates:
      *  ActionPort: '<S6>/Action Port'
      */
+    /* Sum: '<S6>/Add' incorporates:
+     *  Inport: '<Root>/pressure3 command'
+     */
+    rtb_Add_b = controller_U.pressure3command - controller_Y.estimatedpressure1
+      [2];
+
+    /* Abs: '<S6>/Abs' */
+    rtb_IndexVector1_m = fabsf(rtb_Add_b);
+
+    /* RelationalOperator: '<S6>/Relational Operator1' incorporates:
+     *  Constant: '<S6>/Constant1'
+     */
+    rtb_LogicalOperator11_i = (rtb_IndexVector1_m > 4.0F);
+
+    /* RelationalOperator: '<S6>/Relational Operator2' incorporates:
+     *  Constant: '<S6>/Constant4'
+     */
+    rtb_Memory_c = (rtb_IndexVector1_m > 2.6F);
+
+    /* Logic: '<S6>/Logical Operator' */
+    rtb_UnitDelay3_i0 = (rtb_LogicalOperator11_i && rtb_Memory_c);
+
+    /* Logic: '<S6>/Logical Operator11' */
+    rtb_LogicalOperator11_i = ((!rtb_LogicalOperator11_i) && (!rtb_Memory_c));
+
+    /* CombinatorialLogic: '<S14>/Logic' incorporates:
+     *  Memory: '<S14>/Memory'
+     */
+    rowIdx = (int32_T)(((((uint32_T)rtb_UnitDelay3_i0 << 1) +
+                         rtb_LogicalOperator11_i) << 1) +
+                       controller_DW.Memory_PreviousInput);
+
+    /* MultiPortSwitch: '<S6>/Index Vector1' incorporates:
+     *  CombinatorialLogic: '<S14>/Logic'
+     *  Constant: '<S6>/Constant1'
+     *  Constant: '<S6>/Constant4'
+     */
+    if (!controller_ConstP.pooled8[(uint32_T)rowIdx]) {
+      rtb_IndexVector1_m = 4.0F;
+    } else {
+      rtb_IndexVector1_m = 2.6F;
+    }
+
+    /* End of MultiPortSwitch: '<S6>/Index Vector1' */
+
     /* MultiPortSwitch: '<S6>/Index Vector' incorporates:
-     *  Constant: '<S11>/Constant'
+     *  Constant: '<S13>/Constant'
      *  Constant: '<S6>/Constant'
      *  Inport: '<Root>/pressure3 command'
-     *  RelationalOperator: '<S11>/Compare'
-     *  Sum: '<S6>/Add'
+     *  RelationalOperator: '<S13>/Compare'
      */
-    if (!(controller_U.pressure3command <= 6.0F)) {
-      rtb_IndexVector_m = controller_U.pressure3command -
-        controller_Y.estimatedpressure1[2];
-    } else {
-      rtb_IndexVector_m = -6.0F;
+    if (controller_U.pressure3command <= 6.0F) {
+      rtb_Add_b = -6.0F;
     }
 
     /* End of MultiPortSwitch: '<S6>/Index Vector' */
 
+    /* Outport: '<Root>/liftaxel3 valve 2 is open//closed' incorporates:
+     *  Gain: '<S6>/Gain'
+     *  RelationalOperator: '<S6>/Relational Operator3'
+     */
+    controller_Y.liftaxel3valve2isopenclosed = (rtb_Add_b < -rtb_IndexVector1_m);
+
+    /* Outport: '<Root>/liftaxel3 valve 2 open cmd' incorporates:
+     *  Logic: '<S6>/Logical Operator3'
+     *  Logic: '<S6>/Logical Operator8'
+     *  Outport: '<Root>/liftaxel3 valve 2 is open//closed'
+     *  UnitDelay: '<S6>/Unit Delay2'
+     */
+    controller_Y.liftaxel3valve2opencmd =
+      (controller_Y.liftaxel3valve2isopenclosed &&
+       (!controller_DW.UnitDelay2_DSTATE));
+
+    /* Logic: '<S6>/Logical Operator4' incorporates:
+     *  Outport: '<Root>/liftaxel3 valve 2 is open//closed'
+     */
+    rtb_LogicalOperator11_i = !controller_Y.liftaxel3valve2isopenclosed;
+
+    /* Outport: '<Root>/liftaxel3 valve 2 close cmd' incorporates:
+     *  Logic: '<S6>/Logical Operator10'
+     *  Logic: '<S6>/Logical Operator9'
+     *  UnitDelay: '<S6>/Unit Delay5'
+     */
+    controller_Y.liftaxel3valve2closecmd = (rtb_LogicalOperator11_i &&
+      (!controller_DW.UnitDelay5_DSTATE));
+
     /* Outport: '<Root>/liftaxel3 valve 1 is open//closed' incorporates:
-     *  Constant: '<S6>/Constant3'
      *  RelationalOperator: '<S6>/Relational Operator'
      */
-    controller_Y.liftaxel3valve1isopenclosed = (rtb_IndexVector_m > 2.6F);
+    controller_Y.liftaxel3valve1isopenclosed = (rtb_Add_b > rtb_IndexVector1_m);
 
     /* Outport: '<Root>/liftaxel3 valve 1 open cmd' incorporates:
      *  Logic: '<S6>/Logical Operator1'
@@ -339,67 +472,21 @@ void controller_step(void)
     /* Logic: '<S6>/Logical Operator2' incorporates:
      *  Outport: '<Root>/liftaxel3 valve 1 is open//closed'
      */
-    rtb_LogicalOperator2_b = !controller_Y.liftaxel3valve1isopenclosed;
-
-    /* UnitDelay: '<S6>/Unit Delay3' incorporates:
-     *  UnitDelay: '<S6>/Unit Delay1'
-     */
-    controller_DW.UnitDelay1_DSTATE_g = controller_DW.UnitDelay3_DSTATE;
+    rtb_Memory_c = !controller_Y.liftaxel3valve1isopenclosed;
 
     /* Outport: '<Root>/liftaxel3 valve 1 close cmd' incorporates:
      *  Logic: '<S6>/Logical Operator5'
      *  Logic: '<S6>/Logical Operator7'
-     *  UnitDelay: '<S6>/Unit Delay1'
+     *  UnitDelay: '<S6>/Unit Delay3'
      */
-    controller_Y.liftaxel3valve1closecmd = (rtb_LogicalOperator2_b &&
-      (!controller_DW.UnitDelay1_DSTATE_g));
+    controller_Y.liftaxel3valve1closecmd = (rtb_Memory_c &&
+      (!controller_DW.UnitDelay3_DSTATE));
 
-    /* Outport: '<Root>/liftaxel3 valve 2 is open//closed' incorporates:
-     *  RelationalOperator: '<S6>/Relational Operator3'
+    /* Update for Memory: '<S14>/Memory' incorporates:
+     *  CombinatorialLogic: '<S14>/Logic'
      */
-    controller_Y.liftaxel3valve2isopenclosed = (rtb_IndexVector_m <
-      controller_ConstB.Gain);
-
-    /* UnitDelay: '<S6>/Unit Delay2' incorporates:
-     *  UnitDelay: '<S6>/Unit Delay1'
-     */
-    controller_DW.UnitDelay1_DSTATE_g = controller_DW.UnitDelay2_DSTATE;
-
-    /* Outport: '<Root>/liftaxel3 valve 2 open cmd' incorporates:
-     *  Logic: '<S6>/Logical Operator3'
-     *  Logic: '<S6>/Logical Operator8'
-     *  Outport: '<Root>/liftaxel3 valve 2 is open//closed'
-     *  UnitDelay: '<S6>/Unit Delay1'
-     */
-    controller_Y.liftaxel3valve2opencmd =
-      (controller_Y.liftaxel3valve2isopenclosed &&
-       (!controller_DW.UnitDelay1_DSTATE_g));
-
-    /* Logic: '<S6>/Logical Operator4' incorporates:
-     *  Outport: '<Root>/liftaxel3 valve 2 is open//closed'
-     */
-    rtb_LogicalOperator4_pk = !controller_Y.liftaxel3valve2isopenclosed;
-
-    /* UnitDelay: '<S6>/Unit Delay5' incorporates:
-     *  UnitDelay: '<S6>/Unit Delay1'
-     */
-    controller_DW.UnitDelay1_DSTATE_g = controller_DW.UnitDelay5_DSTATE;
-
-    /* Outport: '<Root>/liftaxel3 valve 2 close cmd' incorporates:
-     *  Logic: '<S6>/Logical Operator10'
-     *  Logic: '<S6>/Logical Operator9'
-     *  UnitDelay: '<S6>/Unit Delay1'
-     */
-    controller_Y.liftaxel3valve2closecmd = (rtb_LogicalOperator4_pk &&
-      (!controller_DW.UnitDelay1_DSTATE_g));
-
-    /* Update for UnitDelay: '<S6>/Unit Delay1' incorporates:
-     *  Outport: '<Root>/liftaxel3 valve 1 is open//closed'
-     */
-    controller_DW.UnitDelay1_DSTATE_g = controller_Y.liftaxel3valve1isopenclosed;
-
-    /* Update for UnitDelay: '<S6>/Unit Delay3' */
-    controller_DW.UnitDelay3_DSTATE = rtb_LogicalOperator2_b;
+    controller_DW.Memory_PreviousInput = controller_ConstP.pooled8[(uint32_T)
+      rowIdx];
 
     /* Update for UnitDelay: '<S6>/Unit Delay2' incorporates:
      *  Outport: '<Root>/liftaxel3 valve 2 is open//closed'
@@ -407,7 +494,15 @@ void controller_step(void)
     controller_DW.UnitDelay2_DSTATE = controller_Y.liftaxel3valve2isopenclosed;
 
     /* Update for UnitDelay: '<S6>/Unit Delay5' */
-    controller_DW.UnitDelay5_DSTATE = rtb_LogicalOperator4_pk;
+    controller_DW.UnitDelay5_DSTATE = rtb_LogicalOperator11_i;
+
+    /* Update for UnitDelay: '<S6>/Unit Delay1' incorporates:
+     *  Outport: '<Root>/liftaxel3 valve 1 is open//closed'
+     */
+    controller_DW.UnitDelay1_DSTATE_g = controller_Y.liftaxel3valve1isopenclosed;
+
+    /* Update for UnitDelay: '<S6>/Unit Delay3' */
+    controller_DW.UnitDelay3_DSTATE = rtb_Memory_c;
 
     /* End of Outputs for SubSystem: '<S1>/Switch Case Action Subsystem2' */
     break;
@@ -445,18 +540,18 @@ void controller_step(void)
    *  Product: '<S3>/Divide'
    *  UnitDelay: '<S3>/Unit Delay1'
    */
-  rtb_IndexVector_m = controller_DW.DiscreteTimeIntegrator_DSTATE[0];
-  tmp = controller_DW.DiscreteTimeIntegrator_DSTATE[1];
-  tmp_0 = controller_DW.DiscreteTimeIntegrator_DSTATE[2];
+  rtb_Add_b = controller_DW.DiscreteTimeIntegrator_DSTATE[0];
+  rtb_IndexVector1_m = controller_DW.DiscreteTimeIntegrator_DSTATE[1];
+  tmp = controller_DW.DiscreteTimeIntegrator_DSTATE[2];
   controller_DW.DiscreteTimeIntegrator_DSTATE[0] = (real32_T)
     controller_Y.liftaxel1valve1isopenclosed * controller_DW.UnitDelay1_DSTATE[0]
-    * 0.005F + rtb_IndexVector_m;
+    * 0.005F + rtb_Add_b;
   controller_DW.DiscreteTimeIntegrator_DSTATE[1] = (real32_T)
     controller_Y.liftaxel2valve1isopenclosed * controller_DW.UnitDelay1_DSTATE[1]
-    * 0.005F + tmp;
+    * 0.005F + rtb_IndexVector1_m;
   controller_DW.DiscreteTimeIntegrator_DSTATE[2] = (real32_T)
     controller_Y.liftaxel3valve1isopenclosed * controller_DW.UnitDelay1_DSTATE[2]
-    * 0.005F + tmp_0;
+    * 0.005F + tmp;
 
   /* Update for UnitDelay: '<S3>/Unit Delay1' incorporates:
    *  Inport: '<Root>/estimator error'

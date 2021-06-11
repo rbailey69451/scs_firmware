@@ -3,9 +3,9 @@
  *
  * Code generated for Simulink model 'controller'.
  *
- * Model version                  : 1.56
+ * Model version                  : 1.57
  * Simulink Coder version         : 9.3 (R2020a) 18-Nov-2019
- * C/C++ source code generated on : Tue Jun  1 17:29:31 2021
+ * C/C++ source code generated on : Wed Jun  9 14:42:32 2021
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM 7
@@ -15,6 +15,7 @@
 
 #ifndef RTW_HEADER_controller_h_
 #define RTW_HEADER_controller_h_
+#include <math.h>
 #ifndef controller_COMMON_INCLUDES_
 # define controller_COMMON_INCLUDES_
 #include "rtwtypes.h"
@@ -37,26 +38,33 @@ typedef struct {
   real32_T UnitDelay1_DSTATE[3];       /* '<S3>/Unit Delay1' */
   real32_T UnitDelay_DSTATE[3];        /* '<S3>/Unit Delay' */
   uint8_T Output_DSTATE;               /* '<S2>/Output' */
-  boolean_T UnitDelay1_DSTATE_g;       /* '<S6>/Unit Delay1' */
-  boolean_T UnitDelay3_DSTATE;         /* '<S6>/Unit Delay3' */
   boolean_T UnitDelay2_DSTATE;         /* '<S6>/Unit Delay2' */
   boolean_T UnitDelay5_DSTATE;         /* '<S6>/Unit Delay5' */
-  boolean_T UnitDelay1_DSTATE_d;       /* '<S5>/Unit Delay1' */
-  boolean_T UnitDelay3_DSTATE_h;       /* '<S5>/Unit Delay3' */
+  boolean_T UnitDelay1_DSTATE_g;       /* '<S6>/Unit Delay1' */
+  boolean_T UnitDelay3_DSTATE;         /* '<S6>/Unit Delay3' */
   boolean_T UnitDelay2_DSTATE_i;       /* '<S5>/Unit Delay2' */
   boolean_T UnitDelay5_DSTATE_d;       /* '<S5>/Unit Delay5' */
-  boolean_T UnitDelay1_DSTATE_gn;      /* '<S4>/Unit Delay1' */
-  boolean_T UnitDelay3_DSTATE_p;       /* '<S4>/Unit Delay3' */
+  boolean_T UnitDelay1_DSTATE_d;       /* '<S5>/Unit Delay1' */
+  boolean_T UnitDelay3_DSTATE_h;       /* '<S5>/Unit Delay3' */
   boolean_T UnitDelay2_DSTATE_a;       /* '<S4>/Unit Delay2' */
   boolean_T UnitDelay5_DSTATE_e;       /* '<S4>/Unit Delay5' */
+  boolean_T UnitDelay1_DSTATE_gn;      /* '<S4>/Unit Delay1' */
+  boolean_T UnitDelay3_DSTATE_p;       /* '<S4>/Unit Delay3' */
+  boolean_T Memory_PreviousInput;      /* '<S14>/Memory' */
+  boolean_T Memory_PreviousInput_j;    /* '<S12>/Memory' */
+  boolean_T Memory_PreviousInput_m;    /* '<S10>/Memory' */
 } DW_controller_T;
 
-/* Invariant block signals (default storage) */
+/* Constant parameters (default storage) */
 typedef struct {
-  const real32_T Gain;                 /* '<S6>/Gain' */
-  const real32_T Gain_o;               /* '<S5>/Gain' */
-  const real32_T Gain_m;               /* '<S4>/Gain' */
-} ConstB_controller_T;
+  /* Pooled Parameter (Expression: [0 1;1 0;0 1;0 1;1 0;1 0;0 0;0 0])
+   * Referenced by:
+   *   '<S10>/Logic'
+   *   '<S12>/Logic'
+   *   '<S14>/Logic'
+   */
+  boolean_T pooled8[16];
+} ConstP_controller_T;
 
 /* External inputs (root inport signals with default storage) */
 typedef struct {
@@ -123,7 +131,9 @@ extern ExtU_controller_T controller_U;
 
 /* External outputs (root outports fed by signals with default storage) */
 extern ExtY_controller_T controller_Y;
-extern const ConstB_controller_T controller_ConstB;/* constant block i/o */
+
+/* Constant parameters (default storage) */
+extern const ConstP_controller_T controller_ConstP;
 
 /* Model entry point functions */
 extern void controller_initialize(void);
@@ -141,17 +151,23 @@ extern RT_MODEL_controller_T *const controller_M;
  * Block '<S8>/FixPt Data Type Duplicate1' : Unused code path elimination
  * Block '<S1>/Scope' : Unused code path elimination
  * Block '<S4>/Display1' : Unused code path elimination
+ * Block '<S4>/Display2' : Unused code path elimination
  * Block '<S4>/Display3' : Unused code path elimination
  * Block '<S4>/Display4' : Unused code path elimination
  * Block '<S4>/Scope' : Unused code path elimination
+ * Block '<S4>/Scope1' : Unused code path elimination
  * Block '<S4>/Scope3' : Unused code path elimination
  * Block '<S4>/Scope6' : Unused code path elimination
  * Block '<S5>/Abs' : Unused code path elimination
+ * Block '<S5>/Display' : Unused code path elimination
  * Block '<S5>/Display1' : Unused code path elimination
+ * Block '<S5>/Display2' : Unused code path elimination
  * Block '<S5>/Scope' : Unused code path elimination
  * Block '<S5>/Scope3' : Unused code path elimination
  * Block '<S5>/Scope6' : Unused code path elimination
+ * Block '<S6>/Display' : Unused code path elimination
  * Block '<S6>/Display1' : Unused code path elimination
+ * Block '<S6>/Display2' : Unused code path elimination
  * Block '<S6>/Scope' : Unused code path elimination
  * Block '<S6>/Scope3' : Unused code path elimination
  * Block '<S6>/Scope6' : Unused code path elimination
@@ -169,23 +185,26 @@ extern RT_MODEL_controller_T *const controller_M;
  * MATLAB hilite_system command to trace the generated code back
  * to the parent model.  For example,
  *
- * hilite_system('elacm4/controller')    - opens subsystem elacm4/controller
- * hilite_system('elacm4/controller/Kp') - opens and selects block Kp
+ * hilite_system('elacm5/controller')    - opens subsystem elacm5/controller
+ * hilite_system('elacm5/controller/Kp') - opens and selects block Kp
  *
  * Here is the system hierarchy for this model
  *
- * '<Root>' : 'elacm4'
- * '<S1>'   : 'elacm4/controller'
- * '<S2>'   : 'elacm4/controller/Counter Limited'
- * '<S3>'   : 'elacm4/controller/Subsystem'
- * '<S4>'   : 'elacm4/controller/Switch Case Action Subsystem'
- * '<S5>'   : 'elacm4/controller/Switch Case Action Subsystem1'
- * '<S6>'   : 'elacm4/controller/Switch Case Action Subsystem2'
- * '<S7>'   : 'elacm4/controller/Counter Limited/Increment Real World'
- * '<S8>'   : 'elacm4/controller/Counter Limited/Wrap To Zero'
- * '<S9>'   : 'elacm4/controller/Switch Case Action Subsystem/Compare To Constant2'
- * '<S10>'  : 'elacm4/controller/Switch Case Action Subsystem1/Compare To Constant2'
- * '<S11>'  : 'elacm4/controller/Switch Case Action Subsystem2/Compare To Constant2'
+ * '<Root>' : 'elacm5'
+ * '<S1>'   : 'elacm5/controller'
+ * '<S2>'   : 'elacm5/controller/Counter Limited'
+ * '<S3>'   : 'elacm5/controller/Subsystem'
+ * '<S4>'   : 'elacm5/controller/Switch Case Action Subsystem'
+ * '<S5>'   : 'elacm5/controller/Switch Case Action Subsystem1'
+ * '<S6>'   : 'elacm5/controller/Switch Case Action Subsystem2'
+ * '<S7>'   : 'elacm5/controller/Counter Limited/Increment Real World'
+ * '<S8>'   : 'elacm5/controller/Counter Limited/Wrap To Zero'
+ * '<S9>'   : 'elacm5/controller/Switch Case Action Subsystem/Compare To Constant2'
+ * '<S10>'  : 'elacm5/controller/Switch Case Action Subsystem/S-R Flip-Flop'
+ * '<S11>'  : 'elacm5/controller/Switch Case Action Subsystem1/Compare To Constant2'
+ * '<S12>'  : 'elacm5/controller/Switch Case Action Subsystem1/S-R Flip-Flop'
+ * '<S13>'  : 'elacm5/controller/Switch Case Action Subsystem2/Compare To Constant2'
+ * '<S14>'  : 'elacm5/controller/Switch Case Action Subsystem2/S-R Flip-Flop'
  */
 #endif                                 /* RTW_HEADER_controller_h_ */
 
