@@ -1,0 +1,1001 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: SERV2 SERV1 BCM ELAM
+
+
+BO_ 2565527802 RQST_SERV2_Copy_1: 3 Vector__XXX
+ SG_ _002540_RequestedPgn : 0|24@1+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 2565527801 RQST_SERV1_Copy_1: 3 Vector__XXX
+ SG_ _002540_RequestedPgn : 0|24@1+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 2566848728 PropB1_ELAM_00_PressStat: 8 ELAM
+ SG_ _516098_ELAM_LiftAxle3PressStat : 16|8@1+ (4,0) [0|1000] "kPa" Vector__XXX
+ SG_ _516097_ELAM_LiftAxle2PressStat : 8|8@1+ (4,0) [0|1000] "kPa" Vector__XXX
+ SG_ _516096_ELAM_LiftAxle1PressStat : 0|8@1+ (4,0) [0|1000] "kPa" Vector__XXX
+
+BO_ 2566857761 PropB1_BCM_24_LiftAxleStat: 8 BCM
+ SG_ _520288_BCM_LiftAxle3PressStat : 16|8@1+ (8,0) [0|2000] "kPa"  ELAM
+ SG_ _520287_BCM_LiftAxle2PressStat : 8|8@1+ (8,0) [0|2000] "kPa"  ELAM
+ SG_ _520286_BCM_LiftAxle1PressStat : 0|8@1+ (8,0) [0|2000] "kPa"  ELAM
+
+BO_ 2564816890 DM13_SERV2: 8 SERV2
+ SG_ _005588_DM13ProprietaryNet2 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _000625_DM13ProprietaryNet1 : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _001668_DM13J1939Network4 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _001236_DM13HoldSignal : 28|4@1+ (1,0) [0|15] ""  ELAM
+ SG_ _001235_DM13J1939Network3 : 22|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _001231_DM13J1939Network2 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _001232_DM13ISO9141 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _001233_DM13SAEJ1850 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _001234_DM13MfgrSpecPort : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _001230_DM13CurrentDataLink : 6|2@1+ (1,0) [0|3] ""  ELAM
+ SG_ _000608_DM13SAEJ1587 : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _000622_DM13SAEJ1922 : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _000639_DM13J1939Network1 : 0|2@1+ (1,0) [0|3] ""  ELAM
+ SG_ _002618_DM13SuspendSignal : 24|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ _002619_DM13SuspendTime : 32|16@1+ (1,0) [0|64255] "s" Vector__XXX
+
+BO_ 2566837242 DM11_SERV2: 0 SERV2
+
+BO_ 2565537786 RQST_SERV2: 3 SERV2
+ SG_ _002540_RequestedPgn : 0|24@1+ (1,0) [0|0] ""  ELAM
+
+BO_ 2365346264 ASC7_ELAM: 8 ELAM
+ SG_ _012298_LiftAxle3Stat : 8|3@1+ (1,0) [0|7] ""  BCM
+ SG_ _006844_LiftAxle2Stat : 3|3@1+ (1,0) [0|7] ""  BCM
+ SG_ _006843_LiftAxle1Stat : 0|3@1+ (1,0) [0|7] ""  BCM
+
+BO_ 2354436129 ASC8_BCM_ELAM: 8 BCM
+ SG_ _012300_LiftAxle3PosCmd : 0|2@1+ (1,0) [0|0] ""  ELAM
+
+BO_ 2362628129 ASC2_BCM_ELAM: 8 BCM
+ SG_ _001828_LiftAxle2PosCmd : 22|2@1+ (1,0) [0|0] ""  ELAM
+ SG_ _001752_LiftAxle1PosCmd : 20|2@1+ (1,0) [0|0] ""  ELAM
+
+BO_ 2566834977 DM02_BCM: 22 BCM
+ SG_ _003038_BCM1_FaultMILFlash : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _003039_BCM1_FaultRSLFlash : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _003040_BCM1_FaultAWLFlash : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _003041_BCM1_FaultProtectFlash : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _001213_BCM1_MILStat : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _000623_BCM1_RSLStat : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _000624_BCM1_AWLStat : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _000987_BCM1_VehProtectLampStat : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _BCM_HDTC05 : 144|32@1+ (1,0) [0|4294967295] ""  SERV1
+ SG_ _BCM_HDTC04 : 112|32@1+ (1,0) [0|4294967295] ""  SERV1
+ SG_ _BCM_HDTC03 : 80|32@1+ (1,0) [0|4294967295] ""  SERV1
+ SG_ _BCM_HDTC02 : 48|32@1+ (1,0) [0|4294967295] ""  SERV1
+ SG_ _BCM_HDTC01 : 16|32@1+ (1,0) [0|4294967295] ""  SERV1
+
+BO_ 2566835160 DM02_ELAM: 22 ELAM
+ SG_ _ELAM_HDTC05 : 144|32@1+ (1,0) [0|4294967295] ""  SERV1
+ SG_ _ELAM_HDTC04 : 112|32@1+ (1,0) [0|4294967295] ""  SERV1
+ SG_ _ELAM_HDTC03 : 80|32@1+ (1,0) [0|4294967295] ""  SERV1
+ SG_ _ELAM_HDTC02 : 48|32@1+ (1,0) [0|4294967295] ""  SERV1
+ SG_ _ELAM_HDTC01 : 16|32@1+ (1,0) [0|4294967295] ""  SERV1
+ SG_ _003038_ELAM_FaultMILFlash : 14|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _003039_ELAM_FaultRSLFlash : 12|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _003040_ELAM_FaultAWLFlash : 10|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _003041_ELAM_FaultProtectFlash : 8|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _001213_ELAM_MILStat : 6|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _000623_ELAM_RSLStat : 4|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _000624_ELAM_AWLStat : 2|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _000987_ELAM_VehProtectLampStat : 0|2@1+ (1,0) [0|3] ""  SERV1
+
+BO_ 2566834721 DM01_BCM: 22 BCM
+ SG_ _BCM_ADTC05 : 144|32@1+ (1,0) [0|4294967295] "" Vector__XXX
+ SG_ _BCM_ADTC04 : 112|32@1+ (1,0) [0|4294967295] "" Vector__XXX
+ SG_ _BCM_ADTC03 : 80|32@1+ (1,0) [0|4294967295] "" Vector__XXX
+ SG_ _BCM_ADTC02 : 48|32@1+ (1,0) [0|4294967295] "" Vector__XXX
+ SG_ _BCM_ADTC01 : 16|32@1+ (1,0) [0|4294967295] "" Vector__XXX
+ SG_ _003039_BCM1_FaultRSLFlash : 12|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _003041_BCM1_FaultProtectFlash : 8|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _003038_BCM1_FaultMILFlash : 14|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _003040_BCM1_FaultAWLFlash : 10|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _001213_BCM1_MILStat : 6|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _000624_BCM1_AWLStat : 2|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _000623_BCM1_RSLStat : 4|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _000987_BCM1_VehProtectLampStat : 0|2@1+ (1,0) [0|3] ""  SERV1
+
+BO_ 2566834904 DM01_ELAM: 22 ELAM
+ SG_ _ELAM_ADTC05 : 144|32@1+ (1,0) [0|4294967295] "" Vector__XXX
+ SG_ _ELAM_ADTC04 : 112|32@1+ (1,0) [0|4294967295] "" Vector__XXX
+ SG_ _ELAM_ADTC03 : 80|32@1+ (1,0) [0|4294967295] "" Vector__XXX
+ SG_ _ELAM_ADTC02 : 48|32@1+ (1,0) [0|4294967295] "" Vector__XXX
+ SG_ _ELAM_ADTC01 : 16|32@1+ (1,0) [0|4294967295] "" Vector__XXX
+ SG_ _003039_ELAM_FaultRSLFlash : 12|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _003041_ELAM_FaultProtectFlash : 8|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _003038_ELAM_FaultMILFlash : 14|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _003040_ELAM_FaultAWLFlash : 10|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _001213_ELAM_MILStat : 6|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _000624_ELAM_AWLStat : 2|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _000623_ELAM_RSLStat : 4|2@1+ (1,0) [0|3] ""  SERV1
+ SG_ _000987_ELAM_VehProtectLampStat : 0|2@1+ (1,0) [0|3] ""  SERV1
+
+BO_ 2564816889 DM13_SERV1: 8 SERV1
+ SG_ _005588_DM13ProprietaryNet2 : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _000625_DM13ProprietaryNet1 : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _001668_DM13J1939Network4 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _001236_DM13HoldSignal : 28|4@1+ (1,0) [0|15] ""  ELAM
+ SG_ _001235_DM13J1939Network3 : 22|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _001231_DM13J1939Network2 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _001232_DM13ISO9141 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _001233_DM13SAEJ1850 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _001234_DM13MfgrSpecPort : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _001230_DM13CurrentDataLink : 6|2@1+ (1,0) [0|3] ""  ELAM
+ SG_ _000608_DM13SAEJ1587 : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _000622_DM13SAEJ1922 : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _000639_DM13J1939Network1 : 0|2@1+ (1,0) [0|3] ""  ELAM
+ SG_ _002618_DM13SuspendSignal : 24|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ _002619_DM13SuspendTime : 32|16@1+ (1,0) [0|64255] "s" Vector__XXX
+
+BO_ 2566837246 DM11_ELAM: 0 ELAM
+
+BO_ 2566835416 DM03_ELAM: 0 ELAM
+
+BO_ 2566846424 VEP1_ELAM: 8 ELAM
+ SG_ _000158_KeySwBattVoltage : 48|16@1+ (0.05,0) [0|3212.75] "V"  SERV1
+ SG_ _000168_BattVoltageInput1 : 32|16@1+ (0.05,0) [0|3212.75] "V"  SERV1
+
+BO_ 2565855265 PropA1_BCM_ELAM: 8 BCM
+ SG_ _520365_BCM_LiftAxle3PressCmd m0 : 24|8@1+ (4,0) [0|1000] "kPa"  ELAM
+ SG_ _520364_BCM_LiftAxle2PressCmd m0 : 16|8@1+ (4,0) [0|1000] "kPa"  ELAM
+ SG_ _520371_BCM_LiftAxle1PressCmd m0 : 8|8@1+ (4,0) [0|1000] "kPa"  ELAM
+ SG_ _520381_BCM_ELAM_DataPage M : 0|8@1+ (1,0) [0|250] ""  ELAM
+
+BO_ 2565537785 RQST_SERV1: 3 SERV1
+ SG_ _002540_RequestedPgn : 0|24@1+ (1,0) [0|0] ""  ELAM
+
+BO_ 2566768088 ECUID_ELAM: 8 ELAM
+ SG_ _006714_ECUHardwareID : 40|8@1+ (1,0) [0|255] ""  SERV1
+ SG_ _004304_ECUManufacturerName : 32|8@1+ (1,0) [0|255] ""  SERV1
+ SG_ _002904_ECUType : 24|8@1+ (1,0) [0|255] ""  SERV1
+ SG_ _002903_ECULocation : 16|8@1+ (1,0) [0|255] ""  SERV1
+ SG_ _002902_ECUSerialNumber : 8|8@1+ (1,0) [0|255] ""  SERV1
+ SG_ _002901_ECUPartNumber : 0|8@1+ (1,0) [0|255] ""  SERV1
+
+BO_ 2566843352 CI_ELAM: 8 ELAM
+ SG_ _000233_CompUnitNum : 24|8@1+ (1,0) [0|255] ""  SERV1
+ SG_ _000588_CompSerialNum : 16|8@1+ (1,0) [0|255] ""  SERV1
+ SG_ _000587_Model : 8|8@1+ (1,0) [0|255] ""  SERV1
+ SG_ _000586_Make : 0|8@1+ (1,0) [0|255] ""  SERV1
+
+BO_ 2566839000 SOFT_ELAM: 8 ELAM
+ SG_ _000234_SwId_4 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ _000234_SwId_3 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ _000234_SwId_2 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ _000965_SwIdFieldQty : 0|8@1+ (1,0) [0|125] "Fields"  SERV1
+ SG_ _000234_SwId : 8|8@1+ (1,0) [0|255] ""  SERV1
+
+BO_ 2565799896 AC_ELAM: 8 ELAM
+ SG_ _002842_VehSysIG5 m5 : 49|7@1+ (1,0) [0|127] ""  SERV1
+ SG_ _002842_VehSysIG4 m4 : 49|7@1+ (1,0) [0|127] ""  SERV1
+ SG_ _002842_VehSysIG3 m3 : 49|7@1+ (1,0) [0|127] ""  SERV1
+ SG_ _002842_VehSysIG2 m2 : 49|7@1+ (1,0) [0|127] ""  SERV1
+ SG_ _002842_VehSysIG1 m1 : 49|7@1+ (1,0) [0|127] ""  SERV1
+ SG_ _002842_VehSysIG0 m0 : 49|7@1+ (1,0) [0|127] ""  SERV1
+ SG_ _002841_Function : 40|8@1+ (1,0) [0|255] ""  SERV1
+ SG_ _002840_ECUInstance : 32|3@1+ (1,0) [0|7] ""  SERV1
+ SG_ _002839_FuncInstance : 35|5@1+ (1,0) [0|7] ""  SERV1
+ SG_ _002838_MfgrCode : 21|11@1+ (1,0) [0|2047] ""  SERV1
+ SG_ _002837_IdentityNum : 0|21@1+ (1,0) [0|2097151] ""  SERV1
+ SG_ _002844_ArbitraryAddressCapable : 63|1@1+ (1,0) [0|1] ""  SERV1
+ SG_ _002846_IndustryGrp M : 60|3@1+ (1,0) [0|7] ""  SERV1
+ SG_ _002843_VehSysInstance : 56|4@1+ (1,0) [0|15] ""  SERV1
+
+BO_ 2566912033 PropB1_BCM_F8_VehStat: 8 BCM
+ SG_ _516746_BCM_VehLoadCtlStat : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _516745_BCM_VehAntiTheftStat : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _516751_BCM_VehStatMsgCnt : 57|7@1+ (1,0) [0|127] ""  ELAM
+ SG_ _516749_BCM_VehCrkGridStat : 36|2@1+ (1,0) [0|3] ""  ELAM
+ SG_ _516750_BCM_VehStatMsgParity : 56|1@1+ (1,0) [0|1] ""  ELAM
+ SG_ _516627_BCM_VehIgnGridStat : 34|2@1+ (1,0) [0|3] ""  ELAM
+ SG_ _516747_BCM_VehAccGridStat : 32|2@1+ (1,0) [0|3] ""  ELAM
+ SG_ _516744_BCM_VehAutoSSStat : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ _516743_BCM_VehSleepStat : 0|2@1+ (1,0) [0|3] ""  ELAM
+
+
+
+CM_ BU_ SERV2 "Service Tool 2";
+CM_ BU_ SERV1 "Service Tool 1";
+CM_ BU_ BCM "Body Control Module";
+CM_ BU_ ELAM "Lift Axle Control Module #1";
+CM_ BO_ 2565527802 "Request
+This message type, identified by the PGN, provides the capability to request information globally or from a specific destination.";
+CM_ SG_ 2565527802 _002540_RequestedPgn "Parameter Group Number being requested.";
+CM_ BO_ 2565527801 "Request
+This message type, identified by the PGN, provides the capability to request information globally or from a specific destination.";
+CM_ SG_ 2565527801 _002540_RequestedPgn "Parameter Group Number being requested.";
+CM_ BO_ 2566848728 "Lift Axle Pressure Status Message";
+CM_ SG_ 2566848728 _516098_ELAM_LiftAxle3PressStat "Lift Axle 3 Pressure Status";
+CM_ SG_ 2566848728 _516097_ELAM_LiftAxle2PressStat "Lift Axle 2 Pressure Status";
+CM_ SG_ 2566848728 _516096_ELAM_LiftAxle1PressStat "Lift Axle 1 Pressure Status";
+CM_ BO_ 2566857761 "Proprietary B1 (BCM) - Lift Axle Status";
+CM_ SG_ 2566857761 _520288_BCM_LiftAxle3PressStat "Lift Axle 3 Pressure Status";
+CM_ SG_ 2566857761 _520287_BCM_LiftAxle2PressStat "Lift Axle 2 Pressure Status";
+CM_ SG_ 2566857761 _520286_BCM_LiftAxle1PressStat "Lift Axle 1 Pressure Status";
+CM_ BO_ 2564816890 "Stop Start Broadcast
+This message is used to stop or start broadcast messages. These broadcast messages may be on networks other than SAE J1939.";
+CM_ SG_ 2564816890 _005588_DM13ProprietaryNet2 "Identifies the action to be performed on the 'Proprietary Network #2' communications port.";
+CM_ SG_ 2564816890 _000625_DM13ProprietaryNet1 "Identifies the action to be performed on the Proprietary Network #1 communications port.";
+CM_ SG_ 2564816890 _001668_DM13J1939Network4 "Identifies the action to be performed on the J1939 Network #4 communications port.";
+CM_ SG_ 2564816890 _001236_DM13HoldSignal "Indicator to all nodes that the communication ports that have been acted upon by the Stop Start Broadcast PGN are remaining in the modified state. Therefore all nodes should act accordingly.";
+CM_ SG_ 2564816890 _001235_DM13J1939Network3 "Identifies the action to be performed on the J1939 Network #3 communications port.";
+CM_ SG_ 2564816890 _001231_DM13J1939Network2 "Identifies the action to be performed on the J1939 Network #2 communications port.";
+CM_ SG_ 2564816890 _001232_DM13ISO9141 "Identifies the action to be performed on the ISO 9141 communications port.";
+CM_ SG_ 2564816890 _001233_DM13SAEJ1850 "Identifies the action to be performed on the J1850 communications port.";
+CM_ SG_ 2564816890 _001234_DM13MfgrSpecPort "Identifies the action to be performed on the 'Other/Manufacturer Specified Port' communications port.";
+CM_ SG_ 2564816890 _001230_DM13CurrentDataLink "Identifies the action to be performed on the communications port that this parameter was received on.";
+CM_ SG_ 2564816890 _000608_DM13SAEJ1587 "Identifies the action to be performed on the J1587 communications port.";
+CM_ SG_ 2564816890 _000622_DM13SAEJ1922 "Identifies the action to be performed on the J1922 communications port.";
+CM_ SG_ 2564816890 _000639_DM13J1939Network1 "Identifies the action to be performed on the J1939 Network #1 (Primary Vehicle Network) communications port.";
+CM_ SG_ 2564816890 _002618_DM13SuspendSignal "Indicator to all nodes that the current communication port broadcast messages are being suspended due to commands other than J1939 DM13.";
+CM_ SG_ 2564816890 _002619_DM13SuspendTime "Indicates the duration of a suspension of broadcast messages when that duration is known by the transmitting device.";
+CM_ BO_ 2566837242 "Diagnostic Data Clear/Reset for Active DTCs
+All of the diagnostic information pertaining to the active diagnostic trouble codes should be erased. Sent as a request whenever the service tool wishes to clear/reset diagnostic data for active DTCs.";
+CM_ BO_ 2565537786 "Request
+This message type, identified by the PGN, provides the capability to request information globally or from a specific destination.";
+CM_ SG_ 2565537786 _002540_RequestedPgn "Parameter Group Number being requested.";
+CM_ BO_ 2365346264 "Air Suspension Control 7";
+CM_ SG_ 2365346264 _012298_LiftAxle3Stat "Lift Axle 3 Status";
+CM_ SG_ 2365346264 _006844_LiftAxle2Stat "Lift Axle 2 Status";
+CM_ SG_ 2365346264 _006843_LiftAxle1Stat "Lift Axle 1 Status";
+CM_ BO_ 2354436129 "Air Suspension Control 8";
+CM_ SG_ 2354436129 _012300_LiftAxle3PosCmd "Lift Axle 3 Position Command";
+CM_ BO_ 2362628129 "Air Suspension Control 2";
+CM_ SG_ 2362628129 _001828_LiftAxle2PosCmd "Lift Axle 2 Position Command";
+CM_ SG_ 2362628129 _001752_LiftAxle1PosCmd "Lift Axle 1 Position Command";
+CM_ BO_ 2566834977 "Previously Active Diagnostic Trouble Codes
+The information communicated is DM service to communicate the previously active trouble codes.";
+CM_ SG_ 2566834977 _003038_BCM1_FaultMILFlash "This parameter provides the capability to flash the MIL.";
+CM_ SG_ 2566834977 _003039_BCM1_FaultRSLFlash "This parameter provides the capability to flash the RSL.";
+CM_ SG_ 2566834977 _003040_BCM1_FaultAWLFlash "This parameter provides the capability to flash the AWL.";
+CM_ SG_ 2566834977 _003041_BCM1_FaultProtectFlash "This parameter provides the capability to flash the engine protect lamp.";
+CM_ SG_ 2566834977 _001213_BCM1_MILStat "A lamp used to relay only emissions-related trouble code information. This lamp is only illuminated when there is an emission-related trouble code active.";
+CM_ SG_ 2566834977 _000623_BCM1_RSLStat "This lamp is used to relay trouble code information that is of a severe enough condition that it warrants stopping the vehicle.";
+CM_ SG_ 2566834977 _000624_BCM1_AWLStat "This lamp is used to relay trouble code information that is reporting a problem with the vehicle system but the vehicle need not be immediately stopped.";
+CM_ SG_ 2566834977 _000987_BCM1_VehProtectLampStat "This lamp is used to relay trouble code information that is reporting a problem with a vehicle system that is most probably not electronic subsystem related. For instance - engine coolant temperature is exceeding its prescribed temperature range.";
+CM_ SG_ 2566834977 _BCM_HDTC05 "Diagnostic Trouble Code";
+CM_ SG_ 2566834977 _BCM_HDTC04 "Diagnostic Trouble Code";
+CM_ SG_ 2566834977 _BCM_HDTC03 "Diagnostic Trouble Code";
+CM_ SG_ 2566834977 _BCM_HDTC02 "Diagnostic Trouble Code";
+CM_ SG_ 2566834977 _BCM_HDTC01 "Diagnostic Trouble Code";
+CM_ BO_ 2566835160 "Previously Active Diagnostic Trouble Codes
+The information communicated is DM service to communicate the previously active trouble codes.";
+CM_ SG_ 2566835160 _ELAM_HDTC05 "Diagnostic Trouble Code";
+CM_ SG_ 2566835160 _ELAM_HDTC04 "Diagnostic Trouble Code";
+CM_ SG_ 2566835160 _ELAM_HDTC03 "Diagnostic Trouble Code";
+CM_ SG_ 2566835160 _ELAM_HDTC02 "Diagnostic Trouble Code";
+CM_ SG_ 2566835160 _ELAM_HDTC01 "Diagnostic Trouble Code";
+CM_ SG_ 2566835160 _003038_ELAM_FaultMILFlash "This parameter provides the capability to flash the MIL.";
+CM_ SG_ 2566835160 _003039_ELAM_FaultRSLFlash "This parameter provides the capability to flash the RSL.";
+CM_ SG_ 2566835160 _003040_ELAM_FaultAWLFlash "This parameter provides the capability to flash the AWL.";
+CM_ SG_ 2566835160 _003041_ELAM_FaultProtectFlash "This parameter provides the capability to flash the engine protect lamp.";
+CM_ SG_ 2566835160 _001213_ELAM_MILStat "A lamp used to relay only emissions-related trouble code information. This lamp is only illuminated when there is an emission-related trouble code active.";
+CM_ SG_ 2566835160 _000623_ELAM_RSLStat "This lamp is used to relay trouble code information that is of a severe enough condition that it warrants stopping the vehicle.";
+CM_ SG_ 2566835160 _000624_ELAM_AWLStat "This lamp is used to relay trouble code information that is reporting a problem with the vehicle system but the vehicle need not be immediately stopped.";
+CM_ SG_ 2566835160 _000987_ELAM_VehProtectLampStat "This lamp is used to relay trouble code information that is reporting a problem with a vehicle system that is most probably not electronic subsystem related. For instance - engine coolant temperature is exceeding its prescribed temperature range.";
+CM_ BO_ 2566834721 "Active Diagnostic Trouble Codes
+Active Diagnostic Trouble Codes";
+CM_ SG_ 2566834721 _BCM_ADTC05 "Diagnostic Trouble Code";
+CM_ SG_ 2566834721 _BCM_ADTC04 "Diagnostic Trouble Code";
+CM_ SG_ 2566834721 _BCM_ADTC03 "Diagnostic Trouble Code";
+CM_ SG_ 2566834721 _BCM_ADTC02 "Diagnostic Trouble Code";
+CM_ SG_ 2566834721 _BCM_ADTC01 "Diagnostic Trouble Code";
+CM_ SG_ 2566834721 _003039_BCM1_FaultRSLFlash "This parameter provides the capability to flash the RSL.";
+CM_ SG_ 2566834721 _003041_BCM1_FaultProtectFlash "This parameter provides the capability to flash the engine protect lamp.";
+CM_ SG_ 2566834721 _003038_BCM1_FaultMILFlash "This parameter provides the capability to flash the MIL.";
+CM_ SG_ 2566834721 _003040_BCM1_FaultAWLFlash "This parameter provides the capability to flash the AWL.";
+CM_ SG_ 2566834721 _001213_BCM1_MILStat "A lamp used to relay only emissions-related trouble code information. This lamp is only illuminated when there is an emission-related trouble code active.";
+CM_ SG_ 2566834721 _000624_BCM1_AWLStat "This lamp is used to relay trouble code information that is reporting a problem with the vehicle system but the vehicle need not be immediately stopped.";
+CM_ SG_ 2566834721 _000623_BCM1_RSLStat "This lamp is used to relay trouble code information that is of a severe enough condition that it warrants stopping the vehicle.";
+CM_ SG_ 2566834721 _000987_BCM1_VehProtectLampStat "This lamp is used to relay trouble code information that is reporting a problem with a vehicle system that is most probably not electronic subsystem related. For instance - engine coolant temperature is exceeding its prescribed temperature range.";
+CM_ BO_ 2566834904 "Active Diagnostic Trouble Codes
+Active Diagnostic Trouble Codes";
+CM_ SG_ 2566834904 _ELAM_ADTC05 "Diagnostic Trouble Code";
+CM_ SG_ 2566834904 _ELAM_ADTC04 "Diagnostic Trouble Code";
+CM_ SG_ 2566834904 _ELAM_ADTC03 "Diagnostic Trouble Code";
+CM_ SG_ 2566834904 _ELAM_ADTC02 "Diagnostic Trouble Code";
+CM_ SG_ 2566834904 _ELAM_ADTC01 "Diagnostic Trouble Code";
+CM_ SG_ 2566834904 _003039_ELAM_FaultRSLFlash "This parameter provides the capability to flash the RSL.";
+CM_ SG_ 2566834904 _003041_ELAM_FaultProtectFlash "This parameter provides the capability to flash the engine protect lamp.";
+CM_ SG_ 2566834904 _003038_ELAM_FaultMILFlash "This parameter provides the capability to flash the MIL.";
+CM_ SG_ 2566834904 _003040_ELAM_FaultAWLFlash "This parameter provides the capability to flash the AWL.";
+CM_ SG_ 2566834904 _001213_ELAM_MILStat "A lamp used to relay only emissions-related trouble code information. This lamp is only illuminated when there is an emission-related trouble code active.";
+CM_ SG_ 2566834904 _000624_ELAM_AWLStat "This lamp is used to relay trouble code information that is reporting a problem with the vehicle system but the vehicle need not be immediately stopped.";
+CM_ SG_ 2566834904 _000623_ELAM_RSLStat "This lamp is used to relay trouble code information that is of a severe enough condition that it warrants stopping the vehicle.";
+CM_ SG_ 2566834904 _000987_ELAM_VehProtectLampStat "This lamp is used to relay trouble code information that is reporting a problem with a vehicle system that is most probably not electronic subsystem related. For instance - engine coolant temperature is exceeding its prescribed temperature range.";
+CM_ BO_ 2564816889 "Stop Start Broadcast
+This message is used to stop or start broadcast messages. These broadcast messages may be on networks other than SAE J1939.";
+CM_ SG_ 2564816889 _005588_DM13ProprietaryNet2 "Identifies the action to be performed on the 'Proprietary Network #2' communications port.";
+CM_ SG_ 2564816889 _000625_DM13ProprietaryNet1 "Identifies the action to be performed on the Proprietary Network #1 communications port.";
+CM_ SG_ 2564816889 _001668_DM13J1939Network4 "Identifies the action to be performed on the J1939 Network #4 communications port.";
+CM_ SG_ 2564816889 _001236_DM13HoldSignal "Indicator to all nodes that the communication ports that have been acted upon by the Stop Start Broadcast PGN are remaining in the modified state. Therefore all nodes should act accordingly.";
+CM_ SG_ 2564816889 _001235_DM13J1939Network3 "Identifies the action to be performed on the J1939 Network #3 communications port.";
+CM_ SG_ 2564816889 _001231_DM13J1939Network2 "Identifies the action to be performed on the J1939 Network #2 communications port.";
+CM_ SG_ 2564816889 _001232_DM13ISO9141 "Identifies the action to be performed on the ISO 9141 communications port.";
+CM_ SG_ 2564816889 _001233_DM13SAEJ1850 "Identifies the action to be performed on the J1850 communications port.";
+CM_ SG_ 2564816889 _001234_DM13MfgrSpecPort "Identifies the action to be performed on the 'Other/Manufacturer Specified Port' communications port.";
+CM_ SG_ 2564816889 _001230_DM13CurrentDataLink "Identifies the action to be performed on the communications port that this parameter was received on.";
+CM_ SG_ 2564816889 _000608_DM13SAEJ1587 "Identifies the action to be performed on the J1587 communications port.";
+CM_ SG_ 2564816889 _000622_DM13SAEJ1922 "Identifies the action to be performed on the J1922 communications port.";
+CM_ SG_ 2564816889 _000639_DM13J1939Network1 "Identifies the action to be performed on the J1939 Network #1 (Primary Vehicle Network) communications port.";
+CM_ SG_ 2564816889 _002618_DM13SuspendSignal "Indicator to all nodes that the current communication port broadcast messages are being suspended due to commands other than J1939 DM13.";
+CM_ SG_ 2564816889 _002619_DM13SuspendTime "Indicates the duration of a suspension of broadcast messages when that duration is known by the transmitting device.";
+CM_ BO_ 2566837246 "Diagnostic Data Clear/Reset for Active DTCs
+All of the diagnostic information pertaining to the active diagnostic trouble codes should be erased. Sent as a request whenever the service tool wishes to clear/reset diagnostic data for active DTCs.";
+CM_ BO_ 2566835416 "Diagnostics Data Clear/Reset for Previously Active DTCs";
+CM_ BO_ 2566846424 "Vehicle Electrical Power 1";
+CM_ SG_ 2566846424 _000158_KeySwBattVoltage "Battery potential measured at the input of the electronic control unit supplied through a key switch or similar switching device.";
+CM_ SG_ 2566846424 _000168_BattVoltageInput1 "This parameter measures the first source of battery potential as measured at the input of the ECU/actuator etc. coming from one or more batteries - irrespective of the distance between component and battery. See also SPN 7902/7910/7918/7926 if necessary.";
+CM_ SG_ 2565855265 _520365_BCM_LiftAxle3PressCmd "Lift Axle 3 Pressure Command";
+CM_ SG_ 2565855265 _520364_BCM_LiftAxle2PressCmd "Lift Axle 2 Pressure Command";
+CM_ SG_ 2565855265 _520371_BCM_LiftAxle1PressCmd "Lift Axle 1 Pressure Command";
+CM_ BO_ 2565537785 "Request
+This message type, identified by the PGN, provides the capability to request information globally or from a specific destination.";
+CM_ SG_ 2565537785 _002540_RequestedPgn "Parameter Group Number being requested.";
+CM_ BO_ 2566768088 "ECU Identification Information
+Message for reporting identification and information about the physical ECU and its hardware, such as the ECU's part number, serial number, build date, etc.  Information about the software within the ECU should be ...";
+CM_ SG_ 2566768088 _006714_ECUHardwareID "The ECU Hardware ID provides information to identify a specific ECU hardware version.";
+CM_ SG_ 2566768088 _004304_ECUManufacturerName "The name of the manufacturer of the physical ECU. This name may be different than the manufacturer identified by the Manufacturer Code (SPN 2838) and listed in table B10 of J1939.";
+CM_ SG_ 2566768088 _002904_ECUType "The type of ECU. One example of a use of the ECU type could be for classifying ECU capabilities such as I/O.";
+CM_ SG_ 2566768088 _002903_ECULocation "The location of the ECU within a network.";
+CM_ SG_ 2566768088 _002902_ECUSerialNumber "The serial number of the physical ECU.";
+CM_ SG_ 2566768088 _002901_ECUPartNumber "The part number of the physical ECU.";
+CM_ BO_ 2566843352 "Component Identification
+NOTE - The make, model, serial number and unit number fields in this message are optional and separated by an ASCII “*”.  It is not necessary to include all fields; however, the delimiter (“*”) is always required.
+Field:
+ ...";
+CM_ SG_ 2566843352 _000233_CompUnitNum "Owner assigned unit number for the power unit of the vehicle. The ASCII character (*) is reserved as a delimiter.";
+CM_ SG_ 2566843352 _000588_CompSerialNum "Serial number of the component. The ASCII character (*) is reserved as a delimiter.";
+CM_ SG_ 2566843352 _000587_Model "Model of the component. The ASCII character (*) is reserved as a delimiter.";
+CM_ SG_ 2566843352 _000586_Make "Make of the component corresponding to the codes defined in the American Trucking Association Vehicle Maintenance Reporting Standard (ATA/VMRS). This parameter is to be transmitted as a 5 character ASCII string.";
+CM_ BO_ 2566839000 "Software Identification
+Byte: 1 Number of software identification fields
+2-n Software identification(s)
+Delimiter (ASCII “*”)
+NOTE- The software identification field is variable in length and may contain up to 125 software identification ...";
+CM_ SG_ 2566839000 _000234_SwId_4 "Software identification of an electronic module. The ASCII character (*) is reserved as a delimiter.";
+CM_ SG_ 2566839000 _000234_SwId_3 "Software identification of an electronic module. The ASCII character (*) is reserved as a delimiter.";
+CM_ SG_ 2566839000 _000234_SwId_2 "Software identification of an electronic module. The ASCII character (*) is reserved as a delimiter.";
+CM_ SG_ 2566839000 _000965_SwIdFieldQty "Number of software identification designators represented in the software identification parameter group.";
+CM_ SG_ 2566839000 _000234_SwId "Software identification of an electronic module. The ASCII character (*) is reserved as a delimiter.";
+CM_ BO_ 2565799896 "Address Claimed
+Message used to claim an address for a Controller Application.";
+CM_ SG_ 2565799896 _002841_Function "Function";
+CM_ SG_ 2565799896 _002840_ECUInstance "ECU Instance";
+CM_ SG_ 2565799896 _002839_FuncInstance "Function Instance";
+CM_ SG_ 2565799896 _002838_MfgrCode "Code assigned to Manufacturer of device.";
+CM_ SG_ 2565799896 _002837_IdentityNum "Identity Number";
+CM_ SG_ 2565799896 _002846_IndustryGrp "Identifies the particular industry that is associated with the NAME Function. For example: On-Highway Equipment or Agricultural Equipment.";
+BA_DEF_ SG_  "SAEDocument" STRING ;
+BA_DEF_ BO_  "SingleFrame" INT 0 1;
+BA_DEF_ BO_  "SAE_Document" STRING ;
+BA_DEF_ BO_  "J1587CycleTime" INT 0 100000;
+BA_DEF_ BO_  "J1708Priority" INT 1 8;
+BA_DEF_  "SAE_J1939_DA_SpecVersion" STRING ;
+BA_DEF_  "SAE_J1939_81_SpecVersion" STRING ;
+BA_DEF_  "DatabaseVersion" STRING ;
+BA_DEF_  "SAE_J1939_75_SpecVersion" STRING ;
+BA_DEF_  "SAE_J1939_21_SpecVersion" STRING ;
+BA_DEF_  "SAE_J1939_73_SpecVersion" STRING ;
+BA_DEF_  "SAE_J1939_71_SpecVersion" STRING ;
+BA_DEF_  "J1587ProprietaryFormat" ENUM  "undefined","Volvo";
+BA_DEF_ BO_  "TpJ1939VarDlc" ENUM  "No","Yes";
+BA_DEF_ SG_  "SigType" ENUM  "Default","Range","RangeSigned","ASCII","Discrete","Control","ReferencePGN","DTC","StringDelimiter","StringLength","StringLengthControl","MessageCounter","MessageChecksum";
+BA_DEF_ SG_  "GenSigEVName" STRING ;
+BA_DEF_ SG_  "GenSigILSupport" ENUM  "No","Yes";
+BA_DEF_ SG_  "GenSigSendType" ENUM  "Cyclic","OnWrite","OnWriteWithRepetition","OnChange","OnChangeWithRepetition","IfActive","IfActiveWithRepetition","NoSigSendType";
+BA_DEF_ BO_  "GenMsgFastOnStart" INT 0 100000;
+BA_DEF_ SG_  "GenSigInactiveValue" INT 0 0;
+BA_DEF_ BO_  "GenMsgCycleTimeFast" INT 0 3600000;
+BA_DEF_ BO_  "GenMsgNrOfRepetition" INT 0 1000000;
+BA_DEF_ SG_  "GenSigStartValue" INT 0 2147483647;
+BA_DEF_ BO_  "GenMsgDelayTime" INT 0 1000;
+BA_DEF_ BO_  "GenMsgILSupport" ENUM  "No","Yes";
+BA_DEF_ BO_  "GenMsgStartDelayTime" INT 0 100000;
+BA_DEF_ BU_  "NodeLayerModules" STRING ;
+BA_DEF_ BU_  "ECU" STRING ;
+BA_DEF_ BU_  "NmJ1939SystemInstance" INT 0 15;
+BA_DEF_ BU_  "NmJ1939System" INT 0 127;
+BA_DEF_ BU_  "NmJ1939ManufacturerCode" INT 0 2047;
+BA_DEF_ BU_  "NmJ1939IndustryGroup" INT 0 7;
+BA_DEF_ BU_  "NmJ1939IdentityNumber" INT 0 2097151;
+BA_DEF_ BU_  "NmJ1939FunctionInstance" INT 0 7;
+BA_DEF_ BU_  "NmJ1939Function" INT 0 255;
+BA_DEF_ BU_  "NmJ1939ECUInstance" INT 0 3;
+BA_DEF_ BU_  "NmJ1939AAC" INT 0 1;
+BA_DEF_ BU_  "NmStationAddress" INT 0 255;
+BA_DEF_ BO_  "GenMsgSendType" ENUM  "cyclic","NotUsed","NotUsed","NotUsed","NotUsed","NotUsed","NotUsed","IfActive","noMsgSendType";
+BA_DEF_ BO_  "GenMsgRequestable" INT 0 1;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 3600000;
+BA_DEF_ SG_  "SPN" INT 0 524287;
+BA_DEF_  "DBName" STRING ;
+BA_DEF_  "BusType" STRING ;
+BA_DEF_  "ProtocolType" STRING ;
+BA_DEF_ BO_  "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","J1939PG";
+BA_DEF_DEF_  "SAEDocument" "";
+BA_DEF_DEF_  "SingleFrame" 1;
+BA_DEF_DEF_  "SAE_Document" "";
+BA_DEF_DEF_  "J1587CycleTime" 0;
+BA_DEF_DEF_  "J1708Priority" 6;
+BA_DEF_DEF_  "SAE_J1939_DA_SpecVersion" "";
+BA_DEF_DEF_  "SAE_J1939_81_SpecVersion" "";
+BA_DEF_DEF_  "DatabaseVersion" "";
+BA_DEF_DEF_  "SAE_J1939_75_SpecVersion" "";
+BA_DEF_DEF_  "SAE_J1939_21_SpecVersion" "";
+BA_DEF_DEF_  "SAE_J1939_73_SpecVersion" "";
+BA_DEF_DEF_  "SAE_J1939_71_SpecVersion" "";
+BA_DEF_DEF_  "J1587ProprietaryFormat" "undefined";
+BA_DEF_DEF_  "TpJ1939VarDlc" "No";
+BA_DEF_DEF_  "SigType" "Default";
+BA_DEF_DEF_  "GenSigEVName" "Env@Nodename_@Signame";
+BA_DEF_DEF_  "GenSigILSupport" "Yes";
+BA_DEF_DEF_  "GenSigSendType" "NoSigSendType";
+BA_DEF_DEF_  "GenMsgFastOnStart" 0;
+BA_DEF_DEF_  "GenSigInactiveValue" 0;
+BA_DEF_DEF_  "GenMsgCycleTimeFast" 0;
+BA_DEF_DEF_  "GenMsgNrOfRepetition" 0;
+BA_DEF_DEF_  "GenSigStartValue" 0;
+BA_DEF_DEF_  "GenMsgDelayTime" 0;
+BA_DEF_DEF_  "GenMsgILSupport" "Yes";
+BA_DEF_DEF_  "GenMsgStartDelayTime" 0;
+BA_DEF_DEF_  "NodeLayerModules" "";
+BA_DEF_DEF_  "ECU" "";
+BA_DEF_DEF_  "NmJ1939SystemInstance" 0;
+BA_DEF_DEF_  "NmJ1939System" 0;
+BA_DEF_DEF_  "NmJ1939ManufacturerCode" 0;
+BA_DEF_DEF_  "NmJ1939IndustryGroup" 0;
+BA_DEF_DEF_  "NmJ1939IdentityNumber" 0;
+BA_DEF_DEF_  "NmJ1939FunctionInstance" 0;
+BA_DEF_DEF_  "NmJ1939Function" 0;
+BA_DEF_DEF_  "NmJ1939ECUInstance" 0;
+BA_DEF_DEF_  "NmJ1939AAC" 0;
+BA_DEF_DEF_  "NmStationAddress" 254;
+BA_DEF_DEF_  "GenMsgSendType" "noMsgSendType";
+BA_DEF_DEF_  "GenMsgRequestable" 1;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "SPN" 0;
+BA_DEF_DEF_  "DBName" "";
+BA_DEF_DEF_  "BusType" "CAN";
+BA_DEF_DEF_  "ProtocolType" "J1939";
+BA_DEF_DEF_  "VFrameFormat" "J1939PG";
+BA_ "BusType" "CAN";
+BA_ "ProtocolType" "CAN";
+BA_ "DBName" "BODY";
+BA_ "NmStationAddress" BU_ SERV2 250;
+BA_ "NmStationAddress" BU_ SERV1 249;
+BA_ "NmStationAddress" BU_ BCM 33;
+BA_ "NmJ1939ECUInstance" BU_ ELAM 0;
+BA_ "NmJ1939FunctionInstance" BU_ ELAM 1;
+BA_ "NmJ1939ManufacturerCode" BU_ ELAM 43;
+BA_ "NmJ1939Function" BU_ ELAM 35;
+BA_ "NmStationAddress" BU_ ELAM 216;
+BA_ "NmJ1939SystemInstance" BU_ ELAM 0;
+BA_ "NmJ1939System" BU_ ELAM 0;
+BA_ "NmJ1939IndustryGroup" BU_ ELAM 0;
+BA_ "NmJ1939AAC" BU_ ELAM 0;
+BA_ "GenMsgRequestable" BO_ 2565527802 0;
+BA_ "GenMsgSendType" BO_ 2565527802 8;
+BA_ "VFrameFormat" BO_ 2565527802 3;
+BA_ "GenMsgRequestable" BO_ 2565527801 0;
+BA_ "GenMsgSendType" BO_ 2565527801 8;
+BA_ "VFrameFormat" BO_ 2565527801 3;
+BA_ "GenMsgSendType" BO_ 2566848728 0;
+BA_ "GenMsgCycleTime" BO_ 2566848728 100;
+BA_ "VFrameFormat" BO_ 2566848728 3;
+BA_ "GenMsgSendType" BO_ 2566857761 0;
+BA_ "GenMsgCycleTime" BO_ 2566857761 50;
+BA_ "VFrameFormat" BO_ 2566857761 3;
+BA_ "GenMsgSendType" BO_ 2564816890 8;
+BA_ "VFrameFormat" BO_ 2564816890 3;
+BA_ "GenMsgSendType" BO_ 2566837242 8;
+BA_ "VFrameFormat" BO_ 2566837242 3;
+BA_ "GenMsgRequestable" BO_ 2565537786 0;
+BA_ "GenMsgSendType" BO_ 2565537786 8;
+BA_ "VFrameFormat" BO_ 2565537786 3;
+BA_ "GenMsgCycleTime" BO_ 2365346264 100;
+BA_ "GenMsgSendType" BO_ 2365346264 0;
+BA_ "SAE_Document" BO_ 2365346264 "J1939DA";
+BA_ "VFrameFormat" BO_ 2365346264 3;
+BA_ "SAE_Document" BO_ 2354436129 "J1939DA";
+BA_ "GenMsgSendType" BO_ 2354436129 0;
+BA_ "GenMsgCycleTime" BO_ 2354436129 100;
+BA_ "VFrameFormat" BO_ 2354436129 3;
+BA_ "SAE_Document" BO_ 2362628129 "J1939DA";
+BA_ "GenMsgSendType" BO_ 2362628129 0;
+BA_ "GenMsgCycleTime" BO_ 2362628129 100;
+BA_ "VFrameFormat" BO_ 2362628129 3;
+BA_ "GenMsgSendType" BO_ 2566834977 8;
+BA_ "VFrameFormat" BO_ 2566834977 3;
+BA_ "GenMsgSendType" BO_ 2566835160 8;
+BA_ "VFrameFormat" BO_ 2566835160 3;
+BA_ "GenMsgSendType" BO_ 2566834721 8;
+BA_ "VFrameFormat" BO_ 2566834721 3;
+BA_ "GenMsgSendType" BO_ 2566834904 8;
+BA_ "VFrameFormat" BO_ 2566834904 3;
+BA_ "GenMsgSendType" BO_ 2564816889 8;
+BA_ "VFrameFormat" BO_ 2564816889 3;
+BA_ "GenMsgSendType" BO_ 2566837246 8;
+BA_ "VFrameFormat" BO_ 2566837246 3;
+BA_ "GenMsgSendType" BO_ 2566835416 8;
+BA_ "VFrameFormat" BO_ 2566835416 3;
+BA_ "GenMsgCycleTime" BO_ 2566846424 1000;
+BA_ "GenMsgSendType" BO_ 2566846424 0;
+BA_ "VFrameFormat" BO_ 2566846424 3;
+BA_ "GenMsgSendType" BO_ 2565855265 0;
+BA_ "GenMsgCycleTime" BO_ 2565855265 1000;
+BA_ "VFrameFormat" BO_ 2565855265 3;
+BA_ "GenMsgSendType" BO_ 2565537785 8;
+BA_ "GenMsgRequestable" BO_ 2565537785 0;
+BA_ "VFrameFormat" BO_ 2565537785 3;
+BA_ "VFrameFormat" BO_ 2566768088 3;
+BA_ "VFrameFormat" BO_ 2566843352 3;
+BA_ "VFrameFormat" BO_ 2566839000 3;
+BA_ "GenMsgSendType" BO_ 2565799896 8;
+BA_ "VFrameFormat" BO_ 2565799896 3;
+BA_ "GenMsgCycleTime" BO_ 2566912033 100;
+BA_ "GenMsgSendType" BO_ 2566912033 0;
+BA_ "VFrameFormat" BO_ 2566912033 3;
+BA_ "SAEDocument" SG_ 2565527802 _002540_RequestedPgn "J1939-21";
+BA_ "SigType" SG_ 2565527802 _002540_RequestedPgn 6;
+BA_ "SPN" SG_ 2565527802 _002540_RequestedPgn 2540;
+BA_ "SAEDocument" SG_ 2565527801 _002540_RequestedPgn "J1939-21";
+BA_ "SigType" SG_ 2565527801 _002540_RequestedPgn 6;
+BA_ "SPN" SG_ 2565527801 _002540_RequestedPgn 2540;
+BA_ "SigType" SG_ 2566848728 _516098_ELAM_LiftAxle3PressStat 1;
+BA_ "SPN" SG_ 2566848728 _516098_ELAM_LiftAxle3PressStat 516098;
+BA_ "SigType" SG_ 2566848728 _516097_ELAM_LiftAxle2PressStat 1;
+BA_ "SPN" SG_ 2566848728 _516097_ELAM_LiftAxle2PressStat 516097;
+BA_ "SigType" SG_ 2566848728 _516096_ELAM_LiftAxle1PressStat 1;
+BA_ "GenSigStartValue" SG_ 2566848728 _516096_ELAM_LiftAxle1PressStat 0;
+BA_ "SPN" SG_ 2566848728 _516096_ELAM_LiftAxle1PressStat 516096;
+BA_ "SigType" SG_ 2566857761 _520288_BCM_LiftAxle3PressStat 1;
+BA_ "SPN" SG_ 2566857761 _520288_BCM_LiftAxle3PressStat 520288;
+BA_ "SigType" SG_ 2566857761 _520287_BCM_LiftAxle2PressStat 1;
+BA_ "SPN" SG_ 2566857761 _520287_BCM_LiftAxle2PressStat 520287;
+BA_ "SigType" SG_ 2566857761 _520286_BCM_LiftAxle1PressStat 1;
+BA_ "GenSigStartValue" SG_ 2566857761 _520286_BCM_LiftAxle1PressStat 0;
+BA_ "SPN" SG_ 2566857761 _520286_BCM_LiftAxle1PressStat 520286;
+BA_ "SAEDocument" SG_ 2564816890 _005588_DM13ProprietaryNet2 "J1939-73";
+BA_ "SPN" SG_ 2564816890 _005588_DM13ProprietaryNet2 5588;
+BA_ "SAEDocument" SG_ 2564816890 _000625_DM13ProprietaryNet1 "J1939-73";
+BA_ "SPN" SG_ 2564816890 _000625_DM13ProprietaryNet1 625;
+BA_ "SAEDocument" SG_ 2564816890 _001668_DM13J1939Network4 "J1939-73";
+BA_ "SPN" SG_ 2564816890 _001668_DM13J1939Network4 1668;
+BA_ "SAEDocument" SG_ 2564816890 _001236_DM13HoldSignal "J1939-73";
+BA_ "SPN" SG_ 2564816890 _001236_DM13HoldSignal 1236;
+BA_ "SAEDocument" SG_ 2564816890 _001235_DM13J1939Network3 "J1939-73";
+BA_ "SPN" SG_ 2564816890 _001235_DM13J1939Network3 1235;
+BA_ "SAEDocument" SG_ 2564816890 _001231_DM13J1939Network2 "J1939-73";
+BA_ "SPN" SG_ 2564816890 _001231_DM13J1939Network2 1231;
+BA_ "SAEDocument" SG_ 2564816890 _001232_DM13ISO9141 "J1939-73";
+BA_ "SPN" SG_ 2564816890 _001232_DM13ISO9141 1232;
+BA_ "SAEDocument" SG_ 2564816890 _001233_DM13SAEJ1850 "J1939-73";
+BA_ "SPN" SG_ 2564816890 _001233_DM13SAEJ1850 1233;
+BA_ "SAEDocument" SG_ 2564816890 _001234_DM13MfgrSpecPort "J1939-73";
+BA_ "SPN" SG_ 2564816890 _001234_DM13MfgrSpecPort 1234;
+BA_ "SAEDocument" SG_ 2564816890 _001230_DM13CurrentDataLink "J1939-73";
+BA_ "SPN" SG_ 2564816890 _001230_DM13CurrentDataLink 1230;
+BA_ "SAEDocument" SG_ 2564816890 _000608_DM13SAEJ1587 "J1939-73";
+BA_ "SPN" SG_ 2564816890 _000608_DM13SAEJ1587 608;
+BA_ "SAEDocument" SG_ 2564816890 _000622_DM13SAEJ1922 "J1939-73";
+BA_ "SPN" SG_ 2564816890 _000622_DM13SAEJ1922 622;
+BA_ "SAEDocument" SG_ 2564816890 _000639_DM13J1939Network1 "J1939-73";
+BA_ "SPN" SG_ 2564816890 _000639_DM13J1939Network1 639;
+BA_ "SAEDocument" SG_ 2564816890 _002618_DM13SuspendSignal "J1939-73";
+BA_ "SPN" SG_ 2564816890 _002618_DM13SuspendSignal 2618;
+BA_ "SAEDocument" SG_ 2564816890 _002619_DM13SuspendTime "J1939-73";
+BA_ "SigType" SG_ 2564816890 _002619_DM13SuspendTime 1;
+BA_ "SPN" SG_ 2564816890 _002619_DM13SuspendTime 2619;
+BA_ "SAEDocument" SG_ 2565537786 _002540_RequestedPgn "J1939-21";
+BA_ "SigType" SG_ 2565537786 _002540_RequestedPgn 6;
+BA_ "SPN" SG_ 2565537786 _002540_RequestedPgn 2540;
+BA_ "SAEDocument" SG_ 2365346264 _012298_LiftAxle3Stat "J1939DA";
+BA_ "SPN" SG_ 2365346264 _012298_LiftAxle3Stat 12298;
+BA_ "SigType" SG_ 2365346264 _012298_LiftAxle3Stat 4;
+BA_ "SAEDocument" SG_ 2365346264 _006844_LiftAxle2Stat "J1939DA";
+BA_ "SPN" SG_ 2365346264 _006844_LiftAxle2Stat 6844;
+BA_ "SigType" SG_ 2365346264 _006844_LiftAxle2Stat 4;
+BA_ "SAEDocument" SG_ 2365346264 _006843_LiftAxle1Stat "J1939DA";
+BA_ "SPN" SG_ 2365346264 _006843_LiftAxle1Stat 6843;
+BA_ "SigType" SG_ 2365346264 _006843_LiftAxle1Stat 4;
+BA_ "SAEDocument" SG_ 2354436129 _012300_LiftAxle3PosCmd "J1939DA";
+BA_ "SigType" SG_ 2354436129 _012300_LiftAxle3PosCmd 5;
+BA_ "SPN" SG_ 2354436129 _012300_LiftAxle3PosCmd 12300;
+BA_ "SAEDocument" SG_ 2362628129 _001828_LiftAxle2PosCmd "J1939DA";
+BA_ "SigType" SG_ 2362628129 _001828_LiftAxle2PosCmd 5;
+BA_ "SPN" SG_ 2362628129 _001828_LiftAxle2PosCmd 1828;
+BA_ "SAEDocument" SG_ 2362628129 _001752_LiftAxle1PosCmd "J1939DA";
+BA_ "SigType" SG_ 2362628129 _001752_LiftAxle1PosCmd 5;
+BA_ "SPN" SG_ 2362628129 _001752_LiftAxle1PosCmd 1752;
+BA_ "SAEDocument" SG_ 2566834977 _003038_BCM1_FaultMILFlash "J1939-73";
+BA_ "SigType" SG_ 2566834977 _003038_BCM1_FaultMILFlash 5;
+BA_ "SPN" SG_ 2566834977 _003038_BCM1_FaultMILFlash 3038;
+BA_ "SAEDocument" SG_ 2566834977 _003039_BCM1_FaultRSLFlash "J1939-73";
+BA_ "SigType" SG_ 2566834977 _003039_BCM1_FaultRSLFlash 5;
+BA_ "SPN" SG_ 2566834977 _003039_BCM1_FaultRSLFlash 3039;
+BA_ "SAEDocument" SG_ 2566834977 _003040_BCM1_FaultAWLFlash "J1939-73";
+BA_ "SigType" SG_ 2566834977 _003040_BCM1_FaultAWLFlash 5;
+BA_ "SPN" SG_ 2566834977 _003040_BCM1_FaultAWLFlash 3040;
+BA_ "SAEDocument" SG_ 2566834977 _003041_BCM1_FaultProtectFlash "J1939-73";
+BA_ "SigType" SG_ 2566834977 _003041_BCM1_FaultProtectFlash 5;
+BA_ "SPN" SG_ 2566834977 _003041_BCM1_FaultProtectFlash 3041;
+BA_ "SAEDocument" SG_ 2566834977 _001213_BCM1_MILStat "J1939-73";
+BA_ "SigType" SG_ 2566834977 _001213_BCM1_MILStat 5;
+BA_ "SPN" SG_ 2566834977 _001213_BCM1_MILStat 1213;
+BA_ "SAEDocument" SG_ 2566834977 _000623_BCM1_RSLStat "J1939-73";
+BA_ "SigType" SG_ 2566834977 _000623_BCM1_RSLStat 5;
+BA_ "SPN" SG_ 2566834977 _000623_BCM1_RSLStat 623;
+BA_ "SAEDocument" SG_ 2566834977 _000624_BCM1_AWLStat "J1939-73";
+BA_ "SigType" SG_ 2566834977 _000624_BCM1_AWLStat 5;
+BA_ "SPN" SG_ 2566834977 _000624_BCM1_AWLStat 624;
+BA_ "SAEDocument" SG_ 2566834977 _000987_BCM1_VehProtectLampStat "J1939-73";
+BA_ "SigType" SG_ 2566834977 _000987_BCM1_VehProtectLampStat 5;
+BA_ "SPN" SG_ 2566834977 _000987_BCM1_VehProtectLampStat 987;
+BA_ "SAEDocument" SG_ 2566834977 _BCM_HDTC05 "J1939-73";
+BA_ "SigType" SG_ 2566834977 _BCM_HDTC05 7;
+BA_ "SAEDocument" SG_ 2566834977 _BCM_HDTC04 "J1939-73";
+BA_ "SigType" SG_ 2566834977 _BCM_HDTC04 7;
+BA_ "SAEDocument" SG_ 2566834977 _BCM_HDTC03 "J1939-73";
+BA_ "SigType" SG_ 2566834977 _BCM_HDTC03 7;
+BA_ "SAEDocument" SG_ 2566834977 _BCM_HDTC02 "J1939-73";
+BA_ "SigType" SG_ 2566834977 _BCM_HDTC02 7;
+BA_ "SAEDocument" SG_ 2566834977 _BCM_HDTC01 "J1939-73";
+BA_ "SigType" SG_ 2566834977 _BCM_HDTC01 7;
+BA_ "SAEDocument" SG_ 2566835160 _ELAM_HDTC05 "J1939-73";
+BA_ "SigType" SG_ 2566835160 _ELAM_HDTC05 7;
+BA_ "SAEDocument" SG_ 2566835160 _ELAM_HDTC04 "J1939-73";
+BA_ "SigType" SG_ 2566835160 _ELAM_HDTC04 7;
+BA_ "SAEDocument" SG_ 2566835160 _ELAM_HDTC03 "J1939-73";
+BA_ "SigType" SG_ 2566835160 _ELAM_HDTC03 7;
+BA_ "SAEDocument" SG_ 2566835160 _ELAM_HDTC02 "J1939-73";
+BA_ "SigType" SG_ 2566835160 _ELAM_HDTC02 7;
+BA_ "SAEDocument" SG_ 2566835160 _ELAM_HDTC01 "J1939-73";
+BA_ "SigType" SG_ 2566835160 _ELAM_HDTC01 7;
+BA_ "SAEDocument" SG_ 2566835160 _003038_ELAM_FaultMILFlash "J1939-73";
+BA_ "SigType" SG_ 2566835160 _003038_ELAM_FaultMILFlash 5;
+BA_ "SPN" SG_ 2566835160 _003038_ELAM_FaultMILFlash 3038;
+BA_ "SAEDocument" SG_ 2566835160 _003039_ELAM_FaultRSLFlash "J1939-73";
+BA_ "SigType" SG_ 2566835160 _003039_ELAM_FaultRSLFlash 5;
+BA_ "SPN" SG_ 2566835160 _003039_ELAM_FaultRSLFlash 3039;
+BA_ "SAEDocument" SG_ 2566835160 _003040_ELAM_FaultAWLFlash "J1939-73";
+BA_ "SigType" SG_ 2566835160 _003040_ELAM_FaultAWLFlash 5;
+BA_ "SPN" SG_ 2566835160 _003040_ELAM_FaultAWLFlash 3040;
+BA_ "SAEDocument" SG_ 2566835160 _003041_ELAM_FaultProtectFlash "J1939-73";
+BA_ "SigType" SG_ 2566835160 _003041_ELAM_FaultProtectFlash 5;
+BA_ "SPN" SG_ 2566835160 _003041_ELAM_FaultProtectFlash 3041;
+BA_ "SAEDocument" SG_ 2566835160 _001213_ELAM_MILStat "J1939-73";
+BA_ "SigType" SG_ 2566835160 _001213_ELAM_MILStat 5;
+BA_ "SPN" SG_ 2566835160 _001213_ELAM_MILStat 1213;
+BA_ "SAEDocument" SG_ 2566835160 _000623_ELAM_RSLStat "J1939-73";
+BA_ "SigType" SG_ 2566835160 _000623_ELAM_RSLStat 5;
+BA_ "SPN" SG_ 2566835160 _000623_ELAM_RSLStat 623;
+BA_ "SAEDocument" SG_ 2566835160 _000624_ELAM_AWLStat "J1939-73";
+BA_ "SigType" SG_ 2566835160 _000624_ELAM_AWLStat 5;
+BA_ "SPN" SG_ 2566835160 _000624_ELAM_AWLStat 624;
+BA_ "SAEDocument" SG_ 2566835160 _000987_ELAM_VehProtectLampStat "J1939-73";
+BA_ "SigType" SG_ 2566835160 _000987_ELAM_VehProtectLampStat 5;
+BA_ "SPN" SG_ 2566835160 _000987_ELAM_VehProtectLampStat 987;
+BA_ "SAEDocument" SG_ 2566834721 _BCM_ADTC05 "J1939-73";
+BA_ "SigType" SG_ 2566834721 _BCM_ADTC05 7;
+BA_ "SAEDocument" SG_ 2566834721 _BCM_ADTC04 "J1939-73";
+BA_ "SigType" SG_ 2566834721 _BCM_ADTC04 7;
+BA_ "SAEDocument" SG_ 2566834721 _BCM_ADTC03 "J1939-73";
+BA_ "SigType" SG_ 2566834721 _BCM_ADTC03 7;
+BA_ "SAEDocument" SG_ 2566834721 _BCM_ADTC02 "J1939-73";
+BA_ "SigType" SG_ 2566834721 _BCM_ADTC02 7;
+BA_ "SAEDocument" SG_ 2566834721 _BCM_ADTC01 "J1939-73";
+BA_ "SigType" SG_ 2566834721 _BCM_ADTC01 7;
+BA_ "SAEDocument" SG_ 2566834721 _003039_BCM1_FaultRSLFlash "J1939-73";
+BA_ "SigType" SG_ 2566834721 _003039_BCM1_FaultRSLFlash 5;
+BA_ "SPN" SG_ 2566834721 _003039_BCM1_FaultRSLFlash 3039;
+BA_ "SAEDocument" SG_ 2566834721 _003041_BCM1_FaultProtectFlash "J1939-73";
+BA_ "SigType" SG_ 2566834721 _003041_BCM1_FaultProtectFlash 5;
+BA_ "SPN" SG_ 2566834721 _003041_BCM1_FaultProtectFlash 3041;
+BA_ "SAEDocument" SG_ 2566834721 _003038_BCM1_FaultMILFlash "J1939-73";
+BA_ "SigType" SG_ 2566834721 _003038_BCM1_FaultMILFlash 5;
+BA_ "SPN" SG_ 2566834721 _003038_BCM1_FaultMILFlash 3038;
+BA_ "SAEDocument" SG_ 2566834721 _003040_BCM1_FaultAWLFlash "J1939-73";
+BA_ "SigType" SG_ 2566834721 _003040_BCM1_FaultAWLFlash 5;
+BA_ "SPN" SG_ 2566834721 _003040_BCM1_FaultAWLFlash 3040;
+BA_ "SAEDocument" SG_ 2566834721 _001213_BCM1_MILStat "J1939-73";
+BA_ "SigType" SG_ 2566834721 _001213_BCM1_MILStat 5;
+BA_ "SPN" SG_ 2566834721 _001213_BCM1_MILStat 1213;
+BA_ "SAEDocument" SG_ 2566834721 _000624_BCM1_AWLStat "J1939-73";
+BA_ "SigType" SG_ 2566834721 _000624_BCM1_AWLStat 5;
+BA_ "SPN" SG_ 2566834721 _000624_BCM1_AWLStat 624;
+BA_ "SAEDocument" SG_ 2566834721 _000623_BCM1_RSLStat "J1939-73";
+BA_ "SigType" SG_ 2566834721 _000623_BCM1_RSLStat 5;
+BA_ "SPN" SG_ 2566834721 _000623_BCM1_RSLStat 623;
+BA_ "SAEDocument" SG_ 2566834721 _000987_BCM1_VehProtectLampStat "J1939-73";
+BA_ "SigType" SG_ 2566834721 _000987_BCM1_VehProtectLampStat 5;
+BA_ "SPN" SG_ 2566834721 _000987_BCM1_VehProtectLampStat 987;
+BA_ "SAEDocument" SG_ 2566834904 _ELAM_ADTC05 "J1939-73";
+BA_ "SigType" SG_ 2566834904 _ELAM_ADTC05 7;
+BA_ "SPN" SG_ 2566834904 _ELAM_ADTC05 516182;
+BA_ "SAEDocument" SG_ 2566834904 _ELAM_ADTC04 "J1939-73";
+BA_ "SigType" SG_ 2566834904 _ELAM_ADTC04 7;
+BA_ "SPN" SG_ 2566834904 _ELAM_ADTC04 516181;
+BA_ "SAEDocument" SG_ 2566834904 _ELAM_ADTC03 "J1939-73";
+BA_ "SigType" SG_ 2566834904 _ELAM_ADTC03 7;
+BA_ "SPN" SG_ 2566834904 _ELAM_ADTC03 516180;
+BA_ "SAEDocument" SG_ 2566834904 _ELAM_ADTC02 "J1939-73";
+BA_ "SigType" SG_ 2566834904 _ELAM_ADTC02 7;
+BA_ "SPN" SG_ 2566834904 _ELAM_ADTC02 516179;
+BA_ "SAEDocument" SG_ 2566834904 _ELAM_ADTC01 "J1939-73";
+BA_ "SigType" SG_ 2566834904 _ELAM_ADTC01 7;
+BA_ "SPN" SG_ 2566834904 _ELAM_ADTC01 516178;
+BA_ "SAEDocument" SG_ 2566834904 _003039_ELAM_FaultRSLFlash "J1939-73";
+BA_ "SigType" SG_ 2566834904 _003039_ELAM_FaultRSLFlash 5;
+BA_ "SPN" SG_ 2566834904 _003039_ELAM_FaultRSLFlash 3039;
+BA_ "SAEDocument" SG_ 2566834904 _003041_ELAM_FaultProtectFlash "J1939-73";
+BA_ "SigType" SG_ 2566834904 _003041_ELAM_FaultProtectFlash 5;
+BA_ "SPN" SG_ 2566834904 _003041_ELAM_FaultProtectFlash 3041;
+BA_ "SAEDocument" SG_ 2566834904 _003038_ELAM_FaultMILFlash "J1939-73";
+BA_ "SigType" SG_ 2566834904 _003038_ELAM_FaultMILFlash 5;
+BA_ "SPN" SG_ 2566834904 _003038_ELAM_FaultMILFlash 3038;
+BA_ "SAEDocument" SG_ 2566834904 _003040_ELAM_FaultAWLFlash "J1939-73";
+BA_ "SigType" SG_ 2566834904 _003040_ELAM_FaultAWLFlash 5;
+BA_ "SPN" SG_ 2566834904 _003040_ELAM_FaultAWLFlash 3040;
+BA_ "SAEDocument" SG_ 2566834904 _001213_ELAM_MILStat "J1939-73";
+BA_ "SigType" SG_ 2566834904 _001213_ELAM_MILStat 5;
+BA_ "SPN" SG_ 2566834904 _001213_ELAM_MILStat 1213;
+BA_ "SAEDocument" SG_ 2566834904 _000624_ELAM_AWLStat "J1939-73";
+BA_ "SigType" SG_ 2566834904 _000624_ELAM_AWLStat 5;
+BA_ "SPN" SG_ 2566834904 _000624_ELAM_AWLStat 624;
+BA_ "SAEDocument" SG_ 2566834904 _000623_ELAM_RSLStat "J1939-73";
+BA_ "SigType" SG_ 2566834904 _000623_ELAM_RSLStat 5;
+BA_ "SPN" SG_ 2566834904 _000623_ELAM_RSLStat 623;
+BA_ "SAEDocument" SG_ 2566834904 _000987_ELAM_VehProtectLampStat "J1939-73";
+BA_ "SigType" SG_ 2566834904 _000987_ELAM_VehProtectLampStat 5;
+BA_ "SPN" SG_ 2566834904 _000987_ELAM_VehProtectLampStat 987;
+BA_ "SAEDocument" SG_ 2564816889 _005588_DM13ProprietaryNet2 "J1939-73";
+BA_ "SPN" SG_ 2564816889 _005588_DM13ProprietaryNet2 5588;
+BA_ "SAEDocument" SG_ 2564816889 _000625_DM13ProprietaryNet1 "J1939-73";
+BA_ "SPN" SG_ 2564816889 _000625_DM13ProprietaryNet1 625;
+BA_ "SAEDocument" SG_ 2564816889 _001668_DM13J1939Network4 "J1939-73";
+BA_ "SPN" SG_ 2564816889 _001668_DM13J1939Network4 1668;
+BA_ "SAEDocument" SG_ 2564816889 _001236_DM13HoldSignal "J1939-73";
+BA_ "SPN" SG_ 2564816889 _001236_DM13HoldSignal 1236;
+BA_ "SAEDocument" SG_ 2564816889 _001235_DM13J1939Network3 "J1939-73";
+BA_ "SPN" SG_ 2564816889 _001235_DM13J1939Network3 1235;
+BA_ "SAEDocument" SG_ 2564816889 _001231_DM13J1939Network2 "J1939-73";
+BA_ "SPN" SG_ 2564816889 _001231_DM13J1939Network2 1231;
+BA_ "SAEDocument" SG_ 2564816889 _001232_DM13ISO9141 "J1939-73";
+BA_ "SPN" SG_ 2564816889 _001232_DM13ISO9141 1232;
+BA_ "SAEDocument" SG_ 2564816889 _001233_DM13SAEJ1850 "J1939-73";
+BA_ "SPN" SG_ 2564816889 _001233_DM13SAEJ1850 1233;
+BA_ "SAEDocument" SG_ 2564816889 _001234_DM13MfgrSpecPort "J1939-73";
+BA_ "SPN" SG_ 2564816889 _001234_DM13MfgrSpecPort 1234;
+BA_ "SAEDocument" SG_ 2564816889 _001230_DM13CurrentDataLink "J1939-73";
+BA_ "SPN" SG_ 2564816889 _001230_DM13CurrentDataLink 1230;
+BA_ "SAEDocument" SG_ 2564816889 _000608_DM13SAEJ1587 "J1939-73";
+BA_ "SPN" SG_ 2564816889 _000608_DM13SAEJ1587 608;
+BA_ "SAEDocument" SG_ 2564816889 _000622_DM13SAEJ1922 "J1939-73";
+BA_ "SPN" SG_ 2564816889 _000622_DM13SAEJ1922 622;
+BA_ "SAEDocument" SG_ 2564816889 _000639_DM13J1939Network1 "J1939-73";
+BA_ "SPN" SG_ 2564816889 _000639_DM13J1939Network1 639;
+BA_ "SAEDocument" SG_ 2564816889 _002618_DM13SuspendSignal "J1939-73";
+BA_ "SPN" SG_ 2564816889 _002618_DM13SuspendSignal 2618;
+BA_ "SAEDocument" SG_ 2564816889 _002619_DM13SuspendTime "J1939-73";
+BA_ "SigType" SG_ 2564816889 _002619_DM13SuspendTime 1;
+BA_ "SPN" SG_ 2564816889 _002619_DM13SuspendTime 2619;
+BA_ "SAEDocument" SG_ 2566846424 _000158_KeySwBattVoltage "J1939DA";
+BA_ "SigType" SG_ 2566846424 _000158_KeySwBattVoltage 1;
+BA_ "SPN" SG_ 2566846424 _000158_KeySwBattVoltage 158;
+BA_ "SAEDocument" SG_ 2566846424 _000168_BattVoltageInput1 "J1939DA";
+BA_ "SigType" SG_ 2566846424 _000168_BattVoltageInput1 1;
+BA_ "SPN" SG_ 2566846424 _000168_BattVoltageInput1 168;
+BA_ "SPN" SG_ 2565855265 _520365_BCM_LiftAxle3PressCmd 520365;
+BA_ "SigType" SG_ 2565855265 _520365_BCM_LiftAxle3PressCmd 5;
+BA_ "SPN" SG_ 2565855265 _520364_BCM_LiftAxle2PressCmd 520364;
+BA_ "SigType" SG_ 2565855265 _520364_BCM_LiftAxle2PressCmd 5;
+BA_ "SPN" SG_ 2565855265 _520371_BCM_LiftAxle1PressCmd 520371;
+BA_ "SigType" SG_ 2565855265 _520371_BCM_LiftAxle1PressCmd 5;
+BA_ "SigType" SG_ 2565855265 _520381_BCM_ELAM_DataPage 5;
+BA_ "SAEDocument" SG_ 2565537785 _002540_RequestedPgn "J1939-21";
+BA_ "SigType" SG_ 2565537785 _002540_RequestedPgn 6;
+BA_ "SPN" SG_ 2565537785 _002540_RequestedPgn 2540;
+BA_ "SAEDocument" SG_ 2566768088 _006714_ECUHardwareID "J1939DA";
+BA_ "SigType" SG_ 2566768088 _006714_ECUHardwareID 8;
+BA_ "SPN" SG_ 2566768088 _006714_ECUHardwareID 6714;
+BA_ "SAEDocument" SG_ 2566768088 _004304_ECUManufacturerName "J1939DA";
+BA_ "SigType" SG_ 2566768088 _004304_ECUManufacturerName 8;
+BA_ "SPN" SG_ 2566768088 _004304_ECUManufacturerName 4304;
+BA_ "SAEDocument" SG_ 2566768088 _002904_ECUType "J1939DA";
+BA_ "SigType" SG_ 2566768088 _002904_ECUType 8;
+BA_ "SPN" SG_ 2566768088 _002904_ECUType 2904;
+BA_ "SAEDocument" SG_ 2566768088 _002903_ECULocation "J1939DA";
+BA_ "SigType" SG_ 2566768088 _002903_ECULocation 8;
+BA_ "SPN" SG_ 2566768088 _002903_ECULocation 2903;
+BA_ "SAEDocument" SG_ 2566768088 _002902_ECUSerialNumber "J1939DA";
+BA_ "SigType" SG_ 2566768088 _002902_ECUSerialNumber 8;
+BA_ "SPN" SG_ 2566768088 _002902_ECUSerialNumber 2902;
+BA_ "SAEDocument" SG_ 2566768088 _002901_ECUPartNumber "J1939DA";
+BA_ "SigType" SG_ 2566768088 _002901_ECUPartNumber 8;
+BA_ "SPN" SG_ 2566768088 _002901_ECUPartNumber 2901;
+BA_ "SAEDocument" SG_ 2566843352 _000233_CompUnitNum "J1939DA";
+BA_ "SigType" SG_ 2566843352 _000233_CompUnitNum 8;
+BA_ "SPN" SG_ 2566843352 _000233_CompUnitNum 233;
+BA_ "SAEDocument" SG_ 2566843352 _000588_CompSerialNum "J1939DA";
+BA_ "SigType" SG_ 2566843352 _000588_CompSerialNum 8;
+BA_ "SPN" SG_ 2566843352 _000588_CompSerialNum 588;
+BA_ "SAEDocument" SG_ 2566843352 _000587_Model "J1939DA";
+BA_ "SigType" SG_ 2566843352 _000587_Model 8;
+BA_ "SPN" SG_ 2566843352 _000587_Model 587;
+BA_ "SAEDocument" SG_ 2566843352 _000586_Make "J1939DA";
+BA_ "SigType" SG_ 2566843352 _000586_Make 8;
+BA_ "SPN" SG_ 2566843352 _000586_Make 586;
+BA_ "SAEDocument" SG_ 2566839000 _000234_SwId_4 "J1939DA";
+BA_ "SigType" SG_ 2566839000 _000234_SwId_4 8;
+BA_ "SPN" SG_ 2566839000 _000234_SwId_4 234;
+BA_ "SAEDocument" SG_ 2566839000 _000234_SwId_3 "J1939DA";
+BA_ "SigType" SG_ 2566839000 _000234_SwId_3 8;
+BA_ "SPN" SG_ 2566839000 _000234_SwId_3 234;
+BA_ "SAEDocument" SG_ 2566839000 _000234_SwId_2 "J1939DA";
+BA_ "SigType" SG_ 2566839000 _000234_SwId_2 8;
+BA_ "SPN" SG_ 2566839000 _000234_SwId_2 234;
+BA_ "SAEDocument" SG_ 2566839000 _000965_SwIdFieldQty "J1939DA";
+BA_ "SPN" SG_ 2566839000 _000965_SwIdFieldQty 965;
+BA_ "SAEDocument" SG_ 2566839000 _000234_SwId "J1939DA";
+BA_ "SigType" SG_ 2566839000 _000234_SwId 8;
+BA_ "SPN" SG_ 2566839000 _000234_SwId 234;
+BA_ "SAEDocument" SG_ 2565799896 _002842_VehSysIG5 "J1939-81";
+BA_ "SPN" SG_ 2565799896 _002842_VehSysIG5 2842;
+BA_ "SAEDocument" SG_ 2565799896 _002842_VehSysIG4 "J1939-81";
+BA_ "SPN" SG_ 2565799896 _002842_VehSysIG4 2842;
+BA_ "SAEDocument" SG_ 2565799896 _002842_VehSysIG3 "J1939-81";
+BA_ "SPN" SG_ 2565799896 _002842_VehSysIG3 2842;
+BA_ "SAEDocument" SG_ 2565799896 _002842_VehSysIG2 "J1939-81";
+BA_ "SPN" SG_ 2565799896 _002842_VehSysIG2 2842;
+BA_ "SAEDocument" SG_ 2565799896 _002842_VehSysIG1 "J1939-81";
+BA_ "SPN" SG_ 2565799896 _002842_VehSysIG1 2842;
+BA_ "SAEDocument" SG_ 2565799896 _002842_VehSysIG0 "J1939-81";
+BA_ "SPN" SG_ 2565799896 _002842_VehSysIG0 2842;
+BA_ "SAEDocument" SG_ 2565799896 _002841_Function "J1939-81";
+BA_ "SPN" SG_ 2565799896 _002841_Function 2841;
+BA_ "SAEDocument" SG_ 2565799896 _002840_ECUInstance "J1939-81";
+BA_ "SPN" SG_ 2565799896 _002840_ECUInstance 2840;
+BA_ "SAEDocument" SG_ 2565799896 _002839_FuncInstance "J1939-81";
+BA_ "SPN" SG_ 2565799896 _002839_FuncInstance 2839;
+BA_ "SAEDocument" SG_ 2565799896 _002838_MfgrCode "J1939-81";
+BA_ "SPN" SG_ 2565799896 _002838_MfgrCode 2838;
+BA_ "SAEDocument" SG_ 2565799896 _002837_IdentityNum "J1939-81";
+BA_ "SAEDocument" SG_ 2565799896 _002844_ArbitraryAddressCapable "J1939-81";
+BA_ "SPN" SG_ 2565799896 _002844_ArbitraryAddressCapable 2844;
+BA_ "SAEDocument" SG_ 2565799896 _002846_IndustryGrp "J1939-81";
+BA_ "SPN" SG_ 2565799896 _002846_IndustryGrp 2846;
+BA_ "SAEDocument" SG_ 2565799896 _002843_VehSysInstance "J1939-81";
+BA_ "SPN" SG_ 2565799896 _002843_VehSysInstance 2843;
+BA_ "SAEDocument" SG_ 2566912033 _516746_BCM_VehLoadCtlStat "EES-SE-X-0038-CA2";
+BA_ "SPN" SG_ 2566912033 _516746_BCM_VehLoadCtlStat 516746;
+BA_ "GenSigStartValue" SG_ 2566912033 _516746_BCM_VehLoadCtlStat 3;
+BA_ "SigType" SG_ 2566912033 _516745_BCM_VehAntiTheftStat 4;
+BA_ "SAEDocument" SG_ 2566912033 _516745_BCM_VehAntiTheftStat "EES-SE-X-0038-CA2";
+BA_ "SPN" SG_ 2566912033 _516745_BCM_VehAntiTheftStat 516745;
+BA_ "GenSigStartValue" SG_ 2566912033 _516745_BCM_VehAntiTheftStat 3;
+BA_ "SAEDocument" SG_ 2566912033 _516751_BCM_VehStatMsgCnt "EES-SE-X-0038-CA2";
+BA_ "SPN" SG_ 2566912033 _516751_BCM_VehStatMsgCnt 516751;
+BA_ "GenSigStartValue" SG_ 2566912033 _516751_BCM_VehStatMsgCnt 127;
+BA_ "SigType" SG_ 2566912033 _516749_BCM_VehCrkGridStat 4;
+BA_ "SAEDocument" SG_ 2566912033 _516749_BCM_VehCrkGridStat "EES-SE-X-0038-CA2";
+BA_ "SPN" SG_ 2566912033 _516749_BCM_VehCrkGridStat 516749;
+BA_ "GenSigStartValue" SG_ 2566912033 _516749_BCM_VehCrkGridStat 3;
+BA_ "SAEDocument" SG_ 2566912033 _516750_BCM_VehStatMsgParity "EES-SE-X-0038-CA2";
+BA_ "SPN" SG_ 2566912033 _516750_BCM_VehStatMsgParity 516750;
+BA_ "GenSigStartValue" SG_ 2566912033 _516750_BCM_VehStatMsgParity 1;
+BA_ "SigType" SG_ 2566912033 _516627_BCM_VehIgnGridStat 4;
+BA_ "SAEDocument" SG_ 2566912033 _516627_BCM_VehIgnGridStat "EES-SE-X-0038-CA2";
+BA_ "SPN" SG_ 2566912033 _516627_BCM_VehIgnGridStat 516748;
+BA_ "GenSigStartValue" SG_ 2566912033 _516627_BCM_VehIgnGridStat 3;
+BA_ "SigType" SG_ 2566912033 _516747_BCM_VehAccGridStat 4;
+BA_ "SAEDocument" SG_ 2566912033 _516747_BCM_VehAccGridStat "EES-SE-X-0038-CA2";
+BA_ "SPN" SG_ 2566912033 _516747_BCM_VehAccGridStat 516747;
+BA_ "GenSigStartValue" SG_ 2566912033 _516747_BCM_VehAccGridStat 3;
+BA_ "SigType" SG_ 2566912033 _516744_BCM_VehAutoSSStat 4;
+BA_ "SAEDocument" SG_ 2566912033 _516744_BCM_VehAutoSSStat "EES-SE-X-0038-CA2";
+BA_ "SPN" SG_ 2566912033 _516744_BCM_VehAutoSSStat 516744;
+BA_ "GenSigStartValue" SG_ 2566912033 _516744_BCM_VehAutoSSStat 3;
+BA_ "SAEDocument" SG_ 2566912033 _516743_BCM_VehSleepStat "EES-SE-X-0038-CA2";
+BA_ "SPN" SG_ 2566912033 _516743_BCM_VehSleepStat 516743;
+BA_ "GenSigStartValue" SG_ 2566912033 _516743_BCM_VehSleepStat 3;
+VAL_ 2564816890 _000625_DM13ProprietaryNet1 3 "Take no Action" 2 "Reserved (0x2)" 1 "Start Broadcast" 0 "Stop Broadcast" ;
+VAL_ 2564816890 _001231_DM13J1939Network2 3 "Take no Action" 2 "Reserved (0x2)" 1 "Start Broadcast" 0 "Stop Broadcast" ;
+VAL_ 2564816890 _001232_DM13ISO9141 3 "Take no Action" 2 "Reserved (0x2)" 1 "Start Broadcast" 0 "Stop Broadcast" ;
+VAL_ 2564816890 _001233_DM13SAEJ1850 3 "Take no Action" 2 "Reserved (0x2)" 1 "Start Broadcast" 0 "Stop Broadcast" ;
+VAL_ 2564816890 _001230_DM13CurrentDataLink 3 "Take no Action" 2 "Reserved (0x2)" 1 "Start Broadcast" 0 "Stop Broadcast" ;
+VAL_ 2564816890 _000608_DM13SAEJ1587 3 "Take no Action" 2 "Reserved (0x2)" 1 "Start Broadcast" 0 "Stop Broadcast" ;
+VAL_ 2564816890 _000622_DM13SAEJ1922 3 "Take no Action" 2 "Reserved (0x2)" 1 "Start Broadcast" 0 "Stop Broadcast" ;
+VAL_ 2564816890 _000639_DM13J1939Network1 3 "Take no Action" 2 "Reserved (0x2)" 1 "Start Broadcast" 0 "Stop Broadcast" ;
+VAL_ 2365346264 _012298_LiftAxle3Stat 7 "Not Available" 6 "Error" 5 "Loading" 4 "Lowering" 3 "Up" 2 "Lifting" 1 "Unloading" 0 "Down" ;
+VAL_ 2365346264 _006844_LiftAxle2Stat 7 "Not Available" 6 "Error" 5 "Loading" 4 "Lowering" 3 "Up" 2 "Lifting" 1 "Unloading" 0 "Down" ;
+VAL_ 2365346264 _006843_LiftAxle1Stat 7 "Not Available" 6 "Error" 5 "Loading" 4 "Lowering" 3 "Up" 2 "Lifting" 1 "Unloading" 0 "Down" ;
+VAL_ 2354436129 _012300_LiftAxle3PosCmd 3 "Take No Action" 2 "Reserved" 1 "Up" 0 "Down" ;
+VAL_ 2362628129 _001828_LiftAxle2PosCmd 3 "Take No Action" 2 "Reserved" 1 "Up" 0 "Down" ;
+VAL_ 2362628129 _001752_LiftAxle1PosCmd 3 "Take No Action" 2 "Reserved" 1 "Up" 0 "Down" ;
+VAL_ 2566834977 _003038_BCM1_FaultMILFlash 3 "Not Available-Do Not Flash" 2 "Reserved (0x2)" 1 "Fast Flash - 2 Hz" 0 "Slow Flash - 1 Hz" ;
+VAL_ 2566834977 _003039_BCM1_FaultRSLFlash 3 "Not Available-Do Not Flash" 2 "Reserved (0x2)" 1 "Fast Flash - 2 Hz" 0 "Slow Flash - 1 Hz" ;
+VAL_ 2566834977 _003040_BCM1_FaultAWLFlash 3 "Not Available-Do Not Flash" 2 "Reserved (0x2)" 1 "Fast Flash - 2 Hz" 0 "Slow Flash - 1 Hz" ;
+VAL_ 2566834977 _003041_BCM1_FaultProtectFlash 3 "Not Available-Do Not Flash" 2 "Reserved (0x2)" 1 "Fast Flash - 2 Hz" 0 "Slow Flash - 1 Hz" ;
+VAL_ 2566834977 _001213_BCM1_MILStat 3 "Not Available" 2 "Short MIL for WWH OBD" 1 "Lamp On" 0 "Lamp Off" ;
+VAL_ 2566834977 _000623_BCM1_RSLStat 3 "Not Available" 2 "Reserved (0x2)" 1 "Lamp On" 0 "Lamp Off" ;
+VAL_ 2566834977 _000624_BCM1_AWLStat 3 "Not Available" 2 "Reserved (0x2)" 1 "Lamp On" 0 "Lamp Off" ;
+VAL_ 2566834977 _000987_BCM1_VehProtectLampStat 3 "Not Available" 2 "Reserved (0x2)" 1 "Lamp On" 0 "Lamp Off" ;
+VAL_ 2566835160 _003038_ELAM_FaultMILFlash 3 "Not Available-Do Not Flash" 2 "Reserved (0x2)" 1 "Fast Flash - 2 Hz" 0 "Slow Flash - 1 Hz" ;
+VAL_ 2566835160 _003039_ELAM_FaultRSLFlash 3 "Not Available-Do Not Flash" 2 "Reserved (0x2)" 1 "Fast Flash - 2 Hz" 0 "Slow Flash - 1 Hz" ;
+VAL_ 2566835160 _003040_ELAM_FaultAWLFlash 3 "Not Available-Do Not Flash" 2 "Reserved (0x2)" 1 "Fast Flash - 2 Hz" 0 "Slow Flash - 1 Hz" ;
+VAL_ 2566835160 _003041_ELAM_FaultProtectFlash 3 "Not Available-Do Not Flash" 2 "Reserved (0x2)" 1 "Fast Flash - 2 Hz" 0 "Slow Flash - 1 Hz" ;
+VAL_ 2566835160 _001213_ELAM_MILStat 3 "Not Available" 2 "Short MIL for WWH OBD" 1 "Lamp On" 0 "Lamp Off" ;
+VAL_ 2566835160 _000623_ELAM_RSLStat 3 "Not Available" 2 "Reserved (0x2)" 1 "Lamp On" 0 "Lamp Off" ;
+VAL_ 2566835160 _000624_ELAM_AWLStat 3 "Not Available" 2 "Reserved (0x2)" 1 "Lamp On" 0 "Lamp Off" ;
+VAL_ 2566835160 _000987_ELAM_VehProtectLampStat 3 "Not Available" 2 "Reserved (0x2)" 1 "Lamp On" 0 "Lamp Off" ;
+VAL_ 2566834721 _003039_BCM1_FaultRSLFlash 3 "Not Available-Do Not Flash" 2 "Reserved (0x2)" 1 "Fast Flash - 2 Hz" 0 "Slow Flash - 1 Hz" ;
+VAL_ 2566834721 _003041_BCM1_FaultProtectFlash 3 "Not Available-Do Not Flash" 2 "Reserved (0x2)" 1 "Fast Flash - 2 Hz" 0 "Slow Flash - 1 Hz" ;
+VAL_ 2566834721 _003038_BCM1_FaultMILFlash 3 "Not Available-Do Not Flash" 2 "Reserved (0x2)" 1 "Fast Flash - 2 Hz" 0 "Slow Flash - 1 Hz" ;
+VAL_ 2566834721 _003040_BCM1_FaultAWLFlash 3 "Not Available-Do Not Flash" 2 "Reserved (0x2)" 1 "Fast Flash - 2 Hz" 0 "Slow Flash - 1 Hz" ;
+VAL_ 2566834721 _001213_BCM1_MILStat 3 "Not Available" 2 "Short MIL for WWH OBD" 1 "Lamp On" 0 "Lamp Off" ;
+VAL_ 2566834721 _000624_BCM1_AWLStat 3 "Not Available" 2 "Reserved (0x2)" 1 "Lamp On" 0 "Lamp Off" ;
+VAL_ 2566834721 _000623_BCM1_RSLStat 3 "Not Available" 2 "Reserved (0x2)" 1 "Lamp On" 0 "Lamp Off" ;
+VAL_ 2566834721 _000987_BCM1_VehProtectLampStat 3 "Not Available" 2 "Reserved (0x2)" 1 "Lamp On" 0 "Lamp Off" ;
+VAL_ 2566834904 _003039_ELAM_FaultRSLFlash 3 "Not Available-Do Not Flash" 2 "Reserved (0x2)" 1 "Fast Flash - 2 Hz" 0 "Slow Flash - 1 Hz" ;
+VAL_ 2566834904 _003041_ELAM_FaultProtectFlash 3 "Not Available-Do Not Flash" 2 "Reserved (0x2)" 1 "Fast Flash - 2 Hz" 0 "Slow Flash - 1 Hz" ;
+VAL_ 2566834904 _003038_ELAM_FaultMILFlash 3 "Not Available-Do Not Flash" 2 "Reserved (0x2)" 1 "Fast Flash - 2 Hz" 0 "Slow Flash - 1 Hz" ;
+VAL_ 2566834904 _003040_ELAM_FaultAWLFlash 3 "Not Available-Do Not Flash" 2 "Reserved (0x2)" 1 "Fast Flash - 2 Hz" 0 "Slow Flash - 1 Hz" ;
+VAL_ 2566834904 _001213_ELAM_MILStat 3 "Not Available" 2 "Short MIL for WWH OBD" 1 "Lamp On" 0 "Lamp Off" ;
+VAL_ 2566834904 _000624_ELAM_AWLStat 3 "Not Available" 2 "Reserved (0x2)" 1 "Lamp On" 0 "Lamp Off" ;
+VAL_ 2566834904 _000623_ELAM_RSLStat 3 "Not Available" 2 "Reserved (0x2)" 1 "Lamp On" 0 "Lamp Off" ;
+VAL_ 2566834904 _000987_ELAM_VehProtectLampStat 3 "Not Available" 2 "Reserved (0x2)" 1 "Lamp On" 0 "Lamp Off" ;
+VAL_ 2564816889 _000625_DM13ProprietaryNet1 3 "Take no Action" 2 "Reserved (0x2)" 1 "Start Broadcast" 0 "Stop Broadcast" ;
+VAL_ 2564816889 _001231_DM13J1939Network2 3 "Take no Action" 2 "Reserved (0x2)" 1 "Start Broadcast" 0 "Stop Broadcast" ;
+VAL_ 2564816889 _001232_DM13ISO9141 3 "Take no Action" 2 "Reserved (0x2)" 1 "Start Broadcast" 0 "Stop Broadcast" ;
+VAL_ 2564816889 _001233_DM13SAEJ1850 3 "Take no Action" 2 "Reserved (0x2)" 1 "Start Broadcast" 0 "Stop Broadcast" ;
+VAL_ 2564816889 _001230_DM13CurrentDataLink 3 "Take no Action" 2 "Reserved (0x2)" 1 "Start Broadcast" 0 "Stop Broadcast" ;
+VAL_ 2564816889 _000608_DM13SAEJ1587 3 "Take no Action" 2 "Reserved (0x2)" 1 "Start Broadcast" 0 "Stop Broadcast" ;
+VAL_ 2564816889 _000622_DM13SAEJ1922 3 "Take no Action" 2 "Reserved (0x2)" 1 "Start Broadcast" 0 "Stop Broadcast" ;
+VAL_ 2564816889 _000639_DM13J1939Network1 3 "Take no Action" 2 "Reserved (0x2)" 1 "Start Broadcast" 0 "Stop Broadcast" ;
+VAL_ 2565799896 _002838_MfgrCode 719 "Description for the value '719'" 718 "Description for the value '718'" 717 "Description for the value '717'" 716 "Description for the value '716'" 715 "Description for the value '715'" 714 "Description for the value '714'" 713 "Description for the value '713'" 712 "Description for the value '712'" 711 "Description for the value '711'" 710 "Description for the value '710'" 709 "Description for the value '709'" 708 "Description for the value '708'" 707 "Description for the value '707'" 706 "Description for the value '706'" 705 "Description for the value '705'" 704 "Description for the value '704'" 703 "Description for the value '703'" 702 "Description for the value '702'" 701 "Description for the value '701'" 700 "Description for the value '700'" 699 "Description for the value '699'" 698 "Description for the value '698'" 697 "Description for the value '697'" 696 "Description for the value '696'" 695 "Description for the value '695'" 694 "Description for the value '694'" 693 "Description for the value '693'" 692 "Description for the value '692'" 691 "Description for the value '691'" 690 "Description for the value '690'" 689 "Description for the value '689'" 688 "Description for the value '688'" 687 "Description for the value '687'" 686 "Description for the value '686'" 685 "Description for the value '685'" 684 "Description for the value '684'" 683 "Description for the value '683'" 682 "Description for the value '682'" 681 "Description for the value '681'" 680 "Description for the value '680'" 679 "Description for the value '679'" 678 "Description for the value '678'" 677 "Description for the value '677'" 676 "Description for the value '676'" 675 "Description for the value '675'" 674 "Description for the value '674'" 673 "Description for the value '673'" 672 "Description for the value '672'" 671 "Description for the value '671'" 670 "Description for the value '670'" 669 "Description for the value '669'" 668 "Description for the value '668'" 667 "Description for the value '667'" 666 "Description for the value '666'" 665 "Description for the value '665'" 664 "Description for the value '664'" 663 "Description for the value '663'" 662 "Description for the value '662'" 661 "Description for the value '661'" 660 "Description for the value '660'" 659 "Description for the value '659'" 658 "Description for the value '658'" 657 "Description for the value '657'" 656 "Description for the value '656'" 655 "Description for the value '655'" 654 "Description for the value '654'" 653 "Description for the value '653'" 652 "Description for the value '652'" 651 "Description for the value '651'" 650 "Description for the value '650'" 649 "Description for the value '649'" 648 "Description for the value '648'" 647 "Description for the value '647'" 646 "Description for the value '646'" 645 "Description for the value '645'" 644 "Description for the value '644'" 643 "Description for the value '643'" 642 "Description for the value '642'" 641 "Description for the value '641'" 640 "Description for the value '640'" 639 "Description for the value '639'" 638 "Description for the value '638'" 637 "Description for the value '637'" 636 "Description for the value '636'" 635 "Description for the value '635'" 634 "Description for the value '634'" 633 "Description for the value '633'" 632 "Description for the value '632'" 631 "Description for the value '631'" 630 "Description for the value '630'" 629 "Description for the value '629'" 628 "Description for the value '628'" 627 "Description for the value '627'" 626 "Description for the value '626'" 625 "Description for the value '625'" 624 "Description for the value '624'" 623 "Description for the value '623'" 622 "Description for the value '622'" 621 "Description for the value '621'" 620 "Description for the value '620'" 619 "Description for the value '619'" 618 "Description for the value '618'" 617 "Description for the value '617'" 616 "Description for the value '616'" 615 "Description for the value '615'" 614 "Description for the value '614'" 613 "Description for the value '613'" 612 "Description for the value '612'" 611 "Description for the value '611'" 610 "Description for the value '610'" 609 "Description for the value '609'" 608 "Description for the value '608'" 607 "Description for the value '607'" 606 "Description for the value '606'" 605 "Description for the value '605'" 604 "Description for the value '604'" 603 "Description for the value '603'" 602 "Description for the value '602'" 601 "Description for the value '601'" 600 "Description for the value '600'" 599 "Description for the value '599'" 598 "Description for the value '598'" 597 "Description for the value '597'" 596 "Description for the value '596'" 595 "Description for the value '595'" 594 "Description for the value '594'" 593 "Description for the value '593'" 592 "Description for the value '592'" 591 "Description for the value '591'" 590 "Description for the value '590'" 589 "Description for the value '589'" 588 "Description for the value '588'" 587 "Description for the value '587'" 586 "Description for the value '586'" 585 "Description for the value '585'" 584 "Description for the value '584'" 583 "Description for the value '583'" 582 "Description for the value '582'" 581 "Description for the value '581'" 580 "Description for the value '580'" 579 "Description for the value '579'" 578 "Description for the value '578'" 577 "Description for the value '577'" 576 "Description for the value '576'" 575 "Description for the value '575'" 574 "Description for the value '574'" 573 "Description for the value '573'" 572 "Description for the value '572'" 571 "Description for the value '571'" 570 "Description for the value '570'" 569 "Description for the value '569'" 568 "Description for the value '568'" 567 "Description for the value '567'" 566 "Description for the value '566'" 565 "Description for the value '565'" 564 "Description for the value '564'" 563 "Description for the value '563'" 562 "Description for the value '562'" 561 "Description for the value '561'" 560 "Description for the value '560'" 559 "Description for the value '559'" 558 "Description for the value '558'" 557 "Description for the value '557'" 556 "Description for the value '556'" 555 "Description for the value '555'" 554 "Description for the value '554'" 553 "Description for the value '553'" 552 "Description for the value '552'" 551 "Description for the value '551'" 550 "Description for the value '550'" 549 "Description for the value '549'" 548 "Description for the value '548'" 547 "Description for the value '547'" 546 "Description for the value '546'" 545 "Description for the value '545'" 544 "Description for the value '544'" 543 "Description for the value '543'" 542 "Description for the value '542'" 541 "Description for the value '541'" 540 "Description for the value '540'" 539 "Description for the value '539'" 538 "Description for the value '538'" 537 "Schrader Electronics Ltd." 536 "SSI Technologies" 535 "MOTORPAL, a.s." 534 "Webasto Thermo & Comfort SE" 533 "Doran Manufacturing, LLC" 532 "Onwa Marine Electronics Co Ltd." 531 "Genge & Thoma AG" 530 "NMEA" 529 "National Instruments Korea" 528 "Hoganas AB, Electric Drive Sys" 527 "GKN Walterscheid GmbH" 526 "LOFA Industries, Inc" 525 "Rust Sales INC" 524 "Vomax Instrumentation Pty. Ltd." 523 "Reggio Emilia Innovazione" 522 "Nebraska Tractor Test Laboratory" 521 "Clever Devices Ltd." 454 "NGK Spark Plug Co. Ltd" 453 "Cooper Bussmann" 452 "WIKA Alexander Wiegand SE" 451 "Parker Hannifin Corp" 450 "Dycor Technologies Ltd." 449 "Polaris Industries Inc" 448 "Stanadyne Corporation" 447 "Great Plains Mfg." 446 "CertTech, L.L.C." 445 "KAT MECHATRONIC" 444 "ITT Power Solutions" 443 "SignalQuest, Inc." 442 "Horsch Maschinen GmbH" 441 "PTG Reifendruckregelsysteme GmbH" 440 "Cummins Power Generation" 439 "Hyundai Heavy Industries" 438 "Comar Systems Ltd" 437 "Digital Yacht Limited" 436 "Kinze Manufacturing" 435 "Zunhammer GmbH" 434 "Stored Energy Systems" 433 "Rowe Electronics" 432 "S&A Systems, Inc." 431 "Tohatsu Corporation" 430 "Auteq Telematica S.A." 520 "Trapeze" 519 "Peeters Landbouwmachines b.v." 518 "Transas USA Inc." 517 "Noland Engineering" 516 "AVAT Automation GmbH" 515 "GINAF Trucks Nederland B.V." 514 "DISTek Integration, Inc." 513 "FarmscanAg" 512 "Inpower LLC" 511 "Sulky" 510 "Marinesoft Co. Ltd" 509 "MOTORTECH GmbH" 508 "Transtech Innovations" 507 "Test Center ISOBUS" 506 "IHI STAR Machinery Corporation" 505 "Yetter Farm Equipment" 504 "Vesper Marine" 503 "Naviop S.R.L." 502 "Attwood Corporation" 501 "Agrotronix S.A." 500 "Oxbo International Corporation" 499 "LCJ Capteurs" 498 "Innovative Design Solutions, Inc" 497 "SENTRON Sistemas Embarcados" 496 "W. Gessmann GmbH" 495 "HOLMER Maschinenbau GmbH" 494 "Synerject" 493 "Watcheye" 492 "Inergy Automotive Systems" 491 "Penny and Giles Ltd" 490 "QuikQ" 489 "Appareo Systems" 488 "The Charles Machine Works, Inc." 487 "DSE Test Solutions A/S" 486 "Westport Innovations Inc." 485 "MATT automotive" 484 "Headsight Inc." 483 "Valeo" 482 "Tricon Electronics" 481 "Chetco Digital Instruments" 480 "EnerDel, Inc." 479 "Vapor Bus International" 478 "OceanSat BV" 477 "OilQuick AB" 476 "Hummingbird Marine Electronics" 475 "GME" 474 "Persen Technologies Inc." 473 "Boss Industries, Inc." 472 "Tenneco Inc." 471 "Sea Cross Marine AB" 470 "SI-TEX Marine Electronics" 469 "RA Consulting GmbH" 468 "Tyco Fire Protection Products" 467 "Lely Industries N.V." 466 "Veethree Electronics and Marine" 465 "Ashcroft Inc" 464 "Leach International Corporation" 463 "PROBOTIQ" 462 "IHI Shibaura Machinery" 461 "HAWE Hydraulik SE" 460 "San Giorgio S.E.I.N." 459 "Alltek Marine Electronics Corp" 458 "Control Solutions, Inc." 457 "RUSELPROM-ElectricDrive Ltd" 456 "General Kinetics" 455 "ADZ NAGANO GmbH" 429 "Rota Engineering Ltd." 428 "Mfg_428" 427 "em-trak Marine Electronics Ltd" 426 "Egersund Marine Electronics AS" 425 "Methode Electronics Inc, MDI" 424 "Odyne LLC" 423 "BSM Wireless, Inc." 422 "True Heading AB" 421 "Vertex Standard Co, Ltd" 420 "Vermeer Corporation, ACS Group" 419 "Fusion Electronics Ltd" 418 "Intellistick Inc" 417 "KZValve" 416 "Kubota Corporation" 415 "Valid Manufacturing Ltd." 414 "Cattron Group International" 413 "Datapross Nijbroek bv" 412 "WebTech Wireless Inc." 411 "Hy-Drive Technologies Ltd." 410 "COBO S.p.A. Divisione 3B6" 409 "Transfluid S.r.L." 408 "Corvus Energy Ltd." 407 "Comtech Mobile Datacom" 406 "Vecima Networks Inc." 405 "Wema System AS" 404 "Com Nav Marine Ltd" 403 "Trackwell ADS, Inc." 402 "Simma Software, Inc." 401 "Torqeedo GmbH" 400 "Livorsi Marine" 399 "ISEKI & Co., Ltd." 398 "Hilite International" 397 "Sanyo-kiki Co Ltd." 396 "Beyond Measure" 395 "GENTEC S.R.L." 394 "Capi 2 Nederland BV" 393 "Harvest Tec, Inc" 392 "Tianyuan Technology Co Ltd." 391 "Elec. Design for Industry, Inc" 390 "Partech Inc." 389 "Benchmark Electronics, MN Div." 388 "Innomatix, LLC" 387 "Orscheln Products, LLC" 386 "JLG Automation BVBA" 385 "Johnson Outdoor Marine" 384 "Camano Light" 383 "MCL Industries" 382 "Nat'l Ag and Food Research" 380 "Suntech International Ltd." 379 "Yamabiko Corporation" 378 "Glendinning Marine Products" 377 "ifm electronic gmbh" 376 "Quake Global" 375 "Williams Controls Inc." 372 "Delphi" 381 "B&G" 374 "Northern Lights, Inc." 373 "Electronic Design Inc." 371 "Heinzmann GmbH & Co. KG" 370 "Rolls-Royce Marine AS" 369 "Power Torque Engineering Ltd" 368 "HANSENHOF_electronic" 367 "Fliegl Agrartechnik" 366 "Viewnyx Corp." 365 "Digi-Star, LLC" 364 "OEM Controls Inc." 363 "BEI Duncan" 362 "Alois Poettinger Maschinenfabrik" 361 "InMach" 360 "HJS Emission Technology GmbH" 359 "Ludwig Bergmann GmbH" 358 "Victron Energy BV" 357 "Hardi International A/S" 356 "Fischer Panda Generators, Inc" 355 "Mastervolt International B.V." 354 "Junkkari OY" 353 "Hegemon Electronics, Inc." 352 "SAME DEUTZ-FAHR" 351 "Thrane & Thrane" 350 "Noris Marine Systems GmbH" 349 "Suonentiet" 348 "Amazonen Werke H. Dreyer" 347 "Honeywell" 346 "Control Solutions" 345 "Korean Maritime University" 344 "Parvus Corporation" 343 "Baumer Group" 342 "THOMAS MAGNETE GmbH" 341 "Boning GmbH & Co" 340 "Continental AG" 339 "Competence Center ISOBUS e.V." 338 "GRAF-SYTECO" 337 "Carraro S.p.A." 336 "APE s.r.o." 335 "Evo Electric Ltd" 334 "Takata-Petri AG" 333 "Hadley Products Corporation" 332 "HWH Corporation" 331 "Horton, Inc." 330 "Kidde Aerospace and Defense" 329 "Deif A/S" 328 "Qwerty Electronik AB" 252 "Sensor-Technik Wiedemann GmbH" 251 "German Agricultural Society" 250 "Kuhn Group" 249 "Schaltbau GmbH" 233 "Yacht Monitoring Solutions Inc." 232 "TSD Integrated Controls" 1863 "Thomas G. Faria Co." 1862 "Sanshin" 1861 "Vector CANtech" 1860 "MMP" 1859 "Kvasar AB" 1858 "Litton" 1857 "Simrad" 1856 "Trimble" 1855 "Furuno USA" 1854 "Northstar Technologies" 1853 "Japan Radio Co." 1852 "Navionics" 1851 "Raymarine" 1850 "Teleflex" 222 "Generac Power Systems, Inc." 221 "SiE" 220 "Beede Electrical Instrument" 219 "Cat OEM Solutions" 218 "Gits Manufacturing Company" 217 "RM Michaelides SW & Elek. GmbH" 216 "Paneltronics Inc." 215 "Aetna Engineering/Fireboy-Xintex" 214 "MC elettronica Srl" 213 "CNH Belgium N.V." 212 "Sure Power Industries, Inc." 211 "DNA Group" 210 "Iteris, Inc." 209 "Bell Equip. Co. SA (PTY) LTD" 208 "Drew Technologies, Inc." 207 "Otto Engineering" 206 "port GmbH" 205 "SmarTire Systems Inc" 204 "The Morey Corporation" 203 "MILtronik GmbH" 202 "Curtis Instruments, Inc." 201 "Disenos y Tecnologia S.A." 200 "MGM Brakes" 199 "Actia Corp." 198 "Mystic Valley Communications" 197 "Mechron Power Systems" 196 "LEMKEN GmbH & Co. KG" 195 "General Engine Products" 194 "TriMark Corporation" 193 "Nobletec" 192 "Floscan" 191 "XRS Corporation" 190 "Hella KGaA Hueck & Co." 189 "QUALCOMM" 188 "EMP Corp." 187 "Air-Weigh" 186 "Altronic, Inc." 185 "Beede Electrical Instrument" 184 "EIA Electronics" 183 "KDS Controls, Inc." 182 "Vehicle Systems Engineering B.V." 181 "Coretronics, Inc." 180 "Smart Power Systems" 179 "TeeJet Technologies Denmark" 178 "Siemens VDO Automotive AG" 177 "Diagnostic System Associates" 176 "Moritz Aerospace" 175 "Veris Technologies, Inc." 174 "AB Volvo Penta" 173 "Ryeso, Inc." 172 "Yanmar Marine USA" 171 "Wachendorff Elek. GmbH & Co. KG" 170 "Computronics Corporation Ltd." 169 "Marlin Technologies Inc." 168 "Xantrex" 167 "JLG Industries Inc." 166 "Phoenix International" 165 "CPAC Systems AB" 164 "DaimlerChrysler Off-Highway" 163 "BRP Inc." 162 "Axiomatic Technologies" 161 "Offshore Systems (UK) Limited" 160 "Nido" 159 "NTech Industries Inc." 158 "Firestone Industrial Products" 157 "ISSPRO Inc." 156 "ITT Industries - Cannon" 155 "Vetronix Corporation" 154 "Westerbeke Corporation" 153 "Woodward, Industrial Controls" 152 "elobau GmbH & Co. KG" 151 "Raven Industries Inc." 150 "Fleetguard" 149 "Holset" 148 "Blue Water Data, Inc." 147 "Nautibus Electronic GmbH" 146 "Maxima Technologies" 145 "MurCal Controls" 144 "Mercury Marine" 143 "W. Gmeiner GmbH & Co." 142 "TRW Automotive" 141 "Thales Navigation Ltd." 140 "Lowrance Electronics, Inc." 139 "CAT Trimble Control Technologies" 138 "Georg Fritzmeier GmbH & Co. KG" 137 "Maretron" 136 "Komatsu Ltd." 135 "Airmar Technology Corporation" 134 "Iris Technology Ltd." 133 "Bucher Schoerling GmbH" 132 "Mulag-Fahrzeugwerk" 131 "ITT Industries" 130 "Nido - Universal Machines B.V." 129 "OMNEX Control Systems, Inc." 128 "Gerhard Duecker GmbH & Co. KG" 127 "Holland USA" 126 "Driver Tech" 125 "Nevada Automotive Test Center" 124 "Hydac Electronic" 123 "Basler Electric" 122 "FG Wilson (Engineering) Limited" 121 "Hydro Electronic Devices, Inc." 120 "RDS Technology Ltd." 119 "IntegriNautics" 118 "Intron GmbH" 117 "HUSCO International" 116 "BEELINE Technologies" 115 "NACCO Mat'ls Handling Grp, Inc." 114 "EControls, Inc." 113 "Stress-Tek, Inc." 112 "MECALAC" 111 "Maschinenfabrik Bernard Krone" 110 "EPIQ Sensor-Nite" 109 "TeeJet Technologies Denmark" 108 "WTK-Elecktronik GmbH" 107 "Grimme Landmaschinen GmbH KG" 106 "BAE Systems Controls, Inc." 105 "Kiepe Elektrik GmbH & Co. KG" 104 "Claas Selbst. Erntemaschinen" 103 "CLAAS Agrosystems GmbH & Co. KG" 102 "AGCO GmbH & Co." 101 "Sensoria" 100 "VDO Technik AG" 99 "International Xmsns, Ltd (ITL)" 98 "Mueller-Elektronik GmbH & Co." 97 "Ag Leader Technology, Inc." 96 "Mech@tronic IT GmbH" 95 "Pacific Insight Electronics" 94 "CNH Global N.V." 93 "Perkins Engines Company Ltd." 92 "Ag-Chem Equipment Co., Inc." 91 "BSG Bodensee Steuergeraete GmbH" 90 "Knorr-Bremse SfN GmbH" 89 "Kverneland Group, Electronics" 88 "Satloc Precision GPS" 87 "J.C. Bamford Excavators (JCB)" 86 "C.E. Niehoff & Company" 85 "Kohler Co." 84 "New Holland UK Limited" 83 "Bendix VORAD Technologies" 82 "Bobcat/Ingersoll-Rand" 81 "Fire Research Corp" 80 "Twin Disc, Inc." 79 "Daimler Benz AG - Engine (PBM)" 78 "Frank W. Murphy Mfg, Inc." 77 "Deere Power Systems Group" 76 "unused" 75 "John Deere - Agricultural" 74 "Eaton Axle-Brake Division" 73 "LeTourneau, Inc." 72 "Sisu Corporation" 71 "Vansco Electronics Ltd." 70 "Flex-Coil Limited" 69 "Trimble Navigation" 68 "Scania" 67 "Funk Manufacturing Company" 66 "John Deere - Construction" 65 "MAN Nutzfahrzeuge AG" 64 "unused" 63 "ZF Industries Inc." 62 "Wabco" 61 "Volvo Truck Corp." 60 "Volvo Trucks North America Inc." 59 "VES Inc." 58 "SPX Corporation, OTC Division" 57 "Sauer-Danfoss Co." 56 "SAIC" 55 "Ryder System Inc." 54 "Meritor Wabco" 53 "Continental Auto Sys US, Inc." 52 "Meritor Automotive, Inc." 51 "Robert Bosch GmbH" 50 "Robert Bosch Corp" 49 "RE America Inc." 48 "Pollak Alphabet" 47 "Phillips Semiconductor" 46 "Noregon Systems, Inc" 45 "PACCAR" 44 "Nippondenso Co. Ltd." 43 "Navistar, Inc. - Vehicle" 42 "Navistar, Inc. - Engine" 41 "Motorola Inc." 40 "Motorola AIEG Inc." 39 "Microfirm Inc." 38 "Micro Processor Systems Inc." 37 "Mack Trucks Inc." 36 "Lucas Ltd." 35 "Kenworth Truck Co." 34 "Kelsey Hayes Co." 33 "John Deere" 32 "Jacobs Vehicle Systems" 31 "J Pollak Corp." 30 "Isuzu Motors Ltd." 29 "Hino Motors Ltd." 28 "Grote Ind. Inc." 27 "GMC" 26 "GM - Service Technology Group" 25 "Daimler Trucks North America LLC" 24 "Ford - Vehicle Controls" 23 "Ford - Heavy Truck" 22 "Ford - Electronic Systems" 21 "Echilin Inc., Midland Brake Inc." 20 "Eaton Ltd" 19 "Eaton Corp. Trucking IT" 18 "Eaton Corp, Transmission Div." 17 "Eaton Corp. Res & Dev" 16 "Eaton Corp." 15 "Dickey-John Corp." 14 "Detroit Diesel Corporation" 13 "Delco Electronics" 12 "Deere & Company, Prec. Farming" 11 "Dearborn Group Inc." 10 "Cummins Engine Co." 9 "Chrysler Corp." 8 "Caterpillar Inc." 7 "Case Corp." 6 "Berifors Electronics AB" 5 "AMP Inc." 4 "Ametek-Dixson" 3 "Ametek, US Gauge Division" 2 "Allison Transmission, GMC" 1 "Allied Signal Inc." 0 "Reserved" 231 "Topcon Positioning Systems, Inc." 230 "Saucon Technologies" 229 "Garmin International Inc." 228 "ZF Marine Electronics" 227 "Lykketronic A/S" 226 "Monaco Coach Corporation" 225 "SKF" 224 "EMMI Network, S.L." 223 "Vaueo Retarder Co., Ltd." 263 "IMMI" 262 "HydraForce, Inc" 261 "Red Dot Corporation" 260 "Reichhardt GmbH" 259 "Jetter AG" 258 "ARAG" 257 "Honda Motor Co., Ltd" 256 "Tyco Electronics AMP" 255 "MEAS France" 254 "GE Sensing" 253 "Mobile Control Systems" 298 "Holley Performance" 297 "Zonar Systems Inc" 296 "micro dynamics GmbH" 295 "BEP Marine" 294 "Grayhill Inc." 293 "Spyder Controls Corp." 292 "IKUSI - Angel Iglesias S.A." 291 "Groeneveld Transport Efficiency" 290 "Kuebler GmbH" 289 "Watlow" 288 "Mitsubishi FUSO" 287 "NTech Industries, Inc" 286 "Coelmo srl" 285 "Sea Recovery Corp" 284 "Mobile Tech Chile" 283 "CWF Hamilton & Co Ltd" 282 "Medallion Instrumentation" 281 "Precision Governors LLC" 311 "Patrick Power Products" 310 "TECNORD srl" 309 "Krauss-Maffei Wegmann GmbH" 308 "Cyntrx" 307 "MBW Technologies" 306 "Sleipner Motor AB" 305 "NovAtel Inc" 304 "EmpirBus AB" 303 "CTS Corporation" 302 "Nissin Kogyo Co., LTD" 301 "Parker Hannifin (UK) Ltd" 300 "Systron Donner Automotive" 299 "Rauch Landmaschinen GmbH" 280 "Leica Geosystems Pty Ltd" 279 "Geometris LP" 278 "Takata Electronics" 277 "LHP Telematics" 276 "Aqua-Hot Heating Systems" 275 "Navico Egersund AS" 274 "LTW Technology Co., LTD" 273 "Active Research Limited" 272 "Gross Mechanical Laboratories" 327 "Sonceboz SA" 326 "Akron Brass Company" 325 "ASM Automation " 324 "Snap-on Diagnostics" 323 "Mobileye Vision Technologies" 322 "MICHENKA s.r.o." 321 "Ultra Electronics, Electrics" 320 "Miedema Landbou..." 319 "Cadec Global" 318 "SAT Plan" 317 "Navtronics Bvba" 316 "ITT Flow Control" 315 "Icom Incorporated" 314 "CSM GmbH" 313 "Ilmor Engineering, Inc" 312 "Lectronix, Inc." 271 "Cole Hersee" 270 "Tennant" 269 "Saft America Inc." 268 "Accurate Technologies" 267 "Red Lion Controls, Inc" 266 "International Thermal Research" 265 "MTS Sensor Technologie GmbH" 264 "Autolync" 248 "Cooper Standard Automotive" 247 "ePULSE" 246 "Class 1, Inc" 245 "Capstan Ag Systems, Inc." 244 "Techno-Matic" 243 "eRide, Inc." 242 "Kokusandenki Co. Ltd" 241 "Schneider Automation SAS " 240 "Vanair Mfg" 239 "May & Scofield Ltd" 238 "ZF Friedrichshafen AG" 237 "Agtron Enterprises Inc" 236 "Norac Systems International Inc" 235 "Tetra Technology Ltd." 234 "Mondial electronic GmbH" ;
+VAL_ 2565799896 _002844_ArbitraryAddressCapable 1 "Yes" 0 "No" ;
+VAL_ 2565799896 _002846_IndustryGrp 7 "Reserved (0x7)" 6 "Reserved (0x6)" 5 "Industrial-Process Control" 4 "Marine" 3 "Construction" 2 "Agricultural/Forestry" 1 "On-Highway" 0 "Global" ;
+VAL_ 2566912033 _516746_BCM_VehLoadCtlStat 3 "Load Shed Level 3" 2 "Load Shed Level 2" 1 "Load Shed Level 1" 0 "Normal Operating Mode" ;
+VAL_ 2566912033 _516745_BCM_VehAntiTheftStat 3 "Not Available" 2 "Error" 1 "Active" 0 "Inactive" ;
+VAL_ 2566912033 _516749_BCM_VehCrkGridStat 3 "Not Available" 2 "Error" 1 "On" 0 "Off" ;
+VAL_ 2566912033 _516627_BCM_VehIgnGridStat 3 "Not Available" 2 "Error" 1 "On" 0 "Off" ;
+VAL_ 2566912033 _516747_BCM_VehAccGridStat 3 "Not Available" 2 "Error" 1 "On" 0 "Off" ;
+VAL_ 2566912033 _516744_BCM_VehAutoSSStat 3 "Not Available" 2 "Error" 1 "Active" 0 "Inactive" ;
+VAL_ 2566912033 _516743_BCM_VehSleepStat 3 "Not Available" 2 "Error" 1 "Asleep" 0 "Awake" ;
+
