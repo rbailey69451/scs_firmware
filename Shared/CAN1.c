@@ -6,8 +6,8 @@
  *
  *
  *
- *  Created on: Jan 8, 2019
- *      Author: dskinner
+ *  Created on: Jan 8, 2020
+ *      Author: Richard Bailey
  */
 
 #include "string.h"
@@ -61,6 +61,7 @@
 
 #define mainONE_SHOT_TIMER_PERIOD pdMS_TO_TICKS( 5000 )
 #define mainONE_SHOT_TIMER_PERIOD2 pdMS_TO_TICKS( 2000 )
+#define mainONE_SHOT_TIMER_PERIOD3 pdMS_TO_TICKS( 21 )
 /*
  * flash variables declared here
  */
@@ -86,6 +87,7 @@ TaskHandle_t StatusHandle;
 uint8_t functionStatus[CAL_VARIENTS+1];
 uint8_t digitalStatus[6] = {0};
 flexcan_data_info_t statData;
+uint8_t PressureMeasurementMessageCounter;
 
 QueueHandle_t xQueue1;
 port_interrupt_config_t temp;
@@ -114,7 +116,7 @@ uint8_t battAvghighcounter,battAvgLowcounter,StopBroadcastCounter;
 uint32_t	PGN;
 byte_T msgComponentID[] = {"INT  *4240729C1*123456789a**"};
 byte_T msgECUID[] = {"4240729C1*123456789a*Rear Chassis*Electronic Lift Axle Module*International**"};
-byte_T msgSOFT[] = {"201.32*01.38*"};
+byte_T msgSOFT[] = {"201.32*01.39*"};
 
 uint8_t msgDTC[100];
 
@@ -202,6 +204,19 @@ static void prvOneShotTimerCallback( TimerHandle_t xTimer )
 #endif
 }
 
+/*
+ * timer service routine for navistar pressure status message
+ */
+static void prvOneShotTimerCallback3( TimerHandle_t xTimer )
+{
+#ifndef FLASHLOADER
+
+	if (PressureMeasurementMessageCounter < 10 ) PressureMeasurementMessageCounter++;
+	if (PressureMeasurementMessageCounter == 2 && (VehIgnStat == 1 || VehAccStat == 1)) PressureMeasurementMessageFault=1;
+	if (PressureMeasurementMessageCounter == 5 && (VehIgnStat == 1 || VehAccStat == 1)) PressureStatusMessageNotReceivedsetdtc();
+
+#endif
+}
 
 void GoToSleep(void)
 {
@@ -394,7 +409,18 @@ AppStatusTypeDef CAN1_Init(void)
 			/* The callback function to be used by the software timer being created. */
 			prvOneShotTimerCallback2 );
 
-
+	/* Create the one shot timer, storing the handle to the created timer in xOneShotTimer. */
+	xOneShotTimer3 = xTimerCreate(
+			/* Text name for the software timer - not used by FreeRTOS. */
+			"21mSecond",
+			/* The software timer's period in ticks. */
+			mainONE_SHOT_TIMER_PERIOD3,
+			/* Setting uxAutoRealod to pdFALSE creates a one-shot software timer. */
+			pdTRUE,
+			/* This example does not use the timer id. */
+			0,
+			/* The callback function to be used by the software timer being created. */
+			prvOneShotTimerCallback3 );
 
 #ifndef FLASHLOADER
 	setDesiredHeight(0.0, 0.0,0.0 );
@@ -609,6 +635,10 @@ void CAN1_RecieveMessage(void * parameters)
 	// address claim
 	AddressClaimReq();
 
+
+	xTimerStart(xOneShotTimer3,0);
+
+
 #endif
 	for( ;; )
 	{
@@ -640,6 +670,8 @@ void CAN1_RecieveMessage(void * parameters)
 #ifndef FLASHLOADER
 		if(messageStruct.messageID == PropA1_BCM_ELAM )
 		{
+
+
 			if (LiftAxel1Cmd == Down) pressure1_cmd = (145.038/255.0)*((float)messageStruct.data.data0_32bits.elacm.values.pressure1_cmd);
 			if (LiftAxel1Cmd == Up) pressure1_cmd = 0.0;
 			if (LiftAxel2Cmd == Down) pressure2_cmd = (145.038/255.0)*((float)messageStruct.data.data0_32bits.elacm.values.pressure2_cmd);
@@ -667,6 +699,13 @@ void CAN1_RecieveMessage(void * parameters)
 			Estimator_U.estimatedpressurein[1] =  controller_Y.estimatedpressure1[1];
 			Estimator_U.estimatedpressurein[2] =  controller_Y.estimatedpressure1[2];
 
+			LiftAxel1PressureCmd = messageStruct.data.data0_32bits.PropB1BCM24LiftAxleStat.values.liftAxel1PresStat;
+			LiftAxel2PressureCmd = messageStruct.data.data0_32bits.PropB1BCM24LiftAxleStat.values.liftAxel2PresStat;
+			LiftAxel3PressureCmd = messageStruct.data.data0_32bits.PropB1BCM24LiftAxleStat.values.liftAxel3PresStat;
+			PressureMeasurementMessageCounter = 0;
+			PressureMeasurementMessageFault=0;
+			PressureStatusMessageNotReceivedcleardtc();
+
 			Estimator_step();
 		}
 
@@ -687,6 +726,11 @@ void CAN1_RecieveMessage(void * parameters)
 			if (VehSleepStat == 0 && !(sleep_flag == AWAKE))
 			{
 				// its a wake-up command. resume all scheduler tasks and set the sleep flag to awake
+
+				LiftAxel1Cmd = TakeNoAction;
+				LiftAxel2Cmd = TakeNoAction;
+				LiftAxel3Cmd = TakeNoAction;
+
 				taskENTER_CRITICAL();
 				valveInit();
 				vTaskResume(can1_send);

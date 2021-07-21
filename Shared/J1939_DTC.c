@@ -27,7 +27,7 @@
 #include "SEGGER_SYSVIEW.h"
 #include "isotp_link.h"
 
-#define DTC_RECORD_COUNT 19
+#define DTC_RECORD_COUNT 20
 #define ValveOffsetInDataRecord 7
 
 DTCRecord	DTCRAMRecordj1939[DTC_RECORD_COUNT];
@@ -263,6 +263,31 @@ void ecmcleardtc()
 	{
 		DTCRAMRecordj1939[4].j1939DTCStatus.values.TestFailed =0;
 		DTCRAMRecordj1939[4].j1939DTCStatus.values.TestHasFailed = 1;
+	}
+}
+
+// pressure reading DTC set and clear
+void PressureStatusMessageNotReceivedsetdtc()
+{
+	uint8_t	record;
+
+	if (DTCRAMRecordj1939[19].j1939DTCStatus.values.TestFailed == 0)
+	{
+		DTCRAMRecordj1939[19].j1939DTCRecord.values.OccurrenceCount++;
+	}
+
+	DTCRAMRecordj1939[19].j1939DTCStatus.values.TestFailed =1;
+	DTCRAMRecordj1939[19].j1939DTCStatus.values.TestHasFailed = 0;
+	DTCRAMRecordj1939[19].j1939DTCStatus.values.IgnCount =0;
+}
+
+void PressureStatusMessageNotReceivedcleardtc()
+{
+	uint8_t	record;
+	if (DTCRAMRecordj1939[19].j1939DTCStatus.values.TestFailed == 1)
+	{
+		DTCRAMRecordj1939[19].j1939DTCStatus.values.TestFailed =0;
+		DTCRAMRecordj1939[19].j1939DTCStatus.values.TestHasFailed = 1;
 	}
 }
 

@@ -153,7 +153,9 @@ void rtos_start( void )
 // Clear desired pressure to zero on reset.  This is to fix axle deploymennt after programming
 
 	setDesiredHeight(0.0, 0.0, 0.0 );
-
+	LiftAxel1Cmd = TakeNoAction;
+	LiftAxel2Cmd = TakeNoAction;
+	LiftAxel3Cmd = TakeNoAction;
 
 	/* Start the tasks and timer running. */
 	vTaskStartScheduler();

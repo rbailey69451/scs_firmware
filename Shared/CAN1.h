@@ -40,10 +40,12 @@
 
 
 /*--Public Prototypes--*/
+
+//
 TimerHandle_t  xOneShotTimer, xOneShotTimer2,mstimer;
 BaseType_t xTimer1Started;
 status_t MCALstatus,retV;
-uint8_t	ComQuite;
+uint8_t	ComQuite, PressureMeasurementMessageFault;
 
 //status_t ret;        /* Store the driver APIs return code */
 uint32_t address;
@@ -72,8 +74,17 @@ typedef enum
 	SLowering =	0x4,
 	SLoading = 	0x5,
 	SError = 	0x6,
-	SNotAvailable = 	0x7
+	SNotAvailable = 	0x7,
 } ElamStatusDefines;
+
+typedef enum
+{
+	Error =		0xFE,
+	NotAvailable =	0xFF,
+} ElamPressureCommandDefines;
+
+ElamPressureCommandDefines		LiftAxel1PressureCmd, LiftAxel2PressureCmd, LiftAxel3PressureCmd;
+
 
 typedef enum
 {
@@ -82,6 +93,9 @@ typedef enum
 	Reserved =		0x2,
 	TakeNoAction =	0x3,
 } ElamCommandDefines;
+
+ElamCommandDefines		LiftAxel1Cmd, LiftAxel2Cmd, LiftAxel3Cmd;
+
 
 typedef enum
 {

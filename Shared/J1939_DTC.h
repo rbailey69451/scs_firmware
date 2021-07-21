@@ -40,6 +40,8 @@ void bcmsetdtc();
 void bcmcleardtc();
 void ecmsetdtc();
 void ecmcleardtc();
+void PressureStatusMessageNotReceivedsetdtc();
+void PressureStatusMessageNotReceivedcleardtc();
 
 /*Value Defines*/
 typedef enum
@@ -64,7 +66,7 @@ typedef enum
 	SPNLiftAxle3FillSolenoidShorted	= 516103,
 	SPNLiftAxle3ExhaustSolenoidOpen	= 516104,
 	SPNLiftAxle3ExhaustSolenoidShorted	= 516104,
-
+	SPNPressureStatusMessageNotReceived = 516105,
 } DTCSPNDefines;
 
 typedef enum
@@ -88,6 +90,7 @@ typedef enum
 	FMILiftAxle3FillSolenoidShorted	= 6,
 	FMILiftAxle3ExhaustSolenoidOpen	= 5,
 	FMILiftAxle3ExhaustSolenoidShorted	= 6,
+	FMIPressureStatusMessageNotReceived = 9,
 
 } DTCFMIDefines;
 
