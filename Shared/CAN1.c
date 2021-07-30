@@ -61,7 +61,7 @@
 
 #define mainONE_SHOT_TIMER_PERIOD pdMS_TO_TICKS( 5000 )
 #define mainONE_SHOT_TIMER_PERIOD2 pdMS_TO_TICKS( 2000 )
-#define mainONE_SHOT_TIMER_PERIOD3 pdMS_TO_TICKS( 21 )
+#define mainONE_SHOT_TIMER_PERIOD3 pdMS_TO_TICKS( 51 )
 /*
  * flash variables declared here
  */
@@ -116,7 +116,7 @@ uint8_t battAvghighcounter,battAvgLowcounter,StopBroadcastCounter;
 uint32_t	PGN;
 byte_T msgComponentID[] = {"INT  *4240729C1*123456789a**"};
 byte_T msgECUID[] = {"4240729C1*123456789a*Rear Chassis*Electronic Lift Axle Module*International**"};
-byte_T msgSOFT[] = {"201.32*01.39*"};
+byte_T msgSOFT[] = {"201.32*01.41*"};
 
 uint8_t msgDTC[100];
 

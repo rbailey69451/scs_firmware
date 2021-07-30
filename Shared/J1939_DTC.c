@@ -573,4 +573,11 @@ void J1939_DTC_Init()
 	DTCRAMRecordj1939[18].j1939DTCRecord.values.FMI= 	FMILiftAxle3ExhaustSolenoidShorted;
 	DTCRAMRecordj1939[18].j1939DTCRecord.values.CM= 1;
 	DTCRAMRecordj1939[18].j1939DTCRecord.values.OccurrenceCount= 0;
+
+	DTCRAMRecordj1939[19].j1939DTCRecord.values.SPNLSB= (uint8_t)SPNPressureStatusMessageNotReceived;
+	DTCRAMRecordj1939[19].j1939DTCRecord.values.SPNMID= (uint8_t)(SPNPressureStatusMessageNotReceived>>8);
+	DTCRAMRecordj1939[19].j1939DTCRecord.values.SPNMSB= (uint8_t)(SPNPressureStatusMessageNotReceived>>16);
+	DTCRAMRecordj1939[19].j1939DTCRecord.values.FMI= 	FMIPressureStatusMessageNotReceived;
+	DTCRAMRecordj1939[19].j1939DTCRecord.values.CM= 1;
+	DTCRAMRecordj1939[19].j1939DTCRecord.values.OccurrenceCount= 0;
 }
