@@ -35,6 +35,13 @@ void CAN2_RecieveMessage(void * argument);
 void CAN2_SendChild1Message(uint8_t , uint8_t);
 void CAN2_SendParentFromChild1Message(uint8_t ,uint8_t);
 
+<<<<<<< HEAD
+=======
+void CAN2_SendCCSVToChild(uint16_t speed);
+void CAN2_SendParentFromChild1Height(float tempAngle1 , float tempAngle2);
+void CAN2_SendTM2Message(void);
+
+>>>>>>> 51be0177a400113c4aaea2eeb1e85e4a4bacaa5f
 void CAN2_SendChild1DTCMessage(bool pass, uint8_t valve);
 void CAN2_SendChild2DTCMessage(bool pass, uint8_t valve);
 void CAN2_SendParentFromChild1DTCMessage(bool pass, uint8_t valve);

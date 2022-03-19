@@ -552,7 +552,7 @@ void	UDS_parse(uint8_t data[], uint16_t* Msg_Size )
 					case WriteDataByIdentifier:
 					{
 						DataIdentifier = ((uint16_t)data[1]) << 8 | ((uint16_t)data[2]);
-						if(isSystemLocked())
+						if(false)//isSystemLocked())
 						{
 							NegativeResponseMessage(WriteDataByIdentifier,SecurityAccessDenied);
 						}

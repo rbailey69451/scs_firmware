@@ -22,6 +22,7 @@ Sys_StateTypeDef rearAxleState = SUSP_MAINTAIN;
 #include "Subsystem.h"
 #include "rtwtypes.h"
 #include "zero_crossing_types.h"
+#include "CAN2.h"
 
 
 QueueHandle_t xQueue1;
@@ -34,6 +35,8 @@ float desiredHeight1 = 44.25;
 //volatile float Height1;
 //volatile float Height2;
 uint8_t tm[8];
+
+float highHeight1, lowHeight1, highHeight2, lowHeight2;
 
 void openBleedValve(axle_ConTypeDef axle);
 void closeBleedValve(axle_ConTypeDef axle);
@@ -272,7 +275,7 @@ typedef struct {
 
 */
 
-
+		CAN2_SendParentFromChild1Height(getHeight1(), getHeight2());
 
 		//else run in calibrate mode?
 
@@ -305,11 +308,19 @@ void closeBleedValve(axle_ConTypeDef axle)
 	valveStartParam valveMessage;
 	if (axle == AXLE_1)
 		{
+<<<<<<< HEAD
 		valveMessage.Valve = VALVE5; //this matchs the base
 		}
 		else
 		{
 		valveMessage.Valve = VALVE6; //this matchs the base
+=======
+			valveMessage.Valve = VALVE5; //this matchs the base
+		}
+		else
+		{
+			valveMessage.Valve = VALVE6; //this matchs the base
+>>>>>>> 51be0177a400113c4aaea2eeb1e85e4a4bacaa5f
 		}
 	valveMessage.ValveDir = VALVE_OPEN;
 	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );
@@ -326,7 +337,7 @@ void openFillValve(axle_ConTypeDef axle)
 		}
 		else
 		{
-			valveMessage.Valve = VALVE2; //this matchs the base
+			valveMessage.Valve = VALVE3; //this matchs the base
 		}
 	valveMessage.ValveDir = VALVE_OPEN;
 	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );
@@ -342,7 +353,7 @@ void closeFillValve(axle_ConTypeDef axle)
 		}
 		else
 		{
-			valveMessage.Valve = VALVE2; //this matchs the base
+			valveMessage.Valve = VALVE3; //this matchs the base
 		}
 	valveMessage.ValveDir = VALVE_CLOSED;
 	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );
@@ -353,7 +364,7 @@ void closeDumpValve(void)
 {
 	valveStartParam valveMessage;
 
-	valveMessage.Valve = VALVE3; //this matchs the base
+	valveMessage.Valve = VALVE2; //this matchs the base
 
 
 	valveMessage.ValveDir = VALVE_CLOSED;
@@ -365,7 +376,7 @@ void openDumpValve(void)
 {
 	valveStartParam valveMessage;
 
-	valveMessage.Valve = VALVE3; //this matchs the base
+	valveMessage.Valve = VALVE2; //this matchs the base
 
 	valveMessage.ValveDir = VALVE_OPEN;
 	UBaseType_t number = uxQueueMessagesWaiting( xQueue1 );

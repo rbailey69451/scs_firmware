@@ -567,7 +567,7 @@ typedef struct
 	} data; //stores the message data
 } canMessageType;
 
-canMessageType epc_c01,epc_c02,epc_tm;
+canMessageType epc_c01,epc_c02,epc_tm, epcTrailer_tm;
 
 typedef struct
 {

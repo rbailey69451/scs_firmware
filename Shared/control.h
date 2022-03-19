@@ -22,6 +22,8 @@ uint8_t currentTruckSpeed;
 
 uint8_t* getTm(void);
 
+float highHeight1, lowHeight1, highHeight2, lowHeight2;
+
 void stateControl(void *parameters);
 
 void setDesiredHeight(float frontHeight, float rearHeight);
