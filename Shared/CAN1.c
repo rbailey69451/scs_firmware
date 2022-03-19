@@ -92,7 +92,7 @@ uint8_t payload1[8], payload2[8], payload3[8];
 uint16_t	dtc_odometer;
 uint8_t		ing_switch_status, ing_switch_status_last;
 
-float highHeight1, lowHeight1, highHeight2, lowHeight2;
+
 uint8_t Wing1DesiredAngle, Wing2DesiredAngle;
 
 
@@ -872,6 +872,8 @@ void CAN1_SendStatus(void * argument)
 				result = FLEXCAN_DRV_Send(CAN_INST_1,STATUS2_TX_MB,&statData2,PROPB_14_ID,(uint8_t*)&epc_c02.data);
 				ii=ii+1;
 			}
+
+
 			result = STATUS_BUSY;
 			ii=0;
 			while((result == STATUS_BUSY) && (ii < 200))
@@ -884,6 +886,8 @@ void CAN1_SendStatus(void * argument)
 						(uint8_t*)&epc_tm.data);
 				ii=ii+1;
 			}
+
+			CAN2_SendTM2Message();
 
 #endif
 /*
@@ -1012,7 +1016,7 @@ void setHighAndLowHeights(float *heightMap)
 	highHeight2 = heightMap[2];
 	lowHeight2 = heightMap[3];
 #ifndef	FLASHLOADER
-	setDesiredHeight(lowHeight1, lowHeight2 );
+	setDesiredHeight(highHeight1, highHeight2 );
 #endif
 }
 
