@@ -873,6 +873,7 @@ void CAN1_SendStatus(void * argument)
 				ii=ii+1;
 			}
 
+			CAN2_SendParentFromChild1Height(tempAngle1,tempAngle2);
 
 			result = STATUS_BUSY;
 			ii=0;

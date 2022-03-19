@@ -313,7 +313,7 @@ void CAN2_RecieveMessage(void * parameters)
 			}
 		}
 		//This message is being repoposed as CCSV1 from parent to child1
-		else if(messageStruct.messageID == IMI_ID_04 && WhoAmI == child1 )	//child 1
+		else if(messageStruct.messageID == IMI_ID_04 )
 		{
 #ifndef FLASHLOADER
 			//we divide by 256 because this spn is 1/256 kph per bit
