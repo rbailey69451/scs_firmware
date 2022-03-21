@@ -3,6 +3,8 @@
  *
  *  Created on: Sep 11, 2019
  *      Author: jott
+ *
+ *      update by Rbailey 3/1/22 for FEM address read.
  */
 
 #ifndef SHARED_ISOTP_LINK_H_
@@ -23,6 +25,7 @@
 #define PROPB_14_ID		0x18FF1418
 #define PROPB_15_ID		0x18FF1518
 #define PROPB_1D_ID		0x18FF1D88
+#define FEM_Environmental 0x18FF018F
 
 /*
  * CAN message Defines

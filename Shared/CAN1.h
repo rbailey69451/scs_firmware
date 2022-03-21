@@ -126,6 +126,32 @@ typedef union
 	uint32_t data_reg;
 } ecp_cal_message_32_64;
 
+/*
+ * define for the J1939 message CCVS
+ * This is Cruise Control / Vehicle Speed
+ */
+typedef union
+{
+	struct
+	{
+		int32_t Avg_App_Wind_Dir : 16;
+		uint32_t Avg_App_Wind_Speed : 8; //Wheel speed in 1/256 KPH per bit
+		uint32_t Avg_True_Wind_Dir_high : 8;
+	}values;
+	uint32_t data_reg;
+}j1939_FEM_0_32;
+typedef union
+{
+	struct
+	{
+		uint32_t Avg_True_Wind_Dir_low : 8;
+		uint32_t Avg_True_Wind_Speed : 8;
+		uint32_t unknown7 : 8;
+		uint32_t unknown8 : 8;
+	}values;
+	uint32_t data_reg;
+}j1939_FEM_32_64;
+
 
 /*
  * define for the J1939 message CCVS
@@ -544,6 +570,7 @@ typedef struct
 			nm_appl_nmt_message_0_32 nm_appl_nmt;
 			cgw_c1_message_0_32 cgw_c1;
 			j1939_CCVS_0_32 CCVS;
+			j1939_FEM_0_32 FEM;
 			j1939_ASC1_0_32 ASC1;
 			j1939_PROPB14_0_32 PROPB14;
 			j1939_PROPB1D_0_32 PROPB1D;
@@ -560,6 +587,7 @@ typedef struct
 			nm_appl_nmt_message_32_64 nm_appl_nmt;
 			cgw_c1_message_32_64 cgw_c1;
 			j1939_CCVS_32_64 CCVS;
+			j1939_FEM_32_64 FEM;
 			j1939_ASC1_32_64 ASC1;
 			j1939_PROPB14_32_64 PROPB14;
 			j1939_PROPB1D_32_64 PROPB1D;

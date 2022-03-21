@@ -94,7 +94,7 @@ uint8_t		ing_switch_status, ing_switch_status_last;
 
 float highHeight1, lowHeight1, highHeight2, lowHeight2;
 uint8_t Wing1DesiredAngle, Wing2DesiredAngle;
-
+float WindAngle, WindAngleBasedFlexAngle;
 
 /*--Prototypes--*/
 void checkForValve(uint8_t ,  controlTypeNames );
@@ -388,7 +388,7 @@ void CAN1_Rec_Init(void)
 			{
 					.isRemoteFrame = 0U,
 					.isExtendedFrame = true,
-					.id = CCSV_ID
+					.id = FEM_Environmental
 			},
 			{
 					.isRemoteFrame = 0U,
@@ -502,7 +502,34 @@ void CAN1_RecieveMessage(void * parameters)
 		bitFieldValue = 0;
 
 
-		if(messageStruct.messageID == PROPB_1D_ID )
+
+		if(messageStruct.messageID == FEM_Environmental )
+		{
+#ifndef FLASHLOADER
+			WindAngle = (float) messageStruct.data.data0_32bits.FEM.values.Avg_App_Wind_Dir;
+
+//	Calculate wing angle based on wind direction
+
+			WindAngleBasedFlexAngle = 2.4221 * WindAngle  - 10.433;
+			if (WindAngleBasedFlexAngle < 0 ) WindAngleBasedFlexAngle = 0.0;
+			if (WindAngleBasedFlexAngle > 60 ) WindAngleBasedFlexAngle = 60.0;
+
+			//The percent value is 0.5% per bit so div 2
+			float Wing1Temp = Wing1DesiredAngle/2;
+			float Wing2Temp = Wing2DesiredAngle/2;
+
+			float oneM = (highHeight1 - lowHeight1)/100;
+			float twoM = (highHeight2 - lowHeight2)/100;
+
+			float tempAngle1 = (oneM * Wing1Temp) + lowHeight1;
+			float tempAngle2 = (twoM * Wing2Temp) + lowHeight2;
+
+			setDesiredHeight(tempAngle1, tempAngle2);
+
+#endif
+		}
+
+		else if(messageStruct.messageID == PROPB_1D_ID )
 		{
 #ifndef FLASHLOADER
 			Wing1DesiredAngle = messageStruct.data.data0_32bits.PROPB1D.values.Wing1SetPercent;
