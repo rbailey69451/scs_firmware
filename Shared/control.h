@@ -14,8 +14,8 @@
 #include "FreeRTOS.h"
 
 /*Set Speeds*/
-#define SUSP_HIGH_SPEED 50					/*kph - Speed when transision to high suspension setting*/
-#define SUSP_LOW_SPEED 55						/*kph - Speed when transition to low suspension setting*/
+#define SUSP_HIGH_SPEED 61					/*kph - Speed when transision to high suspension setting*/
+#define SUSP_LOW_SPEED 82						/*kph - Speed when transition to low suspension setting*/
 
 uint8_t currentTruckSpeed;
 bool isHighSetting;
