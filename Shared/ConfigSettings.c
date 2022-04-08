@@ -219,7 +219,7 @@ void ConfigSettings_SetDiscreteMap(uint8_t* solenoidMap)
  */
 void ConfigSettings_GetHeightMap(float* heightMap)
 {
-	memcpy(heightMap, EEPROMData.heightMap, sizeof(float) * HEIGHT_MAP_SIZE);
+	memcpy(heightMap, EEPROMData.solenoidMap, sizeof(float) * HEIGHT_MAP_SIZE);
 }
 
 /**
@@ -230,7 +230,7 @@ void ConfigSettings_GetHeightMap(float* heightMap)
  */
 void ConfigSettings_SetHeightMap(float* heightMap)
 {
-	memcpy(EEPROMData.heightMap, heightMap, sizeof(float) * HEIGHT_MAP_SIZE);
+	memcpy(EEPROMData.solenoidMap, heightMap, sizeof(float) * HEIGHT_MAP_SIZE);
 	writeEEPROM();
 }
 

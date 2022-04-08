@@ -66,14 +66,14 @@ const flexcan_user_config_t canCom1_InitConfig0 = {
         .propSeg = 7,
         .phaseSeg1 = 4,
         .phaseSeg2 = 1,
-        .preDivider = 1, //this preDiv is designed to get PEclock/(preDivider+1)=8mhz
+        .preDivider = 0, //this preDiv is designed to get PEclock/(preDivider+1)=8mhz
         .rJumpwidth = 1
     },
     .bitrate_cbt = {
         .propSeg = 7,
         .phaseSeg1 = 4,
         .phaseSeg2 = 1,
-        .preDivider = 1,
+        .preDivider = 0,
         .rJumpwidth = 1
     },
     .transfer_type = FLEXCAN_RXFIFO_USING_INTERRUPTS,
