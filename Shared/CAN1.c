@@ -63,7 +63,7 @@ TickType_t	temp1;
 flash_callback_t pCallBack;
 
 
-
+extern struct discreteInputStates inputStates;
 
 
 /* Data source for program operation */
@@ -419,6 +419,11 @@ void CAN1_Rec_Init(void)
 			{
 					.isRemoteFrame = 0U,
 					.isExtendedFrame = true,
+					.id = IMI_ID_10
+			},
+			{
+					.isRemoteFrame = 0U,
+					.isExtendedFrame = true,
 					.id = NM_APPL_NWT_ID
 			},
 
@@ -474,6 +479,7 @@ void CAN1_RecieveMessage(void * parameters)
 	//	xTimerStart(xOneShotTimer2,1);
 	uint8_t productionTestReturn[8];
 	productionTestReturn[0] = BUILD_ID;
+	showht=1;
 
 	for( ;; )
 	{
@@ -484,6 +490,10 @@ void CAN1_RecieveMessage(void * parameters)
 			xTimerStart(xOneShotTimer,1);
 			sleep_flag = WAKEING;
 		}
+
+//
+// who am i ...parent or child
+//
 
 		WhoAmI = utillities_GetEcpBankId();
 #ifndef FLASHLOADER
@@ -501,6 +511,12 @@ void CAN1_RecieveMessage(void * parameters)
 		memcpy (&messageStruct.data,&recievedData.data,8);
 		beenhere1++;
 		bitFieldValue = 0;
+
+		if(messageStruct.messageID == IMI_ID_10)
+		{
+		//			valveTestStatus(recievedData.data[0], recievedData.data[1]+6);
+			showht = recievedData.data[0];
+		}
 
 
 		if(messageStruct.messageID == CCSV_ID )
@@ -787,6 +803,33 @@ void CAN1_SendStatus(void * argument)
 			uint8_t frontAxleNominal =0;
 			uint8_t rearAxleNominal = 0;
 #ifndef FLASHLOADER
+//
+// show height switch
+//
+			if (showht==0)
+			{
+				isHighSetting = false;
+				setDesiredHeight(lowHeight1, lowHeight2);
+				CAN2_SendCCSVToChild((SUSP_LOW_SPEED+2)*256);
+			} else
+			{
+				if(currentTruckSpeed < SUSP_HIGH_SPEED)
+				{
+					isHighSetting = true;
+					setDesiredHeight(highHeight1, highHeight2 );
+				}
+				else if (currentTruckSpeed > SUSP_LOW_SPEED)
+				{
+					isHighSetting = false;
+					setDesiredHeight(lowHeight1, lowHeight2);
+				}
+
+				CAN2_SendCCSVToChild(currentTruckSpeed*256);
+			}
+//
+//
+//
+
 			switch(getAxle2State())
 			{
 			case SUSP_MAINTAIN:
@@ -1013,7 +1056,7 @@ void setHighAndLowHeights(float *heightMap)
 	highHeight2 = heightMap[2];
 	lowHeight2 = heightMap[3];
 #ifndef	FLASHLOADER
-	setDesiredHeight(lowHeight1, lowHeight2 );
+	setDesiredHeight(highHeight1, highHeight2 );
 #endif
 }
 

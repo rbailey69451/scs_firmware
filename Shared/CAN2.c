@@ -358,9 +358,10 @@ void CAN2_RecieveMessage(void * parameters)
 				ii=ii+1;
 			}
 		}
-		else if(messageStruct.messageID == IMI_ID_10 && WhoAmI == main_ecp)
+		else if(messageStruct.messageID == IMI_ID_10)
 		{
-			valveTestStatus(recievedData.data[0], recievedData.data[1]+6);
+//			valveTestStatus(recievedData.data[0], recievedData.data[1]+6);
+			showht = recievedData.data[0];
 		}
 		else if(messageStruct.messageID == IMI_ID_11 && WhoAmI == main_ecp)
 		{

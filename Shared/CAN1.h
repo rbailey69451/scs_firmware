@@ -38,6 +38,12 @@
 #define STOP2 (3u) /* Stop option 2       */
 #define VLPS  (4u) /* Very low power stop */
 
+/*-----ver for show height-------*/
+
+uint8_t	showht;
+
+
+
 
 /*--Public Prototypes--*/
 TimerHandle_t  xOneShotTimer, xOneShotTimer2,mstimer;
