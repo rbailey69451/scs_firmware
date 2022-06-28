@@ -524,18 +524,26 @@ void CAN1_RecieveMessage(void * parameters)
 #ifndef FLASHLOADER
 			//we divide by 256 because this spn is 1/256 kph per bit
 			currentTruckSpeed = messageStruct.data.data0_32bits.CCVS.values.wheelspeed /256;
-			if(currentTruckSpeed < SUSP_HIGH_SPEED)
-			{
-				isHighSetting = true;
-				setDesiredHeight(highHeight1, highHeight2 );
-			}
-			else if (currentTruckSpeed > SUSP_LOW_SPEED)
-			{
-				isHighSetting = false;
-				setDesiredHeight(lowHeight1, lowHeight2);
-			}
 
-			CAN2_SendCCSVToChild(messageStruct.data.data0_32bits.CCVS.values.wheelspeed);
+			if (showht==0)
+				{
+					isHighSetting = false;
+					setDesiredHeight(lowHeight1, lowHeight2);
+					CAN2_SendCCSVToChild((SUSP_LOW_SPEED+2)*256);
+				} else
+				{
+					if(currentTruckSpeed < SUSP_HIGH_SPEED)
+					{
+						isHighSetting = true;
+						setDesiredHeight(highHeight1, highHeight2 );
+					}
+					else if (currentTruckSpeed > SUSP_LOW_SPEED)
+					{
+						isHighSetting = false;
+						setDesiredHeight(lowHeight1, lowHeight2);
+					}
+					CAN2_SendCCSVToChild(messageStruct.data.data0_32bits.CCVS.values.wheelspeed);
+				}
 
 #endif
 		}

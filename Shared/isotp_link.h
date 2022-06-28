@@ -18,7 +18,7 @@
  * J1939 message ID's
  */
 
-#define CCSV_ID			0x0CFEF100
+#define CCSV_ID			0x18FEF100
 #define ASC1_ID			0x18FE5A2F
 #define PROPB_14_ID		0x18FF142f
 #define PROPB_15_ID		0x18FF152f
