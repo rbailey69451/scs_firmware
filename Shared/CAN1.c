@@ -559,13 +559,13 @@ void CAN1_RecieveMessage(void * parameters)
 #endif
 		}
 		//We want all NM messageID's
-		else if((messageStruct.messageID & 0xffffff00) == 0x18ff8000)
+/*		else if((messageStruct.messageID & 0xffffff00) == 0x18ff8000)
 		{
 #ifndef FLASHLOADER
 			IMI_NM_can((canMessageType*)&messageStruct);
 #endif
 		}
-
+*/
 		else if(messageStruct.messageID == ECP_CAL)
 		{
 			//its a facade babies
