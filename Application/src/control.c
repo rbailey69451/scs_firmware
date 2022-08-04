@@ -22,6 +22,7 @@ Sys_StateTypeDef rearAxleState = SUSP_MAINTAIN;
 #include "Subsystem.h"
 #include "rtwtypes.h"
 #include "zero_crossing_types.h"
+#include "CAN1.h"
 
 
 QueueHandle_t xQueue1;
@@ -44,11 +45,11 @@ void closeFillValve(axle_ConTypeDef axle);
 
 uint8_t* getTm(void)
 {
-	tm[0]= (uint8_t)(getHeight1()*2);
+	tm[0]= (uint8_t)(Subsystem_U.wing1position*2);
 	tm[1] = (uint8_t)(desiredHeight1*2);
 	tm[2] = (uint8_t)(Subsystem_Y.filteredwing1*2);
 
-	tm[3] = (uint8_t)(getHeight2()*2);
+	tm[3] = (uint8_t)(Subsystem_U.wing2position*2);
 	tm[4] = (uint8_t)(desiredHeight2*2);
 	tm[5] = (uint8_t)(Subsystem_Y.filteredwing2*2);
 
@@ -111,9 +112,15 @@ extern ExtU_Subsystem_T Subsystem_U;
 */
 
 		Subsystem_U.wing1position = getHeight1();
+		if ((Subsystem_U.wing1position > highHeight1 + 10.0) || (Subsystem_U.wing1position > lowHeight1 -10.0))
+				Subsystem_U.wing1position = Subsystem_Y.filteredwing1;
+
 		Subsystem_U.wing1positioncommand = desiredHeight1;
 
 		Subsystem_U.wing2position = getHeight2();
+		if ((Subsystem_U.wing2position > highHeight2 + 10.0) || (Subsystem_U.wing2position > lowHeight2 -10.0))
+				Subsystem_U.wing2position = Subsystem_Y.filteredwing2;
+
 		Subsystem_U.wing2positioncommand = desiredHeight2;
 
 		Subsystem_step();
