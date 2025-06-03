@@ -128,15 +128,15 @@ void rtos_start( void )
 
 	xTaskCreate(runADC_convert, "runADC_convert", 256, NULL, 4, &convert_acd);
 
-	xTaskCreate(CAN1_RecieveMessage, "CAN1 receive", 256, ( void * ) xQueue1, 1, &can1_rec);
+//	xTaskCreate(CAN1_RecieveMessage, "CAN1 receive", 256, ( void * ) xQueue1, 1, &can1_rec);
 
 //	xTaskCreate(CAN2_RecieveMessage, "CAN2 receive", 256, ( void * ) xQueue1, 1, &can2_rec);
 
 	xTaskCreate(valveTransition, "valve control", 256, ( void * ) xQueue1, 4, &valve_tran);
 
-	xTaskCreate(CAN1_SendStatus, "CAN1_SendStatus", 256, NULL, 2, &can1_send);
+//	xTaskCreate(CAN1_SendStatus, "CAN1_SendStatus", 256, NULL, 2, &can1_send);
 
-	xTaskCreate(IMI_UDS, "ECP UDS task", 256, NULL, 2, &ECP_UDS1);
+//	xTaskCreate(IMI_UDS, "ECP UDS task", 256, NULL, 2, &ECP_UDS1);
 
 	xTaskCreate(stateControl, "State control", 256, ( void * ) xQueue1, 3,&control_State);
 

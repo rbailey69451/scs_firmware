@@ -1,8 +1,8 @@
 /*
  * control.c
  *
- *  Created on: Nov 20, 2019
- *      Author: ldanzer
+ *  Created on: May 3, 2025
+ *      Author: R. Bailey
  */
 
 
@@ -46,7 +46,7 @@ void closeBleedValve(axle_ConTypeDef axle);
 void openFillValve(axle_ConTypeDef axle);
 void closeFillValve(axle_ConTypeDef axle);
 
-
+extern struct discreteInputStates inputStates;
 
 uint8_t* getTm(void)
 {
@@ -109,6 +109,7 @@ void stateControl(void *parameters)
 	xQueue1 = ( QueueHandle_t) parameters;
 	//closeDumpValve();
 
+	Estimator_initialize();
 	/* Initialize model */
 	controller_initialize();
 
@@ -139,6 +140,32 @@ void stateControl(void *parameters)
 		extern ExtU_controller_T controller_U;
 		*/
 
+
+//
+// added code for pareto taken from can 1 for elam
+//
+		Estimator_U.valve1isopenclosedsignal1 = controller_Y.liftaxel1valve1isopenclosed;
+		Estimator_U.valve1isopenclosedsignal2 = controller_Y.liftaxel2valve1isopenclosed;
+		Estimator_U.valve1isopenclosedsignal3 = controller_Y.liftaxel3valve1isopenclosed;
+
+		Estimator_U.measuredpressurein[0] =  ((float)analogValues.INPUT1_ADC0);
+		Estimator_U.measuredpressurein[1] =  ((float)analogValues.INPUT2_ADC0);
+		Estimator_U.measuredpressurein[2] =  0.0;
+
+		Estimator_U.estimatedpressurein[0] =  controller_Y.estimatedpressure1[0];
+		Estimator_U.estimatedpressurein[1] =  controller_Y.estimatedpressure1[1];
+		Estimator_U.estimatedpressurein[2] =  controller_Y.estimatedpressure1[2];
+
+
+
+//		PressureMeasurementMessageCounter = 0;
+//		PressureMeasurementMessageFault=0;
+//		PressureStatusMessageNotReceivedcleardtc();
+
+		Estimator_step();
+//
+// existing code
+//
 		controller_U.estimatorgain1[0] =  Estimator_Y.gainout1[0];
 		controller_U.estimatorgain1[1] =  Estimator_Y.gainout1[1];
 		controller_U.estimatorgain1[2] =  Estimator_Y.gainout1[2];
@@ -147,10 +174,20 @@ void stateControl(void *parameters)
 		controller_U.estimatorerror[1] =  Estimator_Y.estimatedpressureerror[1];
 		controller_U.estimatorerror[2] =  Estimator_Y.estimatedpressureerror[2];
 
+		if (inputStates.input_3 == LOW)
+		{
+			controller_U.pressure1command = (float)(20*4096/200);
+			controller_U.pressure2command = (float)(20*4096/200);
+			controller_U.pressure3command = (float)(20*4096/200);
+		} else {
+			controller_U.pressure1command = (float)(70*4096/200);
+			controller_U.pressure2command = (float)(70*4096/200);
+			controller_U.pressure3command = (float)(70*4096/200);
+		}
 
-		controller_U.pressure1command = desiredHeight1;
-		controller_U.pressure2command = desiredHeight2;
-		controller_U.pressure3command = desiredHeight3;
+//		controller_U.pressure1command = LiftAxel1PressureCmd;
+//		controller_U.pressure2command = LiftAxel2PressureCmd;
+//		controller_U.pressure3command = LiftAxel3PressureCmd;
 
 		controller_step();
 
