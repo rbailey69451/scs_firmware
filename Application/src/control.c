@@ -113,13 +113,13 @@ void stateControl(void *parameters)
 	/* Initialize model */
 	controller_initialize();
 
-//	closeDumpValve();
-//	closeFillValve(AXLE_1);
-//	closeBleedValve(AXLE_1);
-//	closeFillValve(AXLE_2);
-//	closeBleedValve(AXLE_2);
-//	closeFillValve(AXLE_3);
-//	closeBleedValve(AXLE_3);
+	closeDumpValve();
+	closeFillValve(AXLE_1);
+	closeBleedValve(AXLE_1);
+	closeFillValve(AXLE_2);
+	closeBleedValve(AXLE_2);
+	closeFillValve(AXLE_3);
+	closeBleedValve(AXLE_3);
 
 	LiftAxel1Valve2OpenCounter=0;
 	LiftAxel2Valve2OpenCounter=0;
@@ -148,8 +148,8 @@ void stateControl(void *parameters)
 		Estimator_U.valve1isopenclosedsignal2 = controller_Y.liftaxel2valve1isopenclosed;
 		Estimator_U.valve1isopenclosedsignal3 = controller_Y.liftaxel3valve1isopenclosed;
 
-		Estimator_U.measuredpressurein[0] =  ((float)analogValues.INPUT1_ADC0);
-		Estimator_U.measuredpressurein[1] =  ((float)analogValues.INPUT2_ADC0);
+		Estimator_U.measuredpressurein[0] = (128.0/4096.0)* ((float)analogValues.INPUT1_ADC0);
+		Estimator_U.measuredpressurein[1] =  (128.0/4096.0)*((float)analogValues.INPUT2_ADC0);
 		Estimator_U.measuredpressurein[2] =  0.0;
 
 		Estimator_U.estimatedpressurein[0] =  controller_Y.estimatedpressure1[0];
@@ -176,13 +176,13 @@ void stateControl(void *parameters)
 
 		if (inputStates.input_3 == LOW)
 		{
-			controller_U.pressure1command = (float)(20*4096/200);
-			controller_U.pressure2command = (float)(20*4096/200);
-			controller_U.pressure3command = (float)(20*4096/200);
+			controller_U.pressure1command = 20.0;
+			controller_U.pressure2command = 20.0;
+			controller_U.pressure3command = 20.0;
 		} else {
-			controller_U.pressure1command = (float)(70*4096/200);
-			controller_U.pressure2command = (float)(70*4096/200);
-			controller_U.pressure3command = (float)(70*4096/200);
+			controller_U.pressure1command = 70.0;
+			controller_U.pressure2command = 70.0;
+			controller_U.pressure3command = 70.0;
 		}
 
 //		controller_U.pressure1command = LiftAxel1PressureCmd;
@@ -191,47 +191,38 @@ void stateControl(void *parameters)
 
 		controller_step();
 
-
-		if (backdoor==0)
+		if (inputStates.input_3 == FLOAT)
 		{
-			if ((controller_Y.liftaxel1valve2isopenclosed) && (LiftAxel1Valve2OpenCounter < 200))
+			if (backdoor==0)
 			{
-				LiftAxel1Valve2OpenCounter++;
-			} else
-			{
-				LiftAxel1Valve2OpenCounter=0;
+				if ((controller_Y.liftaxel1valve2isopenclosed) && (LiftAxel1Valve2OpenCounter < 200))
+				{
+					LiftAxel1Valve2OpenCounter++;
+				} else
+				{
+					LiftAxel1Valve2OpenCounter=0;
+				}
+
+				if ((controller_Y.liftaxel2valve2isopenclosed) && (LiftAxel2Valve2OpenCounter < 200))
+				{
+					LiftAxel2Valve2OpenCounter++;
+				} else
+				{
+					LiftAxel2Valve2OpenCounter=0;
+				}
+
+				if ((controller_Y.liftaxel3valve2isopenclosed) && (LiftAxel3Valve2OpenCounter < 200))
+				{
+					LiftAxel3Valve2OpenCounter++;
+				} else
+				{
+					LiftAxel3Valve2OpenCounter=0;
+				}
+
 			}
 
-			if ((controller_Y.liftaxel2valve2isopenclosed) && (LiftAxel2Valve2OpenCounter < 200))
-			{
-				LiftAxel2Valve2OpenCounter++;
-			} else
-			{
-				LiftAxel2Valve2OpenCounter=0;
-			}
-
-			if ((controller_Y.liftaxel3valve2isopenclosed) && (LiftAxel3Valve2OpenCounter < 200))
-			{
-				LiftAxel3Valve2OpenCounter++;
-			} else
-			{
-				LiftAxel3Valve2OpenCounter=0;
-			}
-
-		}
 
 
-		if (LiftAxel1Cmd == TakeNoAction || LiftAxel1Cmd ==Reserved ||
-				LiftAxel1PressureCmd == Error || LiftAxel1PressureCmd == NotAvailable ||
-				PressureMeasurementMessageFault == 1)
-		{
-			if ( wing1valve1closecmdLast == false) closeFillValve(AXLE_1);
-			controller_Y.liftaxel1valve1closecmd = true;
-
-			if ( wing1valve2closecmdLast == false) closeBleedValve(AXLE_1);
-			controller_Y.liftaxel1valve2closecmd = true;
-
-		} else {
 			//This is for "filling" to INCREASE  the sensor value
 			if (controller_Y.liftaxel1valve1opencmd == true && wing1valve1opencmdLast == false)
 			{
@@ -255,19 +246,9 @@ void stateControl(void *parameters)
 				closeBleedValve(AXLE_1);
 			}
 
-		}
 
-		if (LiftAxel2Cmd == TakeNoAction || LiftAxel2Cmd ==Reserved ||
-				LiftAxel2PressureCmd == Error || LiftAxel2PressureCmd == NotAvailable||
-				PressureMeasurementMessageFault == 1)
-		{
-			if ( wing2valve1closecmdLast == false) closeFillValve(AXLE_2);
-			controller_Y.liftaxel2valve1closecmd = true;
 
-			if ( wing2valve2closecmdLast == false) closeBleedValve(AXLE_2);
-			controller_Y.liftaxel2valve2closecmd = true;
 
-		} else {
 			//This is for "Filling" to INCREASE the sensor value
 			if (controller_Y.liftaxel2valve1opencmd == true && wing2valve1opencmdLast ==false)
 			{
@@ -288,20 +269,10 @@ void stateControl(void *parameters)
 			{
 				closeBleedValve(AXLE_2);
 			}
-		}
 
 
-		if (LiftAxel3Cmd == TakeNoAction || LiftAxel3Cmd ==Reserved ||
-				LiftAxel3PressureCmd == Error || LiftAxel3PressureCmd == NotAvailable||
-				PressureMeasurementMessageFault == 1)
-		{
-			if ( wing3valve1closecmdLast == false) closeFillValve(AXLE_3);
-			controller_Y.liftaxel3valve1closecmd = true;
 
-			if ( wing3valve2closecmdLast == false) closeBleedValve(AXLE_3);
-			controller_Y.liftaxel3valve2closecmd = true;
 
-		} else {
 			//This is for "Filling" to INCREASE the sensor value
 			if (controller_Y.liftaxel3valve1opencmd == true && wing3valve1opencmdLast ==false)
 			{
@@ -323,6 +294,7 @@ void stateControl(void *parameters)
 				closeBleedValve(AXLE_3);
 			}
 		}
+
 
 
 		wing1valve1closecmdLast=controller_Y.liftaxel1valve1closecmd;
