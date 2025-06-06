@@ -39,7 +39,7 @@ float desiredHeight1 = 0.0;
 //volatile float Height2;
 uint8_t tm[8];
 
-uint8_t 	LiftAxel1Valve2OpenCounter,LiftAxel2Valve2OpenCounter,LiftAxel3Valve2OpenCounter;
+uint8_t 	LiftAxel1Valve2OpenCounter,LiftAxel2Valve2OpenCounter,LiftAxel3Valve2OpenCounter,first_time;
 
 void openBleedValve(axle_ConTypeDef axle);
 void closeBleedValve(axle_ConTypeDef axle);
@@ -113,17 +113,19 @@ void stateControl(void *parameters)
 	/* Initialize model */
 	controller_initialize();
 
-	closeDumpValve();
+//	closeDumpValve();
 	closeFillValve(AXLE_1);
 	closeBleedValve(AXLE_1);
 	closeFillValve(AXLE_2);
 	closeBleedValve(AXLE_2);
-	closeFillValve(AXLE_3);
-	closeBleedValve(AXLE_3);
+//	closeFillValve(AXLE_3);
+//	closeBleedValve(AXLE_3);
 
 	LiftAxel1Valve2OpenCounter=0;
 	LiftAxel2Valve2OpenCounter=0;
 	LiftAxel3Valve2OpenCounter=0;
+
+	first_time = 0;
 
 
 	for( ;; )
@@ -179,10 +181,17 @@ void stateControl(void *parameters)
 			controller_U.pressure1command = 20.0;
 			controller_U.pressure2command = 20.0;
 			controller_U.pressure3command = 20.0;
-		} else {
+		}
+		else if (inputStates.input_3 == HIGH)
+		{
 			controller_U.pressure1command = 70.0;
 			controller_U.pressure2command = 70.0;
 			controller_U.pressure3command = 70.0;
+		}
+		else
+		{	controller_U.pressure1command = 45.0;
+			controller_U.pressure2command = 45.0;
+			controller_U.pressure3command = 45.0;
 		}
 
 //		controller_U.pressure1command = LiftAxel1PressureCmd;
@@ -191,8 +200,9 @@ void stateControl(void *parameters)
 
 		controller_step();
 
-		if (inputStates.input_3 == FLOAT)
+		if (inputStates.input_3 != FLOAT)
 		{
+			first_time = 0;
 			if (backdoor==0)
 			{
 				if ((controller_Y.liftaxel1valve2isopenclosed) && (LiftAxel1Valve2OpenCounter < 200))
@@ -271,7 +281,7 @@ void stateControl(void *parameters)
 			}
 
 
-
+/*
 
 			//This is for "Filling" to INCREASE the sensor value
 			if (controller_Y.liftaxel3valve1opencmd == true && wing3valve1opencmdLast ==false)
@@ -293,23 +303,36 @@ void stateControl(void *parameters)
 			{
 				closeBleedValve(AXLE_3);
 			}
+*/
+
+
+
+			wing1valve1closecmdLast=controller_Y.liftaxel1valve1closecmd;
+			wing1valve2closecmdLast=controller_Y.liftaxel1valve2closecmd;
+			wing2valve1closecmdLast=controller_Y.liftaxel2valve1closecmd;
+			wing2valve2closecmdLast=controller_Y.liftaxel2valve2closecmd;
+			wing3valve1closecmdLast=controller_Y.liftaxel3valve1closecmd;
+			wing3valve2closecmdLast=controller_Y.liftaxel3valve2closecmd;
+
+			wing1valve1opencmdLast = controller_Y.liftaxel1valve1opencmd;
+			wing1valve2opencmdLast = controller_Y.liftaxel1valve2opencmd;
+			wing2valve1opencmdLast = controller_Y.liftaxel2valve1opencmd;
+			wing2valve2opencmdLast = controller_Y.liftaxel2valve2opencmd;
+			wing3valve1opencmdLast = controller_Y.liftaxel3valve1opencmd;
+			wing3valve2opencmdLast = controller_Y.liftaxel3valve2opencmd;
+		} else {
+			if (first_time == 0)
+			{
+				first_time = 1;
+				closeFillValve(AXLE_1);
+				closeBleedValve(AXLE_1);
+				closeFillValve(AXLE_2);
+				closeBleedValve(AXLE_2);
+
+			}
+
 		}
 
-
-
-		wing1valve1closecmdLast=controller_Y.liftaxel1valve1closecmd;
-		wing1valve2closecmdLast=controller_Y.liftaxel1valve2closecmd;
-		wing2valve1closecmdLast=controller_Y.liftaxel2valve1closecmd;
-		wing2valve2closecmdLast=controller_Y.liftaxel2valve2closecmd;
-		wing3valve1closecmdLast=controller_Y.liftaxel3valve1closecmd;
-		wing3valve2closecmdLast=controller_Y.liftaxel3valve2closecmd;
-
-		wing1valve1opencmdLast = controller_Y.liftaxel1valve1opencmd;
-		wing1valve2opencmdLast = controller_Y.liftaxel1valve2opencmd;
-		wing2valve1opencmdLast = controller_Y.liftaxel2valve1opencmd;
-		wing2valve2opencmdLast = controller_Y.liftaxel2valve2opencmd;
-		wing3valve1opencmdLast = controller_Y.liftaxel3valve1opencmd;
-		wing3valve2opencmdLast = controller_Y.liftaxel3valve2opencmd;
 		vTaskDelay(5);
 
 	}
